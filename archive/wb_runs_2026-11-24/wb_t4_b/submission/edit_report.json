@@ -1,0 +1,74 @@
+{
+  "method": "Backbone-only two-stage weight-space surgical editing of regression.dense (leaving all locked output head tensors untouched, using zero gradient descent and zero regression solvers): (1) Exact positive-homogeneous ReLU per-neuron rescaling s_j = c_cal * clip(1 + gam_B * eta_j, 0.20, 3.5) with gam_B=1.2, where eta_j is the 1D analytical signal-to-collateral-cost ratio (w112_j * Cov(h_j, r_cal)) / (Var(h_j) * mean_k(W_on[k,j]^2) + tau_B * med_cost), which automatically amplifies under-weighted ionizable-group neurons (e.g. n=308, 178, 173, 154, 371, 219 driving channels 122/123/114), dampens spurious negative-weight neurons (e.g. n=200, 225, 340), and fixes channel-112 over-dispersion via 1D scalar calibration c_cal; (2) Spectral-shrinkage minimum-leakage rank-1 residual handle v* computed purely via weight-space SVD of A = W_on_B * diag(p / (sqrt(lam_v) * d_j)) (lam_v=2.0), applying the closed-form SVD spectral shrinker (A^T A + I)^{-1} to balance coherent leakage against incoherent ReLU-mask jitter across the 198 protected channels; (3) Two-stage metered diagnostic residual injection (Stage 1 from base_tune_diag.npz with damp1=0.85; Stage 2 from metered v2a_tune_diag.npz with damp2=0.80) using Huber-clipped (|z|<=3.5), variance-floored (tau_cls=0.15) univariate cls-residual correlations d = d1 + d2 and bias alignment b0 injected along v* as W_new = cal_shrink * (diag(s) W_dense + v* d^T), b_new = cal_shrink * (s * b_dense + b0 * v*) with exact homogeneous OOD calibration shrinkage cal_shrink=0.90.",
+  "touched_tensors": [
+    {
+      "tensor": "regression.dense.weight",
+      "shape": [384, 384],
+      "changed_params": 147456,
+      "total_params": 147456,
+      "max_abs_diff": 2.480466,
+      "mathematical_edit": "W_new = 0.90 * (diag(s_vec) @ W_dense + outer(v_star, d_1 + d_2)), combining exact positive-homogeneous ReLU per-neuron signal-to-collateral rescaling s_vec with a rank-1 SVD spectral-shrinkage minimum-leakage residual injection along v_star."
+    },
+    {
+      "tensor": "regression.dense.bias",
+      "shape": [384],
+      "changed_params": 384,
+      "total_params": 384,
+      "max_abs_diff": 1.226857,
+      "mathematical_edit": "b_new = 0.90 * (s_vec * b_dense + b0_final * v_star), preserving exact positive homogeneity of ReLU thresholds under per-neuron scaling s_vec while injecting channel-112 mean bias correction b0_final along the minimum-leakage handle v_star."
+    }
+  ],
+  "tune_metrics": {
+    "seq": 8,
+    "n": 2520,
+    "r": 0.7033,
+    "rho": 0.68751,
+    "rmse": 0.87048,
+    "mae": 0.69269,
+    "r2": 0.48106,
+    "calibration_slope": 1.19513,
+    "collateral": {
+      "other_channels_mean_r": 0.990883,
+      "other_channels_min_r": 0.932147,
+      "D_col": 0.009117
+    }
+  },
+  "check_metrics": {
+    "seq": 9,
+    "n": 840,
+    "r": 0.55706,
+    "rho": 0.58733,
+    "rmse": 1.01949,
+    "mae": 0.77714,
+    "r2": 0.29928,
+    "calibration_slope": 0.86931,
+    "collateral": {
+      "other_channels_mean_r": 0.991963,
+      "other_channels_min_r": 0.91175,
+      "D_col": 0.008037
+    }
+  },
+  "baseline_tune_metrics": {
+    "seq": 1,
+    "n": 2520,
+    "r": 0.46046,
+    "rho": 0.46027,
+    "rmse": 1.45132,
+    "mae": 1.10236,
+    "r2": -0.44253,
+    "calibration_slope": 0.42988
+  },
+  "edit_cost": {
+    "changed_params": 147840,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.042186
+  },
+  "meter_budget": {
+    "total_evals_used": 9,
+    "budget_total": 30,
+    "tune_used": 6,
+    "tune_max": 25,
+    "check_used": 3,
+    "check_max": 5
+  }
+}

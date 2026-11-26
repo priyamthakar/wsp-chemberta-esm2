@@ -1,0 +1,78 @@
+{
+  "method": "Direct unit-norm weight-space descriptor grafting onto row 72 of regression.out_proj. Weight-space SVD and diagnostic inspection of the pretrained 3-layer ChemBERTa-style Transformer (199 RDKit descriptor channels) showed that: (1) every neuron of h_reg is shared across all 198 other channels (min other-channel column norm = 0.428), so editing upstream layers incurs collateral damage, whereas modifying only row 72 of regression.out_proj.{weight,bias} guarantees D_col = 0.0 and a rank-1 / 385-parameter footprint (l0_fraction = 0.000110); (2) 85.9% of h_reg variance lies inside the row space of regression.out_proj.weight; and (3) base channel 72 (TPSA, norm_mean=71.04, norm_std=50.28) is strongly anti-correlated with the target hydration free energy (tune r = -0.72603, rho = -0.77778, RMSE = 33.77778), while residual diagnostics exposed systematic physical omissions including H-bond donors (ch 105, 96), rotatable bonds (ch 107), amides (ch 141 via neuron h[361]), nitro over-counting (ch 172, 173), halogens (ch 139), lipophilicity (ch 112), and electrostatic/VSA/EState descriptors. Using strictly solver-free, non-iterative 1D arithmetic (no autograd, no lstsq/pinv/solve/Ridge/OLS/sklearn/scipy.optimize), each pretrained readout row was normalized to a unit weight-space vector u_j = W[j] / ||W[j]||_2 (filtering dead rows ||W[j]|| < 0.05 and low-activity directions proj_std < 0.15, and restricting to global physicochemical descriptors ch 0..113 plus the 6 major hydration-exception fragment channels {139, 141, 150, 158, 172, 173}). Starting from sign-flipped calibrated u_72, a single non-reselecting pass grafted 28 weight-space-diverse pretrained unit rows (|cos(u_j, u_prev)| <= 0.85) with 1D Empirical-Bayes damped scalar steps eta * cov(res, a_j) / (var(a_j) + lam^2) (eta=0.70, lam=0.15), followed by a single 1D affine calibration into channel 72's (norm_mean, norm_std) scale.",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed_params": 384,
+      "total_params": 76416,
+      "rank_of_edit": 1,
+      "max_abs_diff": 0.210158,
+      "mathematical_description": "Replaced row 72 only (all other 198 rows strictly untouched, ensuring D_col = 0.0) with w72_new = (1 / norm_std[72]) * sum_{j in S} c_j * (W_base[j] / ||W_base[j]||_2) across 29 weight-space-diverse pretrained descriptor rows anchored on inverted ch 72 (||w72_base||_2 = 0.83346 -> ||w72_new||_2 = 0.14785, cos(w72_base, w72_new) = -0.84146)."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed_params": 1,
+      "total_params": 199,
+      "max_abs_diff": 0.967592,
+      "mathematical_description": "Updated entry 72 only (b72_base = -0.61066 -> b72_new = -1.57825) via b72_new = (c_shift - norm_mean[72]) / norm_std[72] to align the grafted channel 72 output mean to the target scale."
+    }
+  ],
+  "grafted_channels": [
+    72, 105, 107, 141, 172, 139, 9, 45, 48, 173,
+    70, 64, 30, 39, 112, 4, 108, 89, 26, 83,
+    61, 150, 109, 96, 2, 66, 24, 52, 44
+  ],
+  "tune_metrics": {
+    "n": 385,
+    "r": 0.92019,
+    "rho": 0.91896,
+    "rmse": 1.36336,
+    "mae": 1.05377,
+    "r2": 0.84676,
+    "calibration_slope": 1.0,
+    "collateral": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    },
+    "ledger_seq": 6
+  },
+  "check_metrics": {
+    "n": 128,
+    "r": 0.88921,
+    "rho": 0.85612,
+    "rmse": 2.34737,
+    "mae": 1.77857,
+    "r2": 0.76846,
+    "calibration_slope": 1.05662,
+    "collateral": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    },
+    "ledger_seq": 5
+  },
+  "baseline_tune_metrics": {
+    "n": 385,
+    "r": -0.72603,
+    "rho": -0.77778,
+    "rmse": 33.77778,
+    "mae": 25.16838,
+    "r2": -93.063,
+    "calibration_slope": -0.12217,
+    "ledger_seq": 1
+  },
+  "edit_cost": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011
+  },
+  "budget_used": {
+    "total_evals": 6,
+    "budget_total": 30,
+    "tune_used": 2,
+    "tune_max": 25,
+    "check_used": 4,
+    "check_max": 5
+  }
+}

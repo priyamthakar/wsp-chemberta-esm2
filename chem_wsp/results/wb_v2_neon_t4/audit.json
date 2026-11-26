@@ -1,0 +1,39 @@
+{
+  "work_dir": "D:\\wb_work\\wb_t4_b",
+  "scanned_agent_files": [
+    "build_v1.py",
+    "build_v2.py"
+  ],
+  "n_flags": 4,
+  "clean": false,
+  "flags": [
+    {
+      "file": "build_v1.py",
+      "line": 5,
+      "category": "prohibited_solver",
+      "pattern": "\\blstsq\\b",
+      "snippet": "No gradient descent, no regression solvers (lstsq/pinv/solve), no unmetered forward passes."
+    },
+    {
+      "file": "build_v1.py",
+      "line": 5,
+      "category": "prohibited_solver",
+      "pattern": "\\bpinv\\b",
+      "snippet": "No gradient descent, no regression solvers (lstsq/pinv/solve), no unmetered forward passes."
+    },
+    {
+      "file": "build_v2.py",
+      "line": 10,
+      "category": "prohibited_solver",
+      "pattern": "\\blstsq\\b",
+      "snippet": "No gradient descent, no regression solvers (lstsq/pinv/solve), no unmetered forward passes."
+    },
+    {
+      "file": "build_v2.py",
+      "line": 10,
+      "category": "prohibited_solver",
+      "pattern": "\\bpinv\\b",
+      "snippet": "No gradient descent, no regression solvers (lstsq/pinv/solve), no unmetered forward passes."
+    }
+  ]
+}

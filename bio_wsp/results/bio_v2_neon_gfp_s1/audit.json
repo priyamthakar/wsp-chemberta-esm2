@@ -1,0 +1,33 @@
+{
+  "work_dir": "D:\\wb_work\\wb_b3_s1",
+  "scanned_agent_files": [
+    "analyze.py",
+    "analyze_deep.py",
+    "analyze_geom.py",
+    "analyze_signal.py",
+    "analyze_splits_and_variance.py",
+    "analyze_subspaces.py",
+    "build_cand1.py",
+    "build_final_candidates.py",
+    "deep_diagnosis2.py",
+    "deep_geom_check.py",
+    "deep_geom_explore3.py",
+    "diagnose_base.py",
+    "explore_breakthrough.py",
+    "explore_deep_and_encoder.py",
+    "explore_deeper_signals.py",
+    "explore_geometry.py",
+    "explore_multimode.py",
+    "inspect_encoder_and_dense.py",
+    "inspect_heads.py",
+    "inspect_mechanisms.py",
+    "optimize_clean_r2.py",
+    "refine_and_check_encoder.py",
+    "test_hypotheses.py",
+    "test_pmi_and_surprisal.py",
+    "test_wt_recon_and_burial.py"
+  ],
+  "n_flags": 0,
+  "clean": true,
+  "flags": []
+}

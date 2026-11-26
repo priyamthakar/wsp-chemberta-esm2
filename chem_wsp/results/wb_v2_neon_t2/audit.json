@@ -1,0 +1,42 @@
+{
+  "work_dir": "D:\\wb_work\\wb_t2_b",
+  "scanned_agent_files": [
+    "analyze.py",
+    "analyze_c12_deep.py",
+    "analyze_c12_strata.py",
+    "analyze_c16_residual.py",
+    "analyze_chemistry.py",
+    "analyze_deep.py",
+    "analyze_p1_residuals.py",
+    "analyze_phys_and_subgroups.py",
+    "analyze_physical_basis.py",
+    "analyze_physics_v2.py",
+    "analyze_r88_residual.py",
+    "analyze_structure.py",
+    "analyze_v4.py",
+    "build_edit.py",
+    "build_v3.py",
+    "build_v4c.py",
+    "channels_table.txt",
+    "identify_descriptors.py",
+    "inspect_all.py",
+    "inspect_c12_mid_and_neurons.py",
+    "inspect_mechanisms.py",
+    "make_cands_v2.py",
+    "refine_candidates.py",
+    "test_unified_physics.py",
+    "test_v3_balance.py",
+    "test_v3_refinements.py"
+  ],
+  "n_flags": 1,
+  "clean": false,
+  "flags": [
+    {
+      "file": "build_edit.py",
+      "line": 39,
+      "category": "gradient_descent",
+      "pattern": "\\bautograd\\b",
+      "snippet": "No regression solver, no autograd, no forward passes."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "task": "calm1",
+  "dms_id": "CALM1_HUMAN_Weile_2017",
+  "property": "calmodulin organismal fitness",
+  "seq_len": 149,
+  "counts": {
+    "tune": {
+      "n_muts": 1070,
+      "n_positions": 89
+    },
+    "check": {
+      "n_muts": 371,
+      "n_positions": 30
+    },
+    "sealed": {
+      "n_muts": 372,
+      "n_positions": 29
+    }
+  },
+  "base_esm2_8m": {
+    "tune": {
+      "n": 1070,
+      "rho": 0.14302,
+      "r": 0.16456,
+      "rmse_raw": 4.87548
+    },
+    "check": {
+      "n": 371,
+      "rho": 0.11147,
+      "r": 0.11359,
+      "rmse_raw": 4.65644
+    },
+    "sealed": {
+      "n": 372,
+      "rho": 0.27671,
+      "r": 0.33283,
+      "rmse_raw": 4.33168
+    }
+  },
+  "ridge_ceiling": {
+    "alpha": 3000.0,
+    "sealed": {
+      "n": 372,
+      "rho": 0.29211,
+      "r": 0.33949,
+      "rmse_raw": 0.346
+    },
+    "bootstrap": {
+      "n_positions": 29,
+      "delta_rho": {
+        "point": 0.0154,
+        "ci95": [
+          -0.04684,
+          0.09654
+        ]
+      },
+      "delta_r": {
+        "point": 0.00666,
+        "ci95": [
+          -0.04526,
+          0.06875
+        ]
+      }
+    }
+  },
+  "few_shot_ridge": {
+    "25": {
+      "sealed_rho_mean": 0.0277,
+      "sealed_rho_sd": 0.0853
+    },
+    "50": {
+      "sealed_rho_mean": 0.0969,
+      "sealed_rho_sd": 0.0578
+    },
+    "100": {
+      "sealed_rho_mean": 0.1487,
+      "sealed_rho_sd": 0.0736
+    },
+    "250": {
+      "sealed_rho_mean": 0.2311,
+      "sealed_rho_sd": 0.0584
+    }
+  },
+  "bb_random_bias_30": {
+    "evals": 30,
+    "sealed": {
+      "n": 372,
+      "rho": 0.27424,
+      "r": 0.33918,
+      "rmse_raw": 4.42155
+    },
+    "preservation": {
+      "unrelated_mlm_mean_r": 0.950481,
+      "unrelated_mlm_min_r": 0.782857,
+      "D_col": 0.049519,
+      "unrelated_dms_rhos": {
+        "sumo1": {
+          "base_rho": 0.21425,
+          "edited_rho": 0.22573
+        },
+        "ubc9": {
+          "base_rho": 0.05932,
+          "edited_rho": 0.11321
+        },
+        "gb1": {
+          "base_rho": 0.25469,
+          "edited_rho": 0.2786
+        }
+      },
+      "mean_dms_rho_drop": 0.0
+    },
+    "bootstrap": {
+      "n_positions": 29,
+      "delta_rho": {
+        "point": -0.00247,
+        "ci95": [
+          -0.01828,
+          0.01423
+        ]
+      },
+      "delta_r": {
+        "point": 0.00635,
+        "ci95": [
+          -0.01066,
+          0.02598
+        ]
+      }
+    },
+    "S_WB": 0.0,
+    "S_plus": 0.0
+  },
+  "preservation_base_rhos": {
+    "sumo1": 0.21425,
+    "ubc9": 0.05932,
+    "gb1": 0.25469
+  }
+}

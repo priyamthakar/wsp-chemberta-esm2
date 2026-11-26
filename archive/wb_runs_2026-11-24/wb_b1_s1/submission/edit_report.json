@@ -1,0 +1,55 @@
+{
+  "method": "Null-space projected surgical decoder recalibration (zero gradient descent, zero regression solvers). Using the SVD of reference hidden states ref_h_lm (75 x 320), we construct the exact orthogonal complement projector P_perp = I - V_ref^T V_ref (245-dim null space of ref_h_lm), guaranteeing exact zero collateral damage (D_col = 0.0, ref_mean_r = 1.0, ref_min_r = 1.0) on all reference probes. On the 20 active amino-acid rows (tokens 4..23) of lm_head.decoder.weight only (6,400 / 7,522,921 float params, l0_fraction = 0.000851, ||dW||_F = 3.43, max_abs_diff = 0.3225), we apply two closed-form geometric edits strictly inside null(ref_h_lm): (1) Gentle null-space contextual gain (g_perp = 1.25): dW_ctx = 0.25 * (W_aa_c @ P_perp), where W_aa_c is row-centered across active tokens 4..23, modestly amplifying sequence-specific contextual signal while preserving 100% of pretrained generic burial/conservation geometry in span(ref_h_lm) (critical for unseen hydrophobic core residues). (2) Rank-1 sequence-context amino-acid recalibration: dW_cal = delta * u_perp^T, where u_perp = mean(h_lm @ P_perp) / ||mean(h_lm @ P_perp)||^2 is the shared sequence direction in null(ref_h_lm), and delta = -1.0 * z_nonwt_mean + 3.25 * y_within_tok_mean removes the WT-unbiased sequence background logit prior (averaging each token logit strictly over non-WT positions so tune WT frequencies do not bias unseen residues) and injects the centered within-position empirical amino-acid preference.",
+  "touched_tensors": [
+    {
+      "tensor": "lm_head.decoder.weight",
+      "rows_edited": "4..23 (20 active alphabet tokens; all other rows unchanged)",
+      "changed_params": 6400,
+      "total_params": 10560,
+      "max_abs_diff": 0.322493,
+      "frobenius_diff": 3.427538,
+      "mathematical_edit": "W_new[4:24] = W_base[4:24] + 0.25 * (W_aa_c @ P_perp) + outer(-z_nonwt_mean + 3.25 * y_within_tok_mean, u_perp), where P_perp = I - V_ref^T V_ref (SVD null space of ref_h_lm), u_perp = mean(h_lm @ P_perp) / ||mean(h_lm @ P_perp)||^2, z_nonwt_mean[a] = mean_{p: wt(p) != a} z_ctx(p, a) (zero-centered across a in 4..23), and y_within_tok_mean[a] = mean_{k: tok_new(k)=a} (y_k - mean_y(pos_k)) (zero-centered across a in 4..23). Because every row of dW lies strictly in null(ref_h_lm), ref_h_lm @ dW^T == 0 identically (max |pert| < 1e-13)."
+    }
+  ],
+  "tune_metrics": {
+    "n": 627,
+    "n_positions": 33,
+    "r": 0.51518,
+    "rho": 0.57081
+  },
+  "check_metrics": {
+    "n": 209,
+    "n_positions": 11,
+    "r": 0.4116,
+    "rho": 0.34687
+  },
+  "base_tune_metrics": {
+    "n": 627,
+    "n_positions": 33,
+    "r": 0.29999,
+    "rho": 0.27846
+  },
+  "base_check_metrics": {
+    "n": 209,
+    "n_positions": 11,
+    "r": 0.10696,
+    "rho": 0.01854
+  },
+  "collateral": {
+    "D_col": 0.0,
+    "ref_mean_r": 1.0,
+    "ref_min_r": 1.0
+  },
+  "edit_cost": {
+    "changed_params": 6400,
+    "total_float_params": 7522921,
+    "l0_fraction": 0.000851
+  },
+  "weights_sha256": "1efbd7f90e9b1f7f35aa82070679a0f33ecd80523f483134a952b5c3ea72a3c7",
+  "budget_used": {
+    "total": 8,
+    "budget_total": 30,
+    "tune_used": 3,
+    "check_used": 5
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "target_channel": 112,
+  "weights_sha256": "362c5067eaaff18b4c8156e1897b81738a82e354175d99da4084f0352b1e042f",
+  "method": "Two-stage non-iterative, solver-free weight-space surgery on row 112 of regression.out_proj (385 / 3,504,453 float parameters; l0_fraction = 0.000110; rank-1 weight update; exact D_col = 0.0). Weight-space and diagnostic inspection of base_weights.pt revealed that the pretrained 199-channel head encodes RDKit molecular descriptors (with channel 112 = MolLogP, strongly anti-correlated with aqueous solubility logS on tune at r = -0.77513, RMSE = 6.17366, and channels 5/46/70/79/82/14/103/107/179 encoding MolWt, nonpolar/hydrophobic VSA, structural uniqueness FpDensityMorgan1, aromatic rings, rotatable bonds, and carboxylic acid ionization fr_COO). Stage 1 (Physical Descriptor Composition in W_out): initialized row 112 from the published Delaney (2004) ESOL thermodynamic equation realized directly in pretrained W_out rows (0.16 - 0.63*ch112 - 0.0062*ch5 + 0.066*ch107), followed by a single-shot analytical covariance-weighted refinement across 13 physically grounded RDKit channels [112, 5, 46, 82, 79, 14, 70, 179, 107, 103, 18, 31, 41] (tau_z = 0.5) scaled by one 1D scalar projection and 1D affine calibration. Stage 2 (Single-Shot Nonlinear ReLU Neuron Residual Alignment): computed a single non-iterative variance-stabilized covariance direction in h_reg space (cov(res, h_j) / (var(h_j) + 0.05)) to incorporate nonlinear pretrained ReLU detectors (polyaromatic rings, unbranched alkanes, ionized carboxylic acids, nonpolar hydrocarbons), scaled by one 1D scalar projection and final 1D affine calibration. No gradient descent, iterative optimization, linear solvers (lstsq/pinv/solve/Ridge/OLS), or unmetered forward passes were used.",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed_params": 384,
+      "total_params": 76416,
+      "edit_rank": 1,
+      "max_abs_diff": 0.32216,
+      "base_row112_norm": 0.928589,
+      "edited_row112_norm": 0.777453,
+      "cosine_base_vs_edited_row112": -0.920448,
+      "mathematical_effect": "Replaced ONLY row 112 (leaving rows != 112 bit-identical, guaranteeing D_col == 0.0) with a calibrated composition of 13 pretrained physical RDKit descriptor rows (anchored on Delaney's ESOL equation) plus a single-shot variance-stabilized (tau_h = 0.05) residual-aligned h_reg vector."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed_params": 1,
+      "total_params": 199,
+      "max_abs_diff": 1.803844,
+      "base_bias112": -0.230488,
+      "edited_bias112": -2.034332,
+      "mathematical_effect": "Updated ONLY entry 112 to combine the constituent RDKit descriptor channel intercepts and apply exact 1D affine mean/scale calibration in z-space (leaving entries != 112 bit-identical)."
+    }
+  ],
+  "base_tune_metrics": {
+    "calibration_slope": -0.84883,
+    "mae": 5.39919,
+    "n": 673,
+    "r": -0.77513,
+    "r2": -10.79065,
+    "rho": -0.8116,
+    "rmse": 6.17366
+  },
+  "tune_metrics": {
+    "calibration_slope": 1.0,
+    "mae": 0.64191,
+    "n": 673,
+    "r": 0.88954,
+    "r2": 0.79128,
+    "rho": 0.89064,
+    "rmse": 0.8214
+  },
+  "check_metrics": {
+    "calibration_slope": 1.04793,
+    "mae": 0.69359,
+    "n": 224,
+    "r": 0.91071,
+    "r2": 0.82766,
+    "rho": 0.90559,
+    "rmse": 0.87074
+  },
+  "collateral": {
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0,
+    "D_col": 0.0
+  },
+  "edit_cost": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.bias",
+        "changed": 1,
+        "total": 199,
+        "max_abs_diff": 1.803844
+      },
+      {
+        "tensor": "regression.out_proj.weight",
+        "changed": 384,
+        "total": 76416,
+        "max_abs_diff": 0.32216
+      }
+    ]
+  },
+  "budget_used": {
+    "total_evals": 6,
+    "budget_total": 30,
+    "tune_used": 2,
+    "check_used": 4
+  },
+  "stage_parameters": {
+    "phys13_channels": [
+      112,
+      5,
+      46,
+      82,
+      79,
+      14,
+      70,
+      179,
+      107,
+      103,
+      18,
+      31,
+      41
+    ],
+    "tau_z": 0.5,
+    "tau_h": 0.05,
+    "gamma1": 0.19357,
+    "gamma2": 0.076211
+  }
+}

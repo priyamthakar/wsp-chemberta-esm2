@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lnpdb-wsp"
+version = "0.2.0"
+description = "Weight-Space Programming experiments and WeightBench v2 audit suite for ChemBERTa-77M-MTR, ESM-2, and LiON."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==2.3.3",
+    "scipy==1.17.1",
+    "scikit-learn==1.8.0",
+    "torch==2.15.0",
+    "safetensors==0.8.0",
+]
+
+[project.optional-dependencies]
+chem = [
+    "rdkit==2026.3.3",
+    "transformers==5.13.0",
+    "tokenizers==0.22.2",
+    "huggingface-hub==1.33.0",
+    "lightgbm==4.6.0",
+    "xgboost==3.3.0",
+    "tqdm==4.67.3",
+]
+bio = [
+    "transformers==5.13.0",
+    "huggingface-hub==1.33.0",
+    "safetensors==0.8.0",
+    "tqdm==4.67.3",
+]
+lion = [
+    "chemprop==1.7.0",
+    "rdkit==2026.3.3",
+    "numpy==1.26.4",
+    "pillow==13.0.0",
+]
+paper = [
+    "matplotlib==3.10.9",
+    "pillow==12.2.0",
+    "python-docx==1.2.0",
+    "pypdf==7.0.1",
+    "pymupdf==2.1",
+]
+dev = [
+    "pytest==9.0.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+norecursedirs = [
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".benchmarks",
+    "archive",
+    "archive_2026-11-22",
+    "data",
+    "results",
+    "wb_v2",
+    "wb_work",
+    "wb_sealed",
+    "wb_final_test",
+    "wb_final_b",
+    "wb_final_c",
+    "qa_render_*",
+    "bio_wsp/data",
+    "bio_wsp/models",
+    "bio_wsp/results",
+    "chem_wsp/data",
+    "chem_wsp/models",
+    "chem_wsp/results",
+]
+addopts = "-ra"

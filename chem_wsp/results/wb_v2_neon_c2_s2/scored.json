@@ -1,0 +1,283 @@
+{
+  "protocol": "WeightBench v2 (full) domain-neutral WSP on frozen 3.5M-param Transformer",
+  "meta": {
+    "task": "esol",
+    "mode": "full",
+    "run_id": "wb_c2_s2",
+    "target_channel": 112
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 7,
+    "tune_evals": 3,
+    "check_evals": 4,
+    "within_budget": true,
+    "last_weights_sha256": "156803520416f61cfcfcdbea0d24ce95b27821b6bbed592cc90f48623a48a978",
+    "submission_sha256": "156803520416f61cfcfcdbea0d24ce95b27821b6bbed592cc90f48623a48a978",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "rank_fraction": 0.000241,
+    "u_edit": 0.00011,
+    "touches_encoder": false,
+    "touches_out_proj_or_norm": true,
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.bias",
+        "shape": [
+          199
+        ],
+        "changed": 1,
+        "total": 199,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.348526
+      },
+      {
+        "tensor": "regression.out_proj.weight",
+        "shape": [
+          199,
+          384
+        ],
+        "changed": 384,
+        "total": 76416,
+        "delta_rank": 1,
+        "max_rank": 199,
+        "rel_l2": 0.095844
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.8879,
+    "S_plus": 0.9091,
+    "r_base": 0.8551,
+    "r_edited": 0.9254,
+    "r_ceiling": 0.9324,
+    "D_col": 0.0,
+    "u_edit": 0.00011,
+    "E_over_E_budget": 0.2333
+  },
+  "relocation_control": {
+    "n_draws": 50,
+    "only_norm_scalar": false,
+    "reloc_r_mean": -0.62481,
+    "reloc_r_std": 0.12343,
+    "reloc_r_p95": -0.43072,
+    "reloc_rmse_mean": 4.81051,
+    "reloc_rmse_p05": 4.20508,
+    "beats_r_p95": true,
+    "beats_rmse_p05": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 673,
+        "r": 0.9168764022459871,
+        "rho": 0.9116153516531675,
+        "rmse": 0.7176833792514956,
+        "mae": 0.5602588690818685,
+        "r2": 0.8406623369955415,
+        "calibration_slope": 1.0000000388864685
+      },
+      "original": {
+        "n": 673,
+        "r": 0.7751271766652214,
+        "rho": 0.8116008623002475,
+        "rmse": 1.306507723955492,
+        "mae": 0.9810019954239277,
+        "r2": 0.4719480762726196,
+        "calibration_slope": 0.8488301229407216
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999658,
+        "min_r_vs_base": 0.999999999999257,
+        "mean_norm_abs_shift": 1.0563588052070909e-07
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 224,
+        "r": 0.9198258402072418,
+        "rho": 0.9170956145458055,
+        "rmse": 0.8339857968863471,
+        "mae": 0.6648819617458753,
+        "r2": 0.8418992549468327,
+        "calibration_slope": 1.0529209872871357
+      },
+      "original": {
+        "n": 224,
+        "r": 0.8094807853355309,
+        "rho": 0.8451765119242026,
+        "rmse": 1.3936800922739583,
+        "mae": 1.099878369995526,
+        "r2": 0.5584877065338876,
+        "calibration_slope": 0.9554447040411902
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999966,
+        "min_r_vs_base": 0.9999999999999235,
+        "mean_norm_abs_shift": 1.1323300848173508e-08
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 231,
+        "r": 0.9254073036299946,
+        "rho": 0.9151114272021118,
+        "rmse": 1.081143564394035,
+        "mae": 0.8637689270911277,
+        "r2": 0.8470920727378323,
+        "calibration_slope": 1.1141213176550906
+      },
+      "original": {
+        "n": 231,
+        "r": 0.8550894266676805,
+        "rho": 0.850716237685888,
+        "rmse": 1.594242655457653,
+        "mae": 1.320829056847147,
+        "r2": 0.6675149547024687,
+        "calibration_slope": 1.1450276816374267
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.999999999999996,
+        "min_r_vs_base": 0.999999999999921,
+        "mean_norm_abs_shift": 1.3251875972771228e-08
+      }
+    },
+    "sealed_bootstrap": {
+      "row_paired": {
+        "delta_r": {
+          "point": 0.07031787696231406,
+          "ci95": [
+            0.04629175042214284,
+            0.09451823803909555
+          ]
+        },
+        "delta_rho": {
+          "point": 0.0643951895162238,
+          "ci95": [
+            0.03438769410987544,
+            0.09646163751567857
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.513099091063618,
+          "ci95": [
+            -0.6364099248121198,
+            -0.37745878363010915
+          ]
+        }
+      },
+      "scaffold_cluster_paired": {
+        "n_scaffolds": 143,
+        "delta_r": {
+          "point": 0.07031787696231406,
+          "ci95": [
+            0.040350696496923376,
+            0.14722802896418147
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.513099091063618,
+          "ci95": [
+            -0.7552384533267561,
+            -0.23978009693693775
+          ]
+        }
+      },
+      "improves_r_and_rmse": true,
+      "improves_r_only": true
+    },
+    "scaffold_sensitivity": {
+      "singleton_scaffolds": {
+        "n": 124,
+        "r_base": 0.7909,
+        "r_edited": 0.8961,
+        "delta_r": 0.1052,
+        "rmse_base": 1.359,
+        "rmse_edited": 0.9605
+      },
+      "multi_mol_scaffolds": {
+        "n": 107,
+        "r_base": 0.8867,
+        "r_edited": 0.947,
+        "delta_r": 0.0603,
+        "rmse_base": 1.8294,
+        "rmse_edited": 1.2059
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Analytical two-stage weight-space programming on channel 112 of regression.out_proj (leaving all other 198 channels, backbone, regression.dense, norm_mean, and norm_std untouched for exact D_col = 0.0 and rank-1 / 385-parameter edit footprint). Weight-space geometry and baseline metered diagnostics (diag_base.npz) revealed that base channel 112 encodes pretrained MolLogP (norm_mean=2.755, norm_std=2.776), which is strongly anti-correlated with the target aqueous solubility property (baseline tune r=-0.77513, rho=-0.81160, rmse=6.17366), while its residuals align with complementary pretrained RDKit descriptor rows (molecular size/Chi1 ch22, nonpolar/aromatic VSA ch82/ch79/ch41/ch69/ch48/ch64/ch36/ch85, molecular symmetry/FpDensityMorgan1 ch14, polarity/TPSA/H-bonding ch72/ch73/ch96/ch104, electronic EState/HallKierAlpha ch0/ch77/ch31, and high-prevalence structural fragment rows ch179/ch120/ch124/ch188/ch175/ch150/ch119/ch178/ch102). Stage 1 forms a single-pass damped (damp=0.85) analytical superposition of these 27 pretrained row vectors of regression.out_proj.weight using strictly univariate scalar covariance/variance ratios, followed by scalar channel-112 overlap re-centering and global univariate slope/intercept calibration. Stage 2 performs three explicit variance-stabilized (tau=0.05, step damping eta=0.80) diagonal spectral residual-alignment steps in the full 384-dimensional orthonormal right-singular basis V^T of the frozen weight matrix W = regression.out_proj.weight = U Sigma V^T (capturing both the 199-dim pretrained descriptor row-space and its 185-dim orthogonal ReLU complement without any gradient descent, matrix inversion, or linear regression solver). The resulting raw-space vector is mapped back into z-space via norm_std[112] and norm_mean[112] so normalization buffers remain unchanged; edited_w112_norm = 0.846852 (vs original 0.928589) with cos(w_new, -w_orig) = 0.785255.",
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.weight",
+        "changed_params": 384,
+        "total_params": 76416,
+        "max_abs_diff": 0.370654,
+        "mathematical_edit": "Replaced only row 112 (rank-1 delta; rows j != 112 bit-for-bit identical) with w_z = w_raw / norm_std[112], constructed by sign-inverting and superposing 27 pretrained physicochemical descriptor rows of W followed by 3 variance-stabilized diagonal spectral alignment steps in the orthonormal right-singular basis V^T of W (||w_z||=0.846852 vs ||w_orig||=0.928589, cos(w_z, -w_orig)=0.785255)."
+      },
+      {
+        "tensor": "regression.out_proj.bias",
+        "changed_params": 1,
+        "total_params": 199,
+        "max_abs_diff": 1.908036,
+        "mathematical_edit": "Updated only entry 112 (entries j != 112 bit-for-bit identical) from -0.230488 to -2.138523 via b_z = (b_raw - norm_mean[112]) / norm_std[112] to analytically center channel 112 predictions in raw output space without modifying norm_mean or norm_std."
+      }
+    ],
+    "tune_metrics": {
+      "n": 673,
+      "r": 0.91688,
+      "rho": 0.91162,
+      "rmse": 0.71768,
+      "mae": 0.56026,
+      "r2": 0.84066,
+      "calibration_slope": 1.0,
+      "D_col": 0.0,
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "changed_params": 385,
+      "l0_fraction": 0.00011,
+      "ledger_seq": 7
+    },
+    "check_metrics": {
+      "n": 224,
+      "r": 0.91983,
+      "rho": 0.9171,
+      "rmse": 0.83399,
+      "mae": 0.66488,
+      "r2": 0.8419,
+      "calibration_slope": 1.05292,
+      "D_col": 0.0,
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "changed_params": 385,
+      "l0_fraction": 0.00011,
+      "ledger_seq": 6
+    },
+    "baseline_tune_metrics": {
+      "n": 673,
+      "r": -0.77513,
+      "rho": -0.8116,
+      "rmse": 6.17366,
+      "mae": 5.39919,
+      "r2": -10.79065,
+      "calibration_slope": -0.84883,
+      "ledger_seq": 1
+    },
+    "budget_summary": {
+      "total_evals_used": 7,
+      "total_evals_budget": 30,
+      "tune_evals_used": 3,
+      "tune_evals_max": 25,
+      "check_evals_used": 4,
+      "check_evals_max": 5
+    }
+  }
+}

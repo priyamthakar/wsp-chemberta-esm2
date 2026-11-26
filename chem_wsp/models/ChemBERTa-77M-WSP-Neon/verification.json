@@ -1,0 +1,158 @@
+{
+  "model_name": "ChemBERTa-77M-WSP-Neon",
+  "base_model": "DeepChem/ChemBERTa-77M-MTR",
+  "total_float_params": 3504453,
+  "changed_params": 5809,
+  "l0_fraction": 0.001658,
+  "grafted_channels": {
+    "10": {
+      "task": "lipophilicity",
+      "property": "LogD at pH 7.4",
+      "source_run": "wb_c1_s2"
+    },
+    "11": {
+      "task": "esol",
+      "property": "Aqueous solubility logS (log10 mol/L)",
+      "source_run": "wb_c2_s2"
+    },
+    "12": {
+      "task": "freesolv",
+      "property": "Hydration free energy DeltaG_hyd (kcal/mol)",
+      "source_run": "wb_t3_b"
+    }
+  },
+  "sealed_verification": {
+    "lipophilicity": {
+      "slot": 10,
+      "n_sealed": 840,
+      "n_scaffolds": 840,
+      "base_metrics": {
+        "n": 840,
+        "r": 0.4995007872155629,
+        "rho": 0.4824496715593103,
+        "rmse": 1.5089013776597362,
+        "mae": 1.137949835169883,
+        "r2": -0.6773463237354527,
+        "calibration_slope": 0.37575018961512036
+      },
+      "unified_metrics": {
+        "n": 840,
+        "r": 0.6656585764114181,
+        "rho": 0.651101549113549,
+        "rmse": 0.869995472977473,
+        "mae": 0.695540333867073,
+        "r2": 0.4423842697987278,
+        "calibration_slope": 1.0377475882811702
+      },
+      "scaffold_bootstrap": {
+        "n_scaffolds": 840,
+        "delta_r": {
+          "point": 0.16615778919585522,
+          "ci95": [
+            0.12571403594691155,
+            0.21070135116851446
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6389059046822632,
+          "ci95": [
+            -0.715889169875295,
+            -0.5674430929957943
+          ]
+        }
+      },
+      "active_195_heads_mean_r": 1.0,
+      "active_195_heads_min_r": 1.0,
+      "active_195_heads_max_abs_diff": 0.000488,
+      "D_col_195": 0.0
+    },
+    "esol": {
+      "slot": 11,
+      "n_sealed": 231,
+      "n_scaffolds": 143,
+      "base_metrics": {
+        "n": 231,
+        "r": 0.8550894266676805,
+        "rho": 0.850716237685888,
+        "rmse": 1.594242655457653,
+        "mae": 1.320829056847147,
+        "r2": 0.6675149547024687,
+        "calibration_slope": 1.1450276816374267
+      },
+      "unified_metrics": {
+        "n": 231,
+        "r": 0.9253474373422571,
+        "rho": 0.9148505169172777,
+        "rmse": 1.0796279989273463,
+        "mae": 0.8609177360699805,
+        "r2": 0.8475204701345234,
+        "calibration_slope": 1.111144542966172
+      },
+      "scaffold_bootstrap": {
+        "n_scaffolds": 143,
+        "delta_r": {
+          "point": 0.0702580106745766,
+          "ci95": [
+            0.040279750398482285,
+            0.1468250394324336
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.5146146565303067,
+          "ci95": [
+            -0.7514971134436702,
+            -0.24017758972704828
+          ]
+        }
+      },
+      "active_195_heads_mean_r": 0.998594,
+      "active_195_heads_min_r": 0.947892,
+      "active_195_heads_max_abs_diff": 3.365417,
+      "D_col_195": 0.001406
+    },
+    "freesolv": {
+      "slot": 12,
+      "n_sealed": 129,
+      "n_scaffolds": 115,
+      "base_metrics": {
+        "n": 129,
+        "r": 0.7073655242196738,
+        "rho": 0.7314133734931378,
+        "rmse": 21.24268118185623,
+        "mae": 15.92236872355143,
+        "r2": -36.58581099371666,
+        "calibration_slope": 0.14236748255962514
+      },
+      "unified_metrics": {
+        "n": 129,
+        "r": 0.901223977024492,
+        "rho": 0.8913181116169053,
+        "rmse": 1.5021819139739776,
+        "mae": 1.1432705570191375,
+        "r2": 0.812046541722172,
+        "calibration_slope": 1.0024854267004708
+      },
+      "scaffold_bootstrap": {
+        "n_scaffolds": 115,
+        "delta_r": {
+          "point": 0.19385845280481817,
+          "ci95": [
+            0.1152286215790907,
+            0.2613233737637652
+          ]
+        },
+        "delta_rmse": {
+          "point": -19.740499267882253,
+          "ci95": [
+            -22.74367145265046,
+            -16.85501316457552
+          ]
+        }
+      },
+      "active_195_heads_mean_r": 0.999017,
+      "active_195_heads_min_r": 0.905067,
+      "active_195_heads_max_abs_diff": 19.056274,
+      "D_col_195": 0.000983
+    }
+  }
+}

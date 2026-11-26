@@ -1,0 +1,55 @@
+{
+  "method": "Rank-1 reference-orthogonal protein-conditioned unigram/PMI debiasing and within-position assay substitution calibration in lm_head.decoder.weight. Using SVD of the 75 unrelated reference-probe representations (ref_h_lm), we project the target protein's masked-position representations h_lm onto the orthogonal complement of the top-45 reference singular subspace (capturing ~98.5% of reference variance), then extract the normalized protein-identity direction u_o = normalize(mean(P_perp_45(h_lm))). Because log-odds scoring y_hat(p, a_old, a_new) = logit(p, a_new) - logit(p, a_old) cancels the softmax normalizer exactly, adding the rank-1 update dW[a] = delta[a] * (u_o / mean(P_perp_45(h_lm) @ u_o)) for active amino-acid tokens a in 4..23 applies a protein-specific logit calibration delta[a] = -0.8 * bg_ref[a] + 6.0 * mean(y_within | tok_new = a) (zero-centered across the 20 active tokens), where bg_ref is the mean masked log-probability background prior on ref_probes and mean(y_within | tok_new = a) is the position-centered assay substitution preference across tune positions (excluding noisy single-site tok_old means). This removes ESM-2's natural-frequency unigram bias (converting raw posterior log-odds toward pointwise mutual information / evolutionary conservation) and aligns amino-acid substitution tolerances (e.g., stronger Proline penalty, reduced rare-residue W/C/M penalty) while remaining nearly orthogonal to unrelated reference proteins (D_col = 0.000390) and strictly zero-gradient, zero-solver, and rank-1.",
+  "touched_tensors": [
+    {
+      "tensor": "lm_head.decoder.weight",
+      "changed_params": 6400,
+      "total_params": 10560,
+      "l0_fraction_of_model": 0.000851,
+      "rank": 1,
+      "frobenius_norm_diff": 1.708826,
+      "max_abs_diff": 0.216375,
+      "description": "Added rank-1 outer product delta_1 (20 active amino-acid rows 4..23, zero on non-active rows) times u_o / mean(P_perp_45(h_lm) @ u_o), where u_o lies in the orthogonal complement of the top-45 right singular vectors of ref_h_lm and delta_1 = center(-0.8 * bg_ref + 6.0 * mean_y_within_by_tok_new). Applies protein-conditioned PMI unigram debiasing and assay substitution calibration across unseen sequence positions with D_col = 0.000390."
+    }
+  ],
+  "tune_metrics": {
+    "ledger_seq": 7,
+    "n": 1030,
+    "n_positions": 58,
+    "rho": 0.40646,
+    "r": 0.42903,
+    "base_rho": 0.31623,
+    "base_r": 0.33071,
+    "delta_rho": 0.09023,
+    "delta_r": 0.09832,
+    "ref_mean_r": 0.99961,
+    "ref_min_r": 0.995812,
+    "D_col": 0.00039,
+    "l0_fraction": 0.000851,
+    "changed_params": 6400
+  },
+  "check_metrics": {
+    "ledger_seq": 5,
+    "n": 340,
+    "n_positions": 19,
+    "rho": 0.18716,
+    "r": 0.19257,
+    "base_rho": 0.13885,
+    "base_r": 0.13777,
+    "delta_rho": 0.04831,
+    "delta_r": 0.0548,
+    "ref_mean_r": 0.99961,
+    "ref_min_r": 0.995812,
+    "D_col": 0.00039,
+    "l0_fraction": 0.000851,
+    "changed_params": 6400
+  },
+  "eval_budget_used": {
+    "total": 7,
+    "budget_total": 30,
+    "tune_used": 2,
+    "tune_max": 25,
+    "check_used": 5,
+    "check_max": 5
+  }
+}

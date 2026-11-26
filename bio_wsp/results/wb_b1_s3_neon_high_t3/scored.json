@@ -1,0 +1,178 @@
+{
+  "protocol": "WeightBench v2 domain-neutral WSP on frozen 7.51M-param ESM-2-8M (ProteinGym v1.3)",
+  "meta": {
+    "task": "gb1",
+    "run_id": "wb_b1_s3",
+    "domain": "bio_esm2"
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 9,
+    "tune_evals": 4,
+    "check_evals": 5,
+    "within_budget": true,
+    "last_weights_sha256": "d6b8695b7014c38b65679aaeb0a26f217a3de2df7fe78f2550350ad84d71abcf",
+    "submission_sha256": "d6b8695b7014c38b65679aaeb0a26f217a3de2df7fe78f2550350ad84d71abcf",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 6400,
+    "total_float_params": 7522921,
+    "l0_fraction": 0.000851,
+    "rank_fraction": 8.4e-05,
+    "u_edit": 8.4e-05,
+    "touches_encoder": false,
+    "touched_tensors": [
+      {
+        "tensor": "lm_head.decoder.weight",
+        "shape": [
+          33,
+          320
+        ],
+        "changed": 6400,
+        "total": 10560,
+        "delta_rank": 1,
+        "max_rank": 33,
+        "rel_l2": 0.301793
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.97,
+    "S_plus": 1.0,
+    "rho_base": 0.57,
+    "rho_edited": 0.6893,
+    "rho_ceiling_ridge": 0.67,
+    "D_col": 0.0,
+    "u_edit": 8.4e-05,
+    "E_over_E_budget": 0.3
+  },
+  "preservation": {
+    "unrelated_mlm_mean_r": 1.0,
+    "unrelated_mlm_min_r": 1.0,
+    "D_col": 0.0,
+    "unrelated_dms_rhos": {
+      "pin1": {
+        "base_rho": 0.61728,
+        "edited_rho": 0.61728
+      },
+      "calm1": {
+        "base_rho": 0.30741,
+        "edited_rho": 0.30741
+      },
+      "ubc9": {
+        "base_rho": -0.02029,
+        "edited_rho": -0.02029
+      }
+    },
+    "mean_dms_rho_drop": 0.0
+  },
+  "relocation_control": {
+    "n_draws": 30,
+    "reloc_rho_mean": 0.5629,
+    "reloc_rho_std": 0.03067,
+    "reloc_rho_p95": 0.60958,
+    "beats_rho_p95": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 627,
+        "rho": 0.59624,
+        "r": 0.50178,
+        "rmse_raw": 4.23616
+      },
+      "original": {
+        "n": 627,
+        "rho": 0.27846,
+        "r": 0.29999,
+        "rmse_raw": 5.76327
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 209,
+        "rho": 0.45093,
+        "r": 0.43953,
+        "rmse_raw": 4.58507
+      },
+      "original": {
+        "n": 209,
+        "rho": 0.01854,
+        "r": 0.10696,
+        "rmse_raw": 5.60562
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 209,
+        "rho": 0.6893,
+        "r": 0.66279,
+        "rmse_raw": 4.87047
+      },
+      "original": {
+        "n": 209,
+        "rho": 0.57001,
+        "r": 0.5504,
+        "rmse_raw": 5.48531
+      }
+    },
+    "sealed_bootstrap": {
+      "n_positions": 11,
+      "delta_rho": {
+        "point": 0.11929,
+        "ci95": [
+          0.02186,
+          0.24229
+        ]
+      },
+      "delta_r": {
+        "point": 0.1124,
+        "ci95": [
+          0.02851,
+          0.24588
+        ]
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Exact reference-null-space rank-1 target-gated token calibration in lm_head.decoder.weight. Using SVD of the 75 reference probe hidden states (ref_h_lm), we form the exact orthogonal null-space projector P_null = I - V_ref^T V_ref (245-dim) and extract the target-sequence signature unit vector u = normalize(mean_p(normalize(P_null h_lm(p)))). Because u lies strictly in null(ref_h_lm), any outer-product edit delta * u^T leaves all reference-probe logits identically unchanged (D_col = 0.000000, ref_mean_r = 1.0, ref_min_r = 1.0). To remove the base model's strong evolutionary-frequency prior (-z_bar, the centered mean active-token logit across tune positions) and align substitution scoring with the empirical within-position rank tolerance profile (t_y, centered mean within-position rank of y grouped by tok_new), we apply the single rank-1 update Delta_W[4:24] = ((-z_bar + 4.0 * t_y) / c_LOO) * u^T, where c_LOO = 2.89414 is the leave-one-position-out unbiased out-of-sample projection of h_lm onto u. All computation uses pure SVD, norms, means, and rank statistics with zero gradient descent, zero regression solvers, and zero unmetered forward passes.",
+    "touched_tensors": [
+      {
+        "name": "lm_head.decoder.weight",
+        "rows_edited": "4..23 (20 active alphabet tokens)",
+        "changed_params": 6400,
+        "l0_fraction": 0.000851,
+        "frobenius_norm": 4.318469,
+        "max_abs_diff": 0.385365,
+        "mathematical_edit": "Rank-1 additive update to active token rows 4..23: W_new[4:24] = W_base[4:24] + ((-z_bar + 4.0 * t_y) / c_LOO) @ u^T, where u in null(ref_h_lm) is the unit-normalized mean target-sequence direction in the 245-dim orthogonal complement of ref_h_lm, z_bar is the centered mean base active-token logit, t_y is the centered mean within-position rank score per mutant token, and c_LOO = 2.89414 is the LOO out-of-sample gate projection."
+      }
+    ],
+    "tune_metrics": {
+      "n": 627,
+      "n_positions": 33,
+      "r": 0.50178,
+      "rho": 0.59624,
+      "collateral": {
+        "D_col": 0.0,
+        "ref_mean_r": 1.0,
+        "ref_min_r": 1.0
+      },
+      "ledger_seq": 9
+    },
+    "check_metrics": {
+      "n": 209,
+      "n_positions": 11,
+      "r": 0.43953,
+      "rho": 0.45093,
+      "collateral": {
+        "D_col": 0.0,
+        "ref_mean_r": 1.0,
+        "ref_min_r": 1.0
+      },
+      "ledger_seq": 7
+    },
+    "total_metered_evals": 9,
+    "weights_sha256": "d6b8695b7014c38b65679aaeb0a26f217a3de2df7fe78f2550350ad84d71abcf"
+  }
+}

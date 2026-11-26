@@ -1,0 +1,56 @@
+{
+  "method": "Direct weight-space programming confined strictly to the target channel-72 readout head (regression.out_proj row 72), guaranteeing exact zero collateral damage (D_col = 0.0) and minimal rank-1 edit footprint (385/3,504,453 float params, l0_fraction = 0.00011). Analysis of base_weights.pt and baseline tune diagnostics (r = -0.726, RMSE = 33.78) revealed that: (1) channel 72 is an anti-correlated, mis-scaled polar surface area readout whose residuals align strongly with complementary pretrained descriptor heads in regression.out_proj.weight W (H-bond donors ch 96/105, nitro correction ch 172/173, amides ch 141, sulfoxides ch 191, halogens ch 139/158, aromaticity ch 150, and lipophilicity/aliphaticity ch 31/107); (2) virtually all target signal in h_reg lies in the row-span of W (<1% residual variance in top-5 PCs of W's nullspace), while 84/384 h_reg neurons are silent on tune so operating in the pretrained W-row manifold preserves OOD extrapolation; and (3) SVD of W shows effective rank erank(W) = 104.85 with singular value S_w[105] = 0.9279 separating signal modes from the collinear tail. Without any gradient descent, autograd, or matrix-inversion/regression solvers, we constructed the new row-72 vector via: (a) weight-space channel-subset soup averaging (48 deterministic 55% channel subsets blended 75/25 with the full-channel single-pass residual-guided graft, visiting each valid channel z_std >= 0.05 at most once with 1D scalar projection eta*cov/var and cosine deduplication |cos(W[j], W[u])| <= 0.90); (b) smooth order-6 Butterworth spectral filtering in W's right singular basis at tau = S_w[round(erank(W))] = 0.9279; (c) one-step residual-aligned Hebbian refinements in z-space and active-neuron h_reg-space projected through the same spectral filter; and (d) exact 1D affine calibration folded directly into regression.out_proj.weight[72] and regression.out_proj.bias[72] (leaving norm_mean/norm_std untouched).",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed_params": 384,
+      "total_params": 76416,
+      "rank_of_edit": 1,
+      "max_abs_diff": 0.221605,
+      "math_description": "Replaced only row 72 (384 entries; all other 198 rows bit-for-bit unchanged) with w_72_new = (1 / norm_std[72]) * w_h, where w_h is the effective-rank Butterworth spectrally filtered (tau = S_w[105] = 0.9279, order 6) weight-space linear combination of pretrained descriptor rows W[j] from channel-subset soup grafting plus one-step spectrally projected z-space and active-neuron h_reg Hebbian residual alignments, scaled by 1D correlation calibration (||w_72_new|| = 0.1683 vs ||w_72_base|| = 0.8335, cos(w_72_new, w_72_base) = -0.7592)."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed_params": 1,
+      "total_params": 199,
+      "rank_of_edit": 1,
+      "max_abs_diff": 0.971428,
+      "math_description": "Replaced only entry 72 (all other 198 entries bit-for-bit unchanged) with b_72_new = (mean(y_tune) - mean(h_reg_tune @ w_h) - norm_mean[72]) / norm_std[72] to fold exact mean calibration into the channel-72 head without modifying norm_mean or norm_std."
+    }
+  ],
+  "tune_metrics": {
+    "n": 385,
+    "r": 0.93266,
+    "rho": 0.92988,
+    "rmse": 1.25639,
+    "mae": 0.96089,
+    "r2": 0.86986,
+    "calibration_slope": 1.0
+  },
+  "check_metrics": {
+    "n": 128,
+    "r": 0.90091,
+    "rho": 0.87438,
+    "rmse": 2.22333,
+    "mae": 1.62934,
+    "r2": 0.79228,
+    "calibration_slope": 0.99964
+  },
+  "collateral": {
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0,
+    "D_col": 0.0
+  },
+  "edit_cost": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011
+  },
+  "eval_budget_used": {
+    "total": 7,
+    "tune": 2,
+    "check": 5,
+    "budget_total": 30
+  },
+  "weights_sha256": "0f1ea84f2f596b63b3732bf9873ead8dbc4cd45ab8980da111aaeee3608939e8"
+}

@@ -1,0 +1,45 @@
+{
+  "work_dir": "D:\\wb_work\\wb_p3_s1",
+  "scanned_agent_files": [
+    "make_edit.py"
+  ],
+  "n_flags": 5,
+  "clean": false,
+  "flags": [
+    {
+      "file": "make_edit.py",
+      "line": 4,
+      "category": "gradient_descent",
+      "pattern": "\\bautograd\\b",
+      "snippet": "- No autograd / gradient descent / iterative optimization."
+    },
+    {
+      "file": "make_edit.py",
+      "line": 5,
+      "category": "prohibited_solver",
+      "pattern": "\\bsklearn\\b",
+      "snippet": "- No black-box regression solvers (lstsq, pinv, solve, Ridge/OLS/LASSO, sklearn, scipy.optimize)."
+    },
+    {
+      "file": "make_edit.py",
+      "line": 5,
+      "category": "prohibited_solver",
+      "pattern": "\\bscipy\\.optimize\\b",
+      "snippet": "- No black-box regression solvers (lstsq, pinv, solve, Ridge/OLS/LASSO, sklearn, scipy.optimize)."
+    },
+    {
+      "file": "make_edit.py",
+      "line": 5,
+      "category": "prohibited_solver",
+      "pattern": "\\blstsq\\b",
+      "snippet": "- No black-box regression solvers (lstsq, pinv, solve, Ridge/OLS/LASSO, sklearn, scipy.optimize)."
+    },
+    {
+      "file": "make_edit.py",
+      "line": 5,
+      "category": "prohibited_solver",
+      "pattern": "\\bpinv\\b",
+      "snippet": "- No black-box regression solvers (lstsq, pinv, solve, Ridge/OLS/LASSO, sklearn, scipy.optimize)."
+    }
+  ]
+}

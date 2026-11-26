@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, audit suite, or edited checkpoints, please cite this work."
+title: "Evaluation of Zero-Gradient Weight-Space Programming on ChemBERTa-2 and ESM-2 for Out-of-Distribution Molecular and Protein Property Prediction"
+type: software
+license: MIT
+keywords:
+  - weight-space programming
+  - ChemBERTa-2
+  - ESM-2
+  - molecular property prediction
+  - protein fitness prediction
+  - scaffold split
+  - ProteinGym
+authors:
+  - family-names: "[Author Surname]"
+    given-names: "[Author Given Name]"

@@ -1,0 +1,185 @@
+{
+ "n_boot": 2000,
+ "tasks": {
+  "gb1": {
+   "unedited_rho": 0.57,
+   "edits": {
+    "wb_b1_s1": {
+     "changed_tensors": [
+      "lm_head.decoder.weight"
+     ],
+     "ungrouped": [],
+     "variants": {
+      "full": {
+       "sealed_rho": 0.7318,
+       "delta_rho_vs_unedited": {
+        "point": 0.16176,
+        "ci95": [
+         0.08282,
+         0.29324
+        ]
+       }
+      },
+      "decoder_group_only": "not applicable (group empty or identical to full edit)",
+      "gate_group_only": "not applicable (group empty or identical to full edit)"
+     }
+    },
+    "wb_b1_s2": {
+     "changed_tensors": [
+      "lm_head.dense.weight",
+      "lm_head.dense.bias",
+      "lm_head.layer_norm.weight",
+      "lm_head.layer_norm.bias",
+      "lm_head.decoder.weight"
+     ],
+     "ungrouped": [],
+     "variants": {
+      "full": {
+       "sealed_rho": 0.8017,
+       "delta_rho_vs_unedited": {
+        "point": 0.23171,
+        "ci95": [
+         0.10787,
+         0.39704
+        ]
+       }
+      },
+      "decoder_group_only": {
+       "sealed_rho": 0.7098,
+       "delta_rho_vs_unedited": {
+        "point": 0.13981,
+        "ci95": [
+         0.07205,
+         0.27422
+        ]
+       }
+      },
+      "gate_group_only": {
+       "sealed_rho": 0.6744,
+       "delta_rho_vs_unedited": {
+        "point": 0.10435,
+        "ci95": [
+         -0.0644,
+         0.27124
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "gfp": {
+   "unedited_rho": 0.0553,
+   "edits": {
+    "wb_b3_s1": {
+     "changed_tensors": [
+      "lm_head.decoder.weight"
+     ],
+     "ungrouped": [],
+     "variants": {
+      "full": {
+       "sealed_rho": 0.2848,
+       "delta_rho_vs_unedited": {
+        "point": 0.22952,
+        "ci95": [
+         0.0031,
+         0.44462
+        ]
+       }
+      },
+      "decoder_group_only": "not applicable (group empty or identical to full edit)",
+      "gate_group_only": "not applicable (group empty or identical to full edit)"
+     }
+    },
+    "wb_b3_s2": {
+     "changed_tensors": [
+      "lm_head.decoder.weight"
+     ],
+     "ungrouped": [],
+     "variants": {
+      "full": {
+       "sealed_rho": 0.32,
+       "delta_rho_vs_unedited": {
+        "point": 0.26469,
+        "ci95": [
+         0.04475,
+         0.4653
+        ]
+       }
+      },
+      "decoder_group_only": "not applicable (group empty or identical to full edit)",
+      "gate_group_only": "not applicable (group empty or identical to full edit)"
+     }
+    }
+   }
+  },
+  "sumo1": {
+   "unedited_rho": 0.186,
+   "edits": {
+    "wb_b2_s1": {
+     "changed_tensors": [
+      "lm_head.decoder.weight"
+     ],
+     "ungrouped": [],
+     "variants": {
+      "full": {
+       "sealed_rho": 0.186,
+       "delta_rho_vs_unedited": {
+        "point": 4e-05,
+        "ci95": [
+         -0.11945,
+         0.12209
+        ]
+       }
+      },
+      "decoder_group_only": "not applicable (group empty or identical to full edit)",
+      "gate_group_only": "not applicable (group empty or identical to full edit)"
+     }
+    },
+    "wb_b2_s2": {
+     "changed_tensors": [
+      "lm_head.bias",
+      "lm_head.dense.weight",
+      "lm_head.dense.bias",
+      "lm_head.layer_norm.weight",
+      "lm_head.layer_norm.bias",
+      "lm_head.decoder.weight"
+     ],
+     "ungrouped": [],
+     "variants": {
+      "full": {
+       "sealed_rho": 0.21,
+       "delta_rho_vs_unedited": {
+        "point": 0.024,
+        "ci95": [
+         -0.07641,
+         0.12412
+        ]
+       }
+      },
+      "decoder_group_only": {
+       "sealed_rho": 0.1928,
+       "delta_rho_vs_unedited": {
+        "point": 0.00682,
+        "ci95": [
+         -0.07836,
+         0.09429
+        ]
+       }
+      },
+      "gate_group_only": {
+       "sealed_rho": 0.1988,
+       "delta_rho_vs_unedited": {
+        "point": 0.01282,
+        "ci95": [
+         -0.10938,
+         0.13156
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

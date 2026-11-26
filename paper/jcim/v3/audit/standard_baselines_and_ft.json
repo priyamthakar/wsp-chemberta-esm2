@@ -1,0 +1,336 @@
+{
+  "chemistry": {
+    "lipophilicity": {
+      "ecfp4_ridge": {
+        "alpha": 10.0,
+        "check_r": 0.6153,
+        "sealed": {
+          "r": 0.5968,
+          "rho": 0.5881,
+          "rmse": 0.9625
+        }
+      },
+      "ecfp4_rf": {
+        "cfg": {
+          "max_depth": null,
+          "min_samples_leaf": 3
+        },
+        "check_r": 0.5105,
+        "sealed": {
+          "r": 0.5481,
+          "rho": 0.5391,
+          "rmse": 0.9796
+        }
+      },
+      "ecfp4_xgb": {
+        "cfg": {
+          "max_depth": 6,
+          "lr": 0.1
+        },
+        "check_r": 0.5764,
+        "sealed": {
+          "r": 0.5927,
+          "rho": 0.5694,
+          "rmse": 0.9437
+        }
+      },
+      "chemberta_ft_head": {
+        "best_cfg": {
+          "lr": 0.005,
+          "epoch": 70
+        },
+        "check_r": 0.564,
+        "sealed": {
+          "r": 0.5465,
+          "rho": 0.5991,
+          "rmse": 1.0435
+        },
+        "sealed_collateral": {
+          "D_col": 0.0,
+          "mean_r": 1.0,
+          "min_r": 1.0
+        },
+        "wall_s": 12.4
+      },
+      "chemberta_ft_full": {
+        "best_cfg": {
+          "lr": 0.0002,
+          "epoch": 6
+        },
+        "check_r": 0.7281,
+        "sealed": {
+          "r": 0.7549,
+          "rho": 0.7668,
+          "rmse": 0.8182
+        },
+        "sealed_collateral": {
+          "D_col": 0.05355,
+          "mean_r": 0.94645,
+          "min_r": 0.04468
+        },
+        "wall_s": 1009.3
+      }
+    },
+    "esol": {
+      "ecfp4_ridge": {
+        "alpha": 10.0,
+        "check_r": 0.7665,
+        "sealed": {
+          "r": 0.8481,
+          "rho": 0.869,
+          "rmse": 1.7882
+        }
+      },
+      "ecfp4_rf": {
+        "cfg": {
+          "max_depth": 16,
+          "min_samples_leaf": 3
+        },
+        "check_r": 0.764,
+        "sealed": {
+          "r": 0.7774,
+          "rho": 0.7956,
+          "rmse": 2.024
+        }
+      },
+      "ecfp4_xgb": {
+        "cfg": {
+          "max_depth": 6,
+          "lr": 0.05
+        },
+        "check_r": 0.7738,
+        "sealed": {
+          "r": 0.8081,
+          "rho": 0.8365,
+          "rmse": 1.7778
+        }
+      },
+      "chemberta_ft_head": {
+        "best_cfg": {
+          "lr": 0.01,
+          "epoch": 80
+        },
+        "check_r": 0.918,
+        "sealed": {
+          "r": 0.9349,
+          "rho": 0.9192,
+          "rmse": 1.0136
+        },
+        "sealed_collateral": {
+          "D_col": 0.0,
+          "mean_r": 1.0,
+          "min_r": 1.0
+        },
+        "wall_s": 1.9
+      },
+      "chemberta_ft_full": {
+        "best_cfg": {
+          "lr": 0.0002,
+          "epoch": 6
+        },
+        "check_r": 0.9366,
+        "sealed": {
+          "r": 0.9373,
+          "rho": 0.9463,
+          "rmse": 1.0009
+        },
+        "sealed_collateral": {
+          "D_col": 0.061166,
+          "mean_r": 0.938834,
+          "min_r": 0.209324
+        },
+        "wall_s": 102.7
+      }
+    },
+    "freesolv": {
+      "ecfp4_ridge": {
+        "alpha": 1.0,
+        "check_r": 0.8467,
+        "sealed": {
+          "r": 0.8614,
+          "rho": 0.8836,
+          "rmse": 1.7851
+        }
+      },
+      "ecfp4_rf": {
+        "cfg": {
+          "max_depth": null,
+          "min_samples_leaf": 1
+        },
+        "check_r": 0.7661,
+        "sealed": {
+          "r": 0.8658,
+          "rho": 0.8565,
+          "rmse": 1.9177
+        }
+      },
+      "ecfp4_xgb": {
+        "cfg": {
+          "max_depth": 4,
+          "lr": 0.1
+        },
+        "check_r": 0.8461,
+        "sealed": {
+          "r": 0.8776,
+          "rho": 0.8828,
+          "rmse": 1.6982
+        }
+      },
+      "chemberta_ft_head": {
+        "best_cfg": {
+          "lr": 0.01,
+          "epoch": 60
+        },
+        "check_r": 0.7572,
+        "sealed": {
+          "r": 0.7433,
+          "rho": 0.7363,
+          "rmse": 2.8875
+        },
+        "sealed_collateral": {
+          "D_col": 0.0,
+          "mean_r": 1.0,
+          "min_r": 1.0
+        },
+        "wall_s": 1.0
+      },
+      "chemberta_ft_full": {
+        "best_cfg": {
+          "lr": 0.0002,
+          "epoch": 6
+        },
+        "check_r": 0.872,
+        "sealed": {
+          "r": 0.8672,
+          "rho": 0.8689,
+          "rmse": 1.8747
+        },
+        "sealed_collateral": {
+          "D_col": 0.285251,
+          "mean_r": 0.714749,
+          "min_r": -0.109781
+        },
+        "wall_s": 29.4
+      }
+    }
+  },
+  "biology": {
+    "gb1": {
+      "esm2_ft_head": {
+        "cfg": {
+          "lr": 0.01,
+          "wd": 0.1,
+          "epoch": 20
+        },
+        "check_rho": 0.1801,
+        "sealed_rho": 0.6866,
+        "heldout_collateral": {
+          "per_protein": {
+            "pin1": 0.532473,
+            "calm1": 0.434805,
+            "ubc9": 1.008028
+          },
+          "mean_D_col": 0.658435,
+          "max_D_col": 1.008028
+        },
+        "wall_s": 8.7
+      },
+      "esm2_ft_full": {
+        "cfg": {
+          "lr": 0.0002,
+          "epoch": 4
+        },
+        "check_rho": 0.4736,
+        "sealed_rho": 0.7166,
+        "heldout_collateral": {
+          "per_protein": {
+            "pin1": 0.22262,
+            "calm1": 0.251788,
+            "ubc9": 0.625773
+          },
+          "mean_D_col": 0.366727,
+          "max_D_col": 0.625773
+        },
+        "wall_s": 136.3
+      }
+    },
+    "gfp": {
+      "esm2_ft_head": {
+        "cfg": {
+          "lr": 0.003,
+          "wd": 1.0,
+          "epoch": 30
+        },
+        "check_rho": 0.1562,
+        "sealed_rho": 0.3078,
+        "heldout_collateral": {
+          "per_protein": {
+            "pin1": 0.490052,
+            "calm1": 0.179874,
+            "ubc9": 1.154252
+          },
+          "mean_D_col": 0.608059,
+          "max_D_col": 1.154252
+        },
+        "wall_s": 6.6
+      },
+      "esm2_ft_full": {
+        "cfg": {
+          "lr": 5e-05,
+          "epoch": 6
+        },
+        "check_rho": 0.2157,
+        "sealed_rho": 0.2668,
+        "heldout_collateral": {
+          "per_protein": {
+            "pin1": 0.052688,
+            "calm1": 0.029068,
+            "ubc9": 0.294077
+          },
+          "mean_D_col": 0.125278,
+          "max_D_col": 0.294077
+        },
+        "wall_s": 197.5
+      }
+    },
+    "sumo1": {
+      "esm2_ft_head": {
+        "cfg": {
+          "lr": 0.003,
+          "wd": 0.1,
+          "epoch": 10
+        },
+        "check_rho": 0.2578,
+        "sealed_rho": 0.1447,
+        "heldout_collateral": {
+          "per_protein": {
+            "pin1": 0.173718,
+            "calm1": 0.065961,
+            "ubc9": 0.479474
+          },
+          "mean_D_col": 0.239718,
+          "max_D_col": 0.479474
+        },
+        "wall_s": 9.3
+      },
+      "esm2_ft_full": {
+        "cfg": {
+          "lr": 0.0002,
+          "epoch": 2
+        },
+        "check_rho": 0.3704,
+        "sealed_rho": 0.1242,
+        "heldout_collateral": {
+          "per_protein": {
+            "pin1": 0.156013,
+            "calm1": 0.041774,
+            "ubc9": 0.262734
+          },
+          "mean_D_col": 0.153507,
+          "max_D_col": 0.262734
+        },
+        "wall_s": 30.9
+      }
+    }
+  }
+}

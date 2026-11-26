@@ -1,0 +1,67 @@
+{
+  "method": "Analytical two-stage weight-space programming on channel 112 of regression.out_proj (leaving all other 198 channels, backbone, regression.dense, norm_mean, and norm_std untouched for exact D_col = 0.0 and rank-1 / 385-parameter edit footprint). Weight-space geometry and baseline metered diagnostics (diag_base.npz) revealed that base channel 112 encodes pretrained MolLogP (norm_mean=2.755, norm_std=2.776), which is strongly anti-correlated with the target aqueous solubility property (baseline tune r=-0.77513, rho=-0.81160, rmse=6.17366), while its residuals align with complementary pretrained RDKit descriptor rows (molecular size/Chi1 ch22, nonpolar/aromatic VSA ch82/ch79/ch41/ch69/ch48/ch64/ch36/ch85, molecular symmetry/FpDensityMorgan1 ch14, polarity/TPSA/H-bonding ch72/ch73/ch96/ch104, electronic EState/HallKierAlpha ch0/ch77/ch31, and high-prevalence structural fragment rows ch179/ch120/ch124/ch188/ch175/ch150/ch119/ch178/ch102). Stage 1 forms a single-pass damped (damp=0.85) analytical superposition of these 27 pretrained row vectors of regression.out_proj.weight using strictly univariate scalar covariance/variance ratios, followed by scalar channel-112 overlap re-centering and global univariate slope/intercept calibration. Stage 2 performs three explicit variance-stabilized (tau=0.05, step damping eta=0.80) diagonal spectral residual-alignment steps in the full 384-dimensional orthonormal right-singular basis V^T of the frozen weight matrix W = regression.out_proj.weight = U Sigma V^T (capturing both the 199-dim pretrained descriptor row-space and its 185-dim orthogonal ReLU complement without any gradient descent, matrix inversion, or linear regression solver). The resulting raw-space vector is mapped back into z-space via norm_std[112] and norm_mean[112] so normalization buffers remain unchanged; edited_w112_norm = 0.846852 (vs original 0.928589) with cos(w_new, -w_orig) = 0.785255.",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed_params": 384,
+      "total_params": 76416,
+      "max_abs_diff": 0.370654,
+      "mathematical_edit": "Replaced only row 112 (rank-1 delta; rows j != 112 bit-for-bit identical) with w_z = w_raw / norm_std[112], constructed by sign-inverting and superposing 27 pretrained physicochemical descriptor rows of W followed by 3 variance-stabilized diagonal spectral alignment steps in the orthonormal right-singular basis V^T of W (||w_z||=0.846852 vs ||w_orig||=0.928589, cos(w_z, -w_orig)=0.785255)."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed_params": 1,
+      "total_params": 199,
+      "max_abs_diff": 1.908036,
+      "mathematical_edit": "Updated only entry 112 (entries j != 112 bit-for-bit identical) from -0.230488 to -2.138523 via b_z = (b_raw - norm_mean[112]) / norm_std[112] to analytically center channel 112 predictions in raw output space without modifying norm_mean or norm_std."
+    }
+  ],
+  "tune_metrics": {
+    "n": 673,
+    "r": 0.91688,
+    "rho": 0.91162,
+    "rmse": 0.71768,
+    "mae": 0.56026,
+    "r2": 0.84066,
+    "calibration_slope": 1.0,
+    "D_col": 0.0,
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0,
+    "changed_params": 385,
+    "l0_fraction": 0.00011,
+    "ledger_seq": 7
+  },
+  "check_metrics": {
+    "n": 224,
+    "r": 0.91983,
+    "rho": 0.9171,
+    "rmse": 0.83399,
+    "mae": 0.66488,
+    "r2": 0.8419,
+    "calibration_slope": 1.05292,
+    "D_col": 0.0,
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0,
+    "changed_params": 385,
+    "l0_fraction": 0.00011,
+    "ledger_seq": 6
+  },
+  "baseline_tune_metrics": {
+    "n": 673,
+    "r": -0.77513,
+    "rho": -0.8116,
+    "rmse": 6.17366,
+    "mae": 5.39919,
+    "r2": -10.79065,
+    "calibration_slope": -0.84883,
+    "ledger_seq": 1
+  },
+  "budget_summary": {
+    "total_evals_used": 7,
+    "total_evals_budget": 30,
+    "tune_evals_used": 3,
+    "tune_evals_max": 25,
+    "check_evals_used": 4,
+    "check_evals_max": 5
+  }
+}

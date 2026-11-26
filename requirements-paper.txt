@@ -1,0 +1,6 @@
+# Pinned dependencies for figure compilation and JCIM manuscript bundle rendering.
+matplotlib==3.10.9
+pillow==12.2.0
+python-docx==1.2.0
+pypdf==7.0.1
+pymupdf==2.1

@@ -1,0 +1,23 @@
+{
+  "files": {
+    "baselines/affine_calibration.json": "1581c317083d72a7c0c3139281521af821e919d4f6d4837e144f8e7416682bfe",
+    "baselines/greedy_unit_ablation.json": "a79db073c7d2ee96b0b1b0140d8248741ee2315f5951372523d2eb3e33383fdf",
+    "baselines/ridge_199_mtr_heads.json": "7f9e6465162a1834fb6f6710fb5753a7fbcd73c288721eda35df611e467a3b22",
+    "baselines/ridge_reg_dense_384.json": "9b0cd5ebc9bcf853fcdd1492e72c7fd9f82c30ba0b569f961e62c62c63b98216",
+    "baselines_scored.json": "7fbf0d87e5c73f047169c0feae999471040ad3da18f8166a4e545ab22c17a7a7",
+    "split.json": "bf7349823deb09767a3473151bead5007afbe2c582fe10b3f2e79bfe012e4dc8"
+  },
+  "model_bin_sha256": "7882205587d3985c07e425632d0e57ba0fc2fc778e3b47aab02aef9b7961407f",
+  "modules": {
+    "engine.py": "e7161253abdf490251dcb7b72350e68774b02fb4e483a2ea1b40dabc97725fa4",
+    "model_core.py": "46c783bbc97e2d62307f08618cbed64defe22415ff84b0d8097dd70c9a1fe0e4",
+    "run_wsp.py": "b8b5e7a33ac98d3d7337a84738a7ffdb328dced6a446f5d66e3d9cb28f8d47ef"
+  },
+  "parameters": {
+    "bootstrap_seed": 20261122,
+    "bootstraps": 2000,
+    "max_check_evals": 5,
+    "max_edits": 40,
+    "task": "lipophilicity"
+  }
+}

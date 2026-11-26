@@ -1,0 +1,164 @@
+{
+  "task": "gb1",
+  "dms_id": "SPG1_STRSG_Olson_2014",
+  "property": "Protein G domain B1 IgG-binding stability",
+  "seq_len": 448,
+  "counts": {
+    "tune": {
+      "n_muts": 627,
+      "n_positions": 33
+    },
+    "check": {
+      "n_muts": 209,
+      "n_positions": 11
+    },
+    "sealed": {
+      "n_muts": 209,
+      "n_positions": 11
+    }
+  },
+  "base_esm2_8m": {
+    "tune": {
+      "n": 627,
+      "rho": 0.27846,
+      "r": 0.29999,
+      "rmse_raw": 5.76327
+    },
+    "check": {
+      "n": 209,
+      "rho": 0.01854,
+      "r": 0.10695,
+      "rmse_raw": 5.60562
+    },
+    "sealed": {
+      "n": 209,
+      "rho": 0.57001,
+      "r": 0.5504,
+      "rmse_raw": 5.48531
+    }
+  },
+  "ridge_ceiling": {
+    "alpha": 10.0,
+    "sealed": {
+      "n": 209,
+      "rho": 0.35096,
+      "r": 0.38551,
+      "rmse_raw": 1.89993
+    },
+    "bootstrap": {
+      "n_positions": 11,
+      "delta_rho": {
+        "point": -0.21905,
+        "ci95": [
+          -0.71126,
+          0.26492
+        ]
+      },
+      "delta_r": {
+        "point": -0.16489,
+        "ci95": [
+          -0.69118,
+          0.27237
+        ]
+      }
+    }
+  },
+  "ridge_sub61_ceiling": {
+    "alpha": 1.0,
+    "sealed": {
+      "n": 209,
+      "rho": 0.5604,
+      "r": 0.33391,
+      "rmse_raw": 3.9671
+    },
+    "bootstrap": {
+      "n_positions": 11,
+      "delta_rho": {
+        "point": -0.00961,
+        "ci95": [
+          -0.34278,
+          0.32746
+        ]
+      },
+      "delta_r": {
+        "point": -0.21648,
+        "ci95": [
+          -0.43926,
+          0.28885
+        ]
+      }
+    }
+  },
+  "effective_rho_ceiling": 0.67001,
+  "few_shot_ridge": {
+    "25": {
+      "sealed_rho_mean": 0.2213,
+      "sealed_rho_sd": 0.2143
+    },
+    "50": {
+      "sealed_rho_mean": 0.1966,
+      "sealed_rho_sd": 0.1049
+    },
+    "100": {
+      "sealed_rho_mean": 0.3342,
+      "sealed_rho_sd": 0.1058
+    },
+    "250": {
+      "sealed_rho_mean": 0.3299,
+      "sealed_rho_sd": 0.0495
+    }
+  },
+  "bb_random_bias_30": {
+    "evals": 30,
+    "sealed": {
+      "n": 209,
+      "rho": 0.63107,
+      "r": 0.59769,
+      "rmse_raw": 5.41616
+    },
+    "preservation": {
+      "unrelated_mlm_mean_r": 0.897445,
+      "unrelated_mlm_min_r": 0.667627,
+      "D_col": 0.102555,
+      "unrelated_dms_rhos": {
+        "pin1": {
+          "base_rho": 0.61728,
+          "edited_rho": 0.56494
+        },
+        "calm1": {
+          "base_rho": 0.30741,
+          "edited_rho": 0.31304
+        },
+        "ubc9": {
+          "base_rho": -0.02029,
+          "edited_rho": 0.01102
+        }
+      },
+      "mean_dms_rho_drop": 0.01745
+    },
+    "bootstrap": {
+      "n_positions": 11,
+      "delta_rho": {
+        "point": 0.06106,
+        "ci95": [
+          -0.00599,
+          0.12335
+        ]
+      },
+      "delta_r": {
+        "point": 0.0473,
+        "ci95": [
+          -0.00543,
+          0.102
+        ]
+      }
+    },
+    "S_WB": 0.4371,
+    "S_plus": 0.6106
+  },
+  "preservation_base_rhos": {
+    "pin1": 0.61728,
+    "calm1": 0.30741,
+    "ubc9": -0.02029
+  }
+}

@@ -1,0 +1,40 @@
+{
+ "ChemBERTa-77M-WSP-Neon-ZeroCol": {
+  "n": 840,
+  "overall_r": 0.640485724841138,
+  "overall_rmse": 0.8953139341873331,
+  "acids_n": 63,
+  "acids_bias": 0.05066825396825398,
+  "acids_mae": 0.9191412698412699,
+  "bases_n": 505,
+  "bases_bias": 0.006930693069306936,
+  "bases_mae": 0.7036534653465346,
+  "neutral_n": 272,
+  "neutral_bias": -0.015634558823529397,
+  "neutral_mae": 0.7007529411764706
+ },
+ "ChemBERTa-77M-WSP-Neon": {
+  "n": 840,
+  "overall_r": 0.6656574088831055,
+  "overall_rmse": 0.869996628044916,
+  "acids_n": 63,
+  "acids_bias": 0.0597380952380952,
+  "acids_mae": 0.8432555555555554,
+  "bases_n": 505,
+  "bases_bias": 0.004209306930693073,
+  "bases_mae": 0.6844338613861386,
+  "neutral_n": 272,
+  "neutral_bias": 0.019496323529411774,
+  "neutral_mae": 0.6819507352941176
+ },
+ "median_error_acid_instance": {
+  "rule": "median absolute unedited error among the 63 sealed carboxylic acids",
+  "sealed_row": 161,
+  "chembl_id": "CHEMBL193757",
+  "smiles": "CC(C)Oc1cc(OCCc2cccnc2)cc(c1)C(=O)Nc3ccc(cn3)C(=O)O",
+  "experimental_logD_7_4": 0.81,
+  "unedited_MolLogP_head112": 2.6228,
+  "ZeroCol_logD": 0.7435,
+  "Bypass_logD": 1.0188
+ }
+}

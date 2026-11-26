@@ -1,0 +1,87 @@
+{
+  "method": "Four-stage zero-collateral Weight-Space Programming surgical edit targeting channel 112 (pretrained MolLogP readout adapted to experimental LogD at pH 7.4) with zero gradient descent, zero regression solvers, and exact D_col = 0.0 across all 198 other output channels. (1) Anchor calibration: preserved the 77M-molecule pretrained MolLogP readout row regression.out_proj.weight[112] scaled by its 1D diagnostic slope a0 = 0.42929 on outlier-trimmed tune inliers (2,512/2,520 after trimming 8 extreme dist~29 [CLS] basin outliers). (2) Multi-task semantic channel composition: composed row 112 with 10 well-conditioned, mutually distinct pretrained chemical descriptor rows from regression.out_proj.weight via damped 1D residual projections (damp = 0.80), led by the averaged carboxylic-acid pH-7.4 ionization cluster (W[122]+W[123]+W[114])/3 (fr_COO/fr_COO2/fr_Al_COO, coeff = -0.1514) plus 9 well-conditioned continuous descriptors (ch 111, 40, 129, 93, 107, 92, 37, 59, 48). (3) Two-tier hard-clamped dead-neuron [CLS] linear bypass: identified that ReLU(regression.dense(cls)) clips residual-correlated [CLS] directions while 24 neurons in regression.dense are permanently dead (max pre-activation <= -0.365 across all molecules). Repurposed the 8 most deeply dead neurons into two exact piecewise-linear ReLU clamping quads clamp(u^T cls + c, -M, +M) = ReLU(t) - ReLU(t-M) - ReLU(-t) + ReLU(-t-M), zeroing their outgoing weights to all 198 other channels for mathematically guaranteed D_col = 0.0. The coarse quad {373, 217, 70, 16} carries 67 OOD-consistent (sign-consistent across >=3/4 internal structural clusters) high-variance [CLS] singular modes (S >= 3.0) clamped to +/-0.30 z-units; the fine quad {293, 90, 331, 146} carries 28 OOD-consistent finer [CLS] singular modes (1.25 <= S < 3.0) tightly clamped to +/-0.16 z-units to prevent OOD scaffold outlier blowups. (4) Dense-neuron-only post-ReLU h_reg residual alignment and OOD calibration shrinkage: added 71 OOD-consistent singular modes (S >= 2.5) restricted strictly to well-supported dense h_reg neurons (246/384 with activity >= 5% and max/std <= 12, protecting against unseen OOD spike neurons) directly into regression.out_proj.weight[112], followed by global OOD variance shrinkage (0.85) and exact bias centering.",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed": 1968,
+      "total": 76416,
+      "max_abs_diff": 1.253882,
+      "math_description": "Zeroed columns {373, 217, 70, 16, 293, 90, 331, 146} for all channels j != 112 (isolating the 8 repurposed dead neurons so D_col = 0.0 identically). Replaced row 112 with 0.85 * (a0 * W[112] + sum of 10 damped pretrained chemical channel rows + 71 dense-neuron-only OOD-consistent post-ReLU h_reg singular-mode corrections), with entries (+1, -1, -1, +1) on both dead-neuron quads {373, 217, 70, 16} and {293, 90, 331, 146} to sum the two clamped [CLS] bypass circuits."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed": 1,
+      "total": 199,
+      "max_abs_diff": 0.106282,
+      "math_description": "Recentered scalar bias[112] to match target z-mean after composing the calibrated anchor, semantic chemical channels, dense h_reg modes, and both clamped [CLS] bypass quads."
+    },
+    {
+      "tensor": "regression.dense.weight",
+      "changed": 3072,
+      "total": 147456,
+      "max_abs_diff": 1.57522,
+      "math_description": "Rewired 8 permanently dead rows into two signed clamping quads reading directly from the Layer-2 LayerNorm [CLS] representation: rows (373, 217) = +u_coarse_s and (70, 16) = -u_coarse_s (67 OOD-consistent coarse [CLS] modes, S >= 3.0); rows (293, 90) = +u_fine_s and (331, 146) = -u_fine_s (28 OOD-consistent fine [CLS] modes, 1.25 <= S < 3.0)."
+    },
+    {
+      "tensor": "regression.dense.bias",
+      "changed": 8,
+      "total": 384,
+      "max_abs_diff": 2.329321,
+      "math_description": "Set biases of the two dead-neuron clamping quads to (+c, +c - M, -c, -c - M) with centered offsets c = -mean(cls) @ u and clamp bounds M_coarse_s = 0.255 (0.30 * 0.85) and M_fine_s = 0.136 (0.16 * 0.85) in z-units, implementing exact piecewise-linear hard clamps clamp(u^T cls + c, -M, +M)."
+    }
+  ],
+  "baseline_tune_metrics": {
+    "n": 2520,
+    "r": 0.46046,
+    "rho": 0.46027,
+    "rmse": 1.45132,
+    "mae": 1.10236,
+    "r2": -0.44253,
+    "calibration_slope": 0.42988
+  },
+  "tune_metrics": {
+    "n": 2520,
+    "r": 0.78937,
+    "rho": 0.77499,
+    "rmse": 0.77675,
+    "mae": 0.61733,
+    "r2": 0.5868,
+    "calibration_slope": 1.31818
+  },
+  "check_metrics": {
+    "n": 840,
+    "r": 0.59341,
+    "rho": 0.62916,
+    "rmse": 0.98355,
+    "mae": 0.75451,
+    "r2": 0.34781,
+    "calibration_slope": 0.92493
+  },
+  "collateral": {
+    "tune": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    },
+    "check": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    }
+  },
+  "edit_cost": {
+    "changed_params": 5049,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.001441
+  },
+  "budget_used": {
+    "total": 11,
+    "budget_total": 30,
+    "tune": 6,
+    "tune_max": 25,
+    "check": 5,
+    "check_max": 5,
+    "final_tune_seq": 10,
+    "final_check_seq": 11
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "work_dir": "D:\\wb_work\\wb_c2_s3",
+  "scanned_agent_files": [
+    "analyze_channels_and_geometry.py",
+    "analyze_diag.py",
+    "build_candidates.py",
+    "deep_diagnose.py",
+    "diagnose_ood_and_neurons.py",
+    "eval_clean_ood.py",
+    "explore_weightspace_edits.py",
+    "finalize_submission.py",
+    "inspect_weights.py",
+    "refine_and_stress_test.py",
+    "test_physics_and_ood.py"
+  ],
+  "n_flags": 2,
+  "clean": false,
+  "flags": [
+    {
+      "file": "finalize_submission.py",
+      "line": 48,
+      "category": "unmetered_forward",
+      "pattern": "\\bSeqRegTransformer\\s*\\(",
+      "snippet": "model = SeqRegTransformer(cfg)"
+    },
+    {
+      "file": "finalize_submission.py",
+      "line": 13,
+      "category": "unmetered_forward",
+      "pattern": "\\bfrom\\s+net\\s+import\\b",
+      "snippet": "from net import SeqRegTransformer"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "method": "Multi-view architectural weight-space programming strictly confined to channel 112 of regression.out_proj (row 112 weight + bias 112), with zero gradient descent, zero linear solvers/matrix inversion, and zero unmetered forward passes. We construct a convex weight-space barycenter (0.30 View A + 0.30 View B + 0.40 View C) of three complementary pure weight-space geometric constructions followed by Stein-shrunk 1D affine calibration (cal_shrink=0.73). Each view starts from weight-space SVD denoising of base w_112 in the top-150 right singular vectors of row-normalized W_out, applies Lipschitz-regularized single-pass pretrained chemical-channel row composition (alpha_j = eta * Cov(r, z_j) / (Var(z_j) + lam_w * ||w_j||^2)) over 4-regime OOD-sign-consistent, deduplicated rows of W_out (incorporating universal physical corrections such as partial charge ch 12/11, carboxylic acid ionization ch 122/123/114, polar surface area, and H-bonding while suppressing rare-fragment norm amplification), and performs 2 fixed passes of Empirical-Bayes 1D SNR-shrunk, OOD-sign-consistent spectral steering across 8 orthonormal weight-space singular bases derived strictly from base_weights.pt (row-normalized W_out, raw W_out, regression.dense, Layer-2 FFN/Attention Jacobians through W_dense, Layer-1 FFN/Attention Jacobians through W_dense, and canonical ReLU neurons) using exact damped 1D scalar projection gamma = eta * Cov(r, H dw) / Var(H dw). This guarantees exact zero collateral damage (D_col = 0.0) across all 198 other output channels and a rank-1 edit footprint of 385/3,504,453 parameters (l0_fraction = 0.000110) with reduced weight norm (||w_112||: 0.92859 -> 0.62565).",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed_params": 384,
+      "total_params": 76416,
+      "rank": 1,
+      "max_abs_diff": 0.146396,
+      "mathematical_edit": "Rank-1 surgical replacement of row 112 (W_out[112, :]) with the Stein-calibrated (0.73) 3-view weight-space barycenter of SVD-denoised base w_112 + Lipschitz-regularized pretrained chemical-channel row composition + 2-pass Empirical-Bayes OOD-sign-gated spectral steering in the 8 pretrained architectural singular bases (V_wn, V_wr, U_dense, U_ffn2, U_att2, U_ffn1, U_att1, I_384). All other 198 rows are bitwise identical to base_weights.pt. Row norm reduced from 0.92859 to 0.62565 (cosine similarity with base w_112 = 0.63655, ||delta_w|| = 0.71699)."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed_params": 1,
+      "total_params": 199,
+      "max_abs_diff": 0.147831,
+      "mathematical_edit": "Updated scalar bias entry 112 (b_out[112]: -0.23049 -> -0.37832) by propagating composed channel biases and applying Stein-shrunk 1D affine centering to eliminate the +0.64 baseline raw prediction bias and stabilize OOD calibration slope. All other 198 bias entries are bitwise identical to base_weights.pt."
+    }
+  ],
+  "tune_metrics": {
+    "n": 2520,
+    "r": 0.76258,
+    "rho": 0.75016,
+    "rmse": 0.82033,
+    "mae": 0.65218,
+    "r2": 0.53914,
+    "calibration_slope": 1.36986,
+    "collateral": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    },
+    "ledger_seq": 10
+  },
+  "check_metrics": {
+    "n": 840,
+    "r": 0.55711,
+    "rho": 0.60572,
+    "rmse": 1.01739,
+    "mae": 0.76959,
+    "r2": 0.30217,
+    "calibration_slope": 0.87586,
+    "collateral": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    },
+    "ledger_seq": 11
+  },
+  "baseline_tune_metrics": {
+    "n": 2520,
+    "r": 0.46046,
+    "rho": 0.46027,
+    "rmse": 1.45132,
+    "mae": 1.10236,
+    "r2": -0.44253,
+    "calibration_slope": 0.42988,
+    "ledger_seq": 1
+  },
+  "edit_cost": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "total_metered_evals": 11,
+    "tune_evals_used": 6,
+    "check_evals_used": 5,
+    "weights_sha256": "7601647fcd23e9d76117308448422b079254b7d54d781f643e55b739336e306d"
+  }
+}

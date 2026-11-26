@@ -1,0 +1,51 @@
+{
+  "method": "Zero-label-fitting rank-1 exact null-space surgical edit to lm_head.decoder.weight[4:24]. Weight-space and diagnostic analysis of the frozen 6-layer RoPE ESM-2 8M model on the avGFP sequence showed that: (1) its mean masked-token logits on GFP exhibit strong UniRef50 background frequency bias (favoring common surface residues K/E/D/S and penalizing rare structurally critical residues C/W/M/H/Q, with W_aa SVD Mode 0 hydrophilic offset and Mode 4 P/D/E offset producing base tune rho = -0.01579), while centered contextual logits retain positive within-position signal; (2) the 75 reference probe hidden representations ref_h_lm span a 75-dimensional subspace of R^320 leaving a 245-dimensional exact orthogonal null space P_null = I - V_ref^T V_ref obtained via SVD of ref_h_lm; and (3) the GFP mean representation projection u_g = P_null @ mu_gfp has strictly positive alignment across all GFP positions (cosine split-half stability 0.975) and exactly zero projection onto every reference probe. We construct a rank-1 update Delta_W = (-base_m + 1.0 * c_tot) @ u_g_norm^T applied strictly to active amino-acid rows 4..23 of lm_head.decoder.weight, where u_g_norm = u_g / (u_g^T mu_gfp), base_m = center(W_aa @ mu_gfp + b_aa) removes the harmful GFP mean-logit bias (converting base logits to centered PMI), and c_tot = z(z(c_pw + c_lrp) + 0.4 * z(-base_m)) combines: (a) pure weight-space geometry from base_weights.pt and ref_h_lm (first W_aa SVD hydrophobicity mode Uw[:,0], negative fifth W_aa SVD Proline/acidic disruption mode -Uw[:,4], negative decoder row norms -||W_aa||_2 from the squared-distance identity, and ESM-2 reference Shannon surprisal -ref_m), and (b) zero-fit beta-barrel stability/burial scales (Levitt beta-sheet propensity, Rose mean fractional burial, and Proline breaker penalty). No gradient descent, regression solvers, or label fitting to y were used, achieving zero overfitting (check rho = 0.20725 > tune rho = 0.20330), exact zero collateral damage (D_col = 0.0), and minimal parameter footprint (l0_fraction = 0.000851).",
+  "touched_tensors": [
+    {
+      "tensor": "lm_head.decoder.weight",
+      "rows_edited": "4..23 (20 active amino-acid token rows x 320 dims = 6,400 params out of 7,522,921 total float params; l0_fraction = 0.000851)",
+      "rank": 1,
+      "frobenius_norm_delta": 7.67,
+      "max_abs_diff": 1.406764,
+      "mathematical_effect": "Adds rank-1 outer product (-base_m + c_tot) @ u_g_norm^T lying strictly in the 245-dimensional SVD right null space of ref_h_lm (max |ref_h_lm @ Delta_W^T| = 9.0e-6), yielding exact zero collateral damage (ref_mean_r = 1.0, ref_min_r = 1.0, D_col = 0.0) while de-biasing GFP mean logits to PMI and injecting a weight-geometry + beta-barrel stability/surprisal log-odds potential that preserves centered contextual ESM-2 logits."
+    }
+  ],
+  "tune_metrics": {
+    "seq": 7,
+    "n": 650,
+    "n_positions": 140,
+    "rho": 0.2033,
+    "r": 0.24635,
+    "ref_mean_r": 1.0,
+    "ref_min_r": 1.0,
+    "D_col": 0.0,
+    "changed_params": 6400,
+    "l0_fraction": 0.000851
+  },
+  "check_metrics": {
+    "seq": 8,
+    "n": 231,
+    "n_positions": 47,
+    "rho": 0.20725,
+    "r": 0.28936,
+    "ref_mean_r": 1.0,
+    "ref_min_r": 1.0,
+    "D_col": 0.0,
+    "changed_params": 6400,
+    "l0_fraction": 0.000851
+  },
+  "base_tune_metrics": {
+    "seq": 1,
+    "n": 650,
+    "n_positions": 140,
+    "rho": -0.01579,
+    "r": -0.02967,
+    "D_col": 0.0
+  },
+  "budget_used": {
+    "total_evals": 8,
+    "budget_total": 30,
+    "tune_evals": 3,
+    "check_evals": 5
+  }
+}

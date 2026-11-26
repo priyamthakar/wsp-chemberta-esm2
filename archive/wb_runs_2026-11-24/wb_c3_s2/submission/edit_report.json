@@ -1,0 +1,162 @@
+{
+  "method": "Single-pass weight-norm-damped pretrained head-row grafting into channel 72 of regression.out_proj, followed by exact 1D affine scale/bias calibration. Weight-space and diagnostic analysis of base_weights.pt on tune revealed that (1) channel 72 is strongly anti-correlated with the target (base tune r=-0.72603, rho=-0.77777, RMSE=33.77778, norm_mean=71.04, norm_std=50.28), (2) complementary pretrained descriptor heads W[j] in regression.out_proj.weight span a chemically meaningful low-dimensional subspace in h_reg that explains the residual structure, and (3) dormant high-norm heads (tiny tune z_std with large ||W[j]||_2 or extreme kurtosis) cause OOD blowups if amplified. We therefore restrict the edit strictly to row 72 of regression.out_proj.weight and entry 72 of regression.out_proj.bias (guaranteeing D_col=0.0 exactly across all other 198 channels and rank-1 l0_fraction=0.000110). Starting from zero, we perform K=35 single-pass (non-revisiting) surgical grafts over active, bounded-tail pretrained rows (z_std >= 0.15, kurtosis <= 50.0), each weighted by the closed-form 1D weight-norm-damped residual projection alpha_j = eta * cov(z_j, r) / (var(z_j) + lam_w * ||W[j]||_2^2) with eta=0.60 and lam_w=0.01 (no autograd, no lstsq/pinv/solve, no Ridge/OLS), followed by a single 1D tune calibration multiplier s_cal=1.04308 and mean-centering mapped into z-space via norm_mean[72] and norm_std[72].",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "edited_slice": "row 72 ([72, :])",
+      "changed_params": 384,
+      "total_params": 76416,
+      "max_abs_diff": 0.213744,
+      "mathematical_edit": "Replaced row 72 with (s_cal / norm_std[72]) * sum_{m=1}^{35} alpha_m * W[j_m], inverting and re-projecting channel 72 within the active pretrained multi-task head row-space (resulting ||w_eff||_2 = 7.5338 in raw units, ||W_new[72]||_2 = 0.14985 in z-space). All other 198 rows are bit-for-bit unchanged (D_col = 0.0)."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "edited_slice": "entry 72 ([72])",
+      "changed_params": 1,
+      "total_params": 199,
+      "max_abs_diff": 0.969458,
+      "mathematical_edit": "Set b_new[72] = (b_eff - norm_mean[72]) / norm_std[72] = -1.580114 (from -0.610657) to remove the raw offset shift (norm_mean[72]=71.0405 vs target mean=-3.7197) without touching norm_mean/norm_std buffers or any other output channel."
+    }
+  ],
+  "edit_summary": {
+    "weights_path": "submission/edited_weights.pt",
+    "weights_sha256": "859acdf9a602847db48bbffc506093e93909e10d852640816cb436d6ec3c788b",
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "rank_of_weight_update": 1,
+    "hyperparameters": {
+      "K": 35,
+      "eta": 0.6,
+      "lam_w": 0.01,
+      "min_std": 0.15,
+      "kurt_max": 50.0,
+      "s_cal": 1.043081
+    },
+    "top_10_grafted_heads": [
+      {
+        "step": 1,
+        "source_channel": 72,
+        "alpha": -3.54038,
+        "z_std": 0.4117,
+        "kurtosis": 2.38,
+        "w_row_norm": 0.8335
+      },
+      {
+        "step": 2,
+        "source_channel": 105,
+        "alpha": -2.50473,
+        "z_std": 0.3018,
+        "kurtosis": 29.28,
+        "w_row_norm": 1.0274
+      },
+      {
+        "step": 3,
+        "source_channel": 139,
+        "alpha": 0.67737,
+        "z_std": 0.8687,
+        "kurtosis": 16.29,
+        "w_row_norm": 1.233
+      },
+      {
+        "step": 4,
+        "source_channel": 9,
+        "alpha": 0.48397,
+        "z_std": 1.0469,
+        "kurtosis": -0.18,
+        "w_row_norm": 1.1158
+      },
+      {
+        "step": 5,
+        "source_channel": 45,
+        "alpha": 0.59081,
+        "z_std": 0.6901,
+        "kurtosis": 10.16,
+        "w_row_norm": 1.2331
+      },
+      {
+        "step": 6,
+        "source_channel": 124,
+        "alpha": -0.98875,
+        "z_std": 0.3523,
+        "kurtosis": 3.66,
+        "w_row_norm": 1.0018
+      },
+      {
+        "step": 7,
+        "source_channel": 55,
+        "alpha": 0.75294,
+        "z_std": 0.3809,
+        "kurtosis": 0.34,
+        "w_row_norm": 0.9397
+      },
+      {
+        "step": 8,
+        "source_channel": 141,
+        "alpha": -1.26833,
+        "z_std": 0.1747,
+        "kurtosis": 20.99,
+        "w_row_norm": 1.0949
+      },
+      {
+        "step": 9,
+        "source_channel": 96,
+        "alpha": -0.73843,
+        "z_std": 0.2687,
+        "kurtosis": 18.6,
+        "w_row_norm": 1.0901
+      },
+      {
+        "step": 10,
+        "source_channel": 150,
+        "alpha": -0.19764,
+        "z_std": 0.9848,
+        "kurtosis": -0.37,
+        "w_row_norm": 1.2154
+      }
+    ],
+    "num_grafted_heads": 35,
+    "budget_used": {
+      "total_evals": 7,
+      "tune_evals": 2,
+      "check_evals": 5
+    }
+  },
+  "baseline_tune_metrics": {
+    "calibration_slope": -0.12217,
+    "mae": 25.16838,
+    "n": 385,
+    "r": -0.72603,
+    "r2": -93.063,
+    "rho": -0.77777,
+    "rmse": 33.77778
+  },
+  "tune_metrics": {
+    "calibration_slope": 1.0,
+    "mae": 1.0274,
+    "n": 385,
+    "r": 0.92312,
+    "r2": 0.85214,
+    "rho": 0.9208,
+    "rmse": 1.33919
+  },
+  "check_metrics": {
+    "calibration_slope": 1.07254,
+    "mae": 1.78975,
+    "n": 128,
+    "r": 0.88732,
+    "r2": 0.75437,
+    "rho": 0.87683,
+    "rmse": 2.41774
+  },
+  "tune_collateral": {
+    "D_col": 0.0,
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0
+  },
+  "check_collateral": {
+    "D_col": 0.0,
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0
+  }
+}

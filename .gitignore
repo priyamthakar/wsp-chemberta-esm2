@@ -1,0 +1,23 @@
+# Python & test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.benchmarks/
+.venv/
+venv/
+
+# Downloaded base Hugging Face checkpoints & raw dataset caches
+bio_wsp/models/
+bio_wsp/data/
+chem_wsp/data/
+chem_wsp/models/ChemBERTa-77M-MTR/
+
+# Ephemeral workspaces, local checkpoints, and QA renders
+wb_v2/
+wb_work/
+wb_sealed/
+paper/cbc/qa_render/
+*.pt
+*.pth
+*.log

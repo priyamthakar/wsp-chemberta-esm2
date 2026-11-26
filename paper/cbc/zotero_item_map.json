@@ -1,0 +1,1571 @@
+{
+  "user_id": "19110806",
+  "collection_key": "M4PFXKKZ",
+  "collection_name": "LNPDB-WSP CBC",
+  "items": {
+    "Bemis1996": {
+      "zotero_key": "TBU8TK7F",
+      "uri": "http://zotero.org/users/19110806/items/TBU8TK7F",
+      "itemData": {
+        "id": "Bemis1996",
+        "type": "article-journal",
+        "title": "The Properties of Known Drugs. 1. Molecular Frameworks",
+        "author": [
+          {
+            "family": "Bemis",
+            "given": "Guy W."
+          },
+          {
+            "family": "Murcko",
+            "given": "Mark A."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1996
+            ]
+          ]
+        },
+        "container-title": "J. Med. Chem.",
+        "volume": "39",
+        "issue": "15",
+        "page": "2887\u20132893",
+        "DOI": "10.1021/jm9602928"
+      }
+    },
+    "Wildman1999": {
+      "zotero_key": "35GR2GJA",
+      "uri": "http://zotero.org/users/19110806/items/35GR2GJA",
+      "itemData": {
+        "id": "Wildman1999",
+        "type": "article-journal",
+        "title": "Prediction of Physicochemical Parameters by Atomic Contributions",
+        "author": [
+          {
+            "family": "Wildman",
+            "given": "Scott A."
+          },
+          {
+            "family": "Crippen",
+            "given": "Gordon M."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1999
+            ]
+          ]
+        },
+        "container-title": "J. Chem. Inf. Comput. Sci.",
+        "volume": "39",
+        "issue": "5",
+        "page": "868\u2013873",
+        "DOI": "10.1021/ci990307l"
+      }
+    },
+    "Ertl2000": {
+      "zotero_key": "54MQRSUQ",
+      "uri": "http://zotero.org/users/19110806/items/54MQRSUQ",
+      "itemData": {
+        "id": "Ertl2000",
+        "type": "article-journal",
+        "title": "Fast Calculation of Molecular Polar Surface Area as a Sum of Fragment-Based Contributions and Its Application to the Prediction of Drug Transport Properties",
+        "author": [
+          {
+            "family": "Ertl",
+            "given": "Peter"
+          },
+          {
+            "family": "Rohde",
+            "given": "Bernhard"
+          },
+          {
+            "family": "Selzer",
+            "given": "Paul"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2000
+            ]
+          ]
+        },
+        "container-title": "J. Med. Chem.",
+        "volume": "43",
+        "issue": "20",
+        "page": "3714\u20133717",
+        "DOI": "10.1021/jm000942e"
+      }
+    },
+    "Yalkowsky1980": {
+      "zotero_key": "35ZJETWX",
+      "uri": "http://zotero.org/users/19110806/items/35ZJETWX",
+      "itemData": {
+        "id": "Yalkowsky1980",
+        "type": "article-journal",
+        "title": "Solubility and Partitioning I: Solubility of Nonelectrolytes in Water",
+        "author": [
+          {
+            "family": "Yalkowsky",
+            "given": "Samuel H."
+          },
+          {
+            "family": "Valvani",
+            "given": "Shri C."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1980
+            ]
+          ]
+        },
+        "container-title": "J. Pharm. Sci.",
+        "volume": "69",
+        "issue": "8",
+        "page": "912\u2013922",
+        "DOI": "10.1002/jps.2600690814"
+      }
+    },
+    "Delaney2004": {
+      "zotero_key": "TIDBCDU4",
+      "uri": "http://zotero.org/users/19110806/items/TIDBCDU4",
+      "itemData": {
+        "id": "Delaney2004",
+        "type": "article-journal",
+        "title": "ESOL: Estimating Aqueous Solubility Directly from Molecular Structure",
+        "author": [
+          {
+            "family": "Delaney",
+            "given": "John S."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2004
+            ]
+          ]
+        },
+        "container-title": "J. Chem. Inf. Comput. Sci.",
+        "volume": "44",
+        "issue": "3",
+        "page": "1000\u20131005",
+        "DOI": "10.1021/ci034243x"
+      }
+    },
+    "Rogers2010": {
+      "zotero_key": "8T9SJ8PW",
+      "uri": "http://zotero.org/users/19110806/items/8T9SJ8PW",
+      "itemData": {
+        "id": "Rogers2010",
+        "type": "article-journal",
+        "title": "Extended-Connectivity Fingerprints",
+        "author": [
+          {
+            "family": "Rogers",
+            "given": "David"
+          },
+          {
+            "family": "Hahn",
+            "given": "Mathew"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2010
+            ]
+          ]
+        },
+        "container-title": "J. Chem. Inf. Model.",
+        "volume": "50",
+        "issue": "5",
+        "page": "742\u2013754",
+        "DOI": "10.1021/ci100050t"
+      }
+    },
+    "Mobley2014": {
+      "zotero_key": "NR8AHNQM",
+      "uri": "http://zotero.org/users/19110806/items/NR8AHNQM",
+      "itemData": {
+        "id": "Mobley2014",
+        "type": "article-journal",
+        "title": "FreeSolv: A Database of Experimental and Calculated Hydration Free Energies, with Input Files",
+        "author": [
+          {
+            "family": "Mobley",
+            "given": "David L."
+          },
+          {
+            "family": "Guthrie",
+            "given": "J. Peter"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2014
+            ]
+          ]
+        },
+        "container-title": "J. Comput.-Aided Mol. Des.",
+        "volume": "28",
+        "issue": "7",
+        "page": "711\u2013720",
+        "DOI": "10.1007/s10822-014-9747-x"
+      }
+    },
+    "Wu2018": {
+      "zotero_key": "NC3DB3K9",
+      "uri": "http://zotero.org/users/19110806/items/NC3DB3K9",
+      "itemData": {
+        "id": "Wu2018",
+        "type": "article-journal",
+        "title": "MoleculeNet: A Benchmark for Molecular Machine Learning",
+        "author": [
+          {
+            "family": "Wu",
+            "given": "Zhenqin"
+          },
+          {
+            "family": "Ramsundar",
+            "given": "Bharath"
+          },
+          {
+            "family": "Feinberg",
+            "given": "Evan N."
+          },
+          {
+            "family": "Gomes",
+            "given": "Joseph"
+          },
+          {
+            "family": "Geniesse",
+            "given": "Caleb"
+          },
+          {
+            "family": "Pappu",
+            "given": "Aneesh S."
+          },
+          {
+            "family": "Leswing",
+            "given": "Karl"
+          },
+          {
+            "family": "Pande",
+            "given": "Vijay"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "container-title": "Chem. Sci.",
+        "volume": "9",
+        "issue": "2",
+        "page": "513\u2013530",
+        "DOI": "10.1039/c7sc02664a"
+      }
+    },
+    "Yang2019": {
+      "zotero_key": "XXQPNTU3",
+      "uri": "http://zotero.org/users/19110806/items/XXQPNTU3",
+      "itemData": {
+        "id": "Yang2019",
+        "type": "article-journal",
+        "title": "Analyzing Learned Molecular Representations for Property Prediction",
+        "author": [
+          {
+            "family": "Yang",
+            "given": "Kevin"
+          },
+          {
+            "family": "Swanson",
+            "given": "Kyle"
+          },
+          {
+            "family": "Jin",
+            "given": "Wengong"
+          },
+          {
+            "family": "Coley",
+            "given": "Connor"
+          },
+          {
+            "family": "Eiden",
+            "given": "Philipp"
+          },
+          {
+            "family": "Gao",
+            "given": "Hua"
+          },
+          {
+            "family": "Guzman-Perez",
+            "given": "Angel"
+          },
+          {
+            "family": "Hopper",
+            "given": "Timothy"
+          },
+          {
+            "family": "Kelley",
+            "given": "Brian"
+          },
+          {
+            "family": "Mathea",
+            "given": "Miriam"
+          },
+          {
+            "family": "Palmer",
+            "given": "Andrew"
+          },
+          {
+            "family": "Settels",
+            "given": "Volker"
+          },
+          {
+            "family": "Jaakkola",
+            "given": "Tommi"
+          },
+          {
+            "family": "Jensen",
+            "given": "Klavs"
+          },
+          {
+            "family": "Barzilay",
+            "given": "Regina"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "container-title": "J. Chem. Inf. Model.",
+        "volume": "59",
+        "issue": "8",
+        "page": "3370\u20133388",
+        "DOI": "10.1021/acs.jcim.9b00237"
+      }
+    },
+    "Liu2019": {
+      "zotero_key": "ZCINC9I9",
+      "uri": "http://zotero.org/users/19110806/items/ZCINC9I9",
+      "itemData": {
+        "id": "Liu2019",
+        "type": "manuscript",
+        "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+        "author": [
+          {
+            "family": "Liu",
+            "given": "Yinhan"
+          },
+          {
+            "family": "Ott",
+            "given": "Myle"
+          },
+          {
+            "family": "Goyal",
+            "given": "Naman"
+          },
+          {
+            "family": "Du",
+            "given": "Jingfei"
+          },
+          {
+            "family": "Joshi",
+            "given": "Mandar"
+          },
+          {
+            "family": "Chen",
+            "given": "Danqi"
+          },
+          {
+            "family": "Levy",
+            "given": "Omer"
+          },
+          {
+            "family": "Lewis",
+            "given": "Mike"
+          },
+          {
+            "family": "Zettlemoyer",
+            "given": "Luke"
+          },
+          {
+            "family": "Stoyanov",
+            "given": "Veselin"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "container-title": "arXiv:1907.11692",
+        "URL": "https://arxiv.org/abs/1907.11692"
+      }
+    },
+    "Chithrananda2020": {
+      "zotero_key": "DGF7GP4E",
+      "uri": "http://zotero.org/users/19110806/items/DGF7GP4E",
+      "itemData": {
+        "id": "Chithrananda2020",
+        "type": "manuscript",
+        "title": "ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction",
+        "author": [
+          {
+            "family": "Chithrananda",
+            "given": "Seyone"
+          },
+          {
+            "family": "Grand",
+            "given": "Gabriel"
+          },
+          {
+            "family": "Ramsundar",
+            "given": "Bharath"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2020
+            ]
+          ]
+        },
+        "container-title": "arXiv:2010.09885",
+        "URL": "https://arxiv.org/abs/2010.09885"
+      }
+    },
+    "Su2021": {
+      "zotero_key": "VR8NWXSS",
+      "uri": "http://zotero.org/users/19110806/items/VR8NWXSS",
+      "itemData": {
+        "id": "Su2021",
+        "type": "manuscript",
+        "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+        "author": [
+          {
+            "family": "Su",
+            "given": "Jianlin"
+          },
+          {
+            "family": "Lu",
+            "given": "Yu"
+          },
+          {
+            "family": "Pan",
+            "given": "Shengfeng"
+          },
+          {
+            "family": "Murtadha",
+            "given": "Ahmed"
+          },
+          {
+            "family": "Wen",
+            "given": "Bo"
+          },
+          {
+            "family": "Liu",
+            "given": "Yunfeng"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2021
+            ]
+          ]
+        },
+        "container-title": "arXiv:2104.09864",
+        "URL": "https://arxiv.org/abs/2104.09864"
+      }
+    },
+    "Ahmad2022": {
+      "zotero_key": "KJH44ZI3",
+      "uri": "http://zotero.org/users/19110806/items/KJH44ZI3",
+      "itemData": {
+        "id": "Ahmad2022",
+        "type": "manuscript",
+        "title": "ChemBERTa-2: Towards Chemical Foundation Models",
+        "author": [
+          {
+            "family": "Ahmad",
+            "given": "Walid"
+          },
+          {
+            "family": "Simon",
+            "given": "Elana"
+          },
+          {
+            "family": "Chithrananda",
+            "given": "Seyone"
+          },
+          {
+            "family": "Grand",
+            "given": "Gabriel"
+          },
+          {
+            "family": "Ramsundar",
+            "given": "Bharath"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2022
+            ]
+          ]
+        },
+        "container-title": "arXiv:2209.01712",
+        "DOI": "10.48550/arXiv.2209.01712",
+        "URL": "https://arxiv.org/abs/2209.01712"
+      }
+    },
+    "Ainsworth2022": {
+      "zotero_key": "UT5RQNEG",
+      "uri": "http://zotero.org/users/19110806/items/UT5RQNEG",
+      "itemData": {
+        "id": "Ainsworth2022",
+        "type": "manuscript",
+        "title": "Git Re-Basin: Merging Models modulo Permutation Symmetries",
+        "author": [
+          {
+            "family": "Ainsworth",
+            "given": "Samuel K."
+          },
+          {
+            "family": "Hayase",
+            "given": "Jonathan"
+          },
+          {
+            "family": "Srinivasa",
+            "given": "Siddhartha"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2022
+            ]
+          ]
+        },
+        "container-title": "arXiv:2209.04836",
+        "URL": "https://arxiv.org/abs/2209.04836"
+      }
+    },
+    "Chou1974": {
+      "zotero_key": "AR64QHK2",
+      "uri": "http://zotero.org/users/19110806/items/AR64QHK2",
+      "itemData": {
+        "id": "Chou1974",
+        "type": "article-journal",
+        "title": "Prediction of Protein Conformation",
+        "author": [
+          {
+            "family": "Chou",
+            "given": "Peter Y."
+          },
+          {
+            "family": "Fasman",
+            "given": "Gerald D."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1974
+            ]
+          ]
+        },
+        "container-title": "Biochemistry",
+        "volume": "13",
+        "issue": "2",
+        "page": "222\u2013245",
+        "DOI": "10.1021/bi00699a002"
+      }
+    },
+    "Levitt1978": {
+      "zotero_key": "6GHFXHNU",
+      "uri": "http://zotero.org/users/19110806/items/6GHFXHNU",
+      "itemData": {
+        "id": "Levitt1978",
+        "type": "article-journal",
+        "title": "Conformational Preferences of Amino Acids in Globular Proteins",
+        "author": [
+          {
+            "family": "Levitt",
+            "given": "Michael"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1978
+            ]
+          ]
+        },
+        "container-title": "Biochemistry",
+        "volume": "17",
+        "issue": "20",
+        "page": "4277\u20134285",
+        "DOI": "10.1021/bi00613a026"
+      }
+    },
+    "Rose1985": {
+      "zotero_key": "ZZ4X8BZI",
+      "uri": "http://zotero.org/users/19110806/items/ZZ4X8BZI",
+      "itemData": {
+        "id": "Rose1985",
+        "type": "article-journal",
+        "title": "Hydrophobicity of Amino Acid Residues in Globular Proteins",
+        "author": [
+          {
+            "family": "Rose",
+            "given": "George D."
+          },
+          {
+            "family": "Geselowitz",
+            "given": "Ari R."
+          },
+          {
+            "family": "Lesser",
+            "given": "Glenn J."
+          },
+          {
+            "family": "Lee",
+            "given": "Richard H."
+          },
+          {
+            "family": "Zehfus",
+            "given": "Micheal H."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1985
+            ]
+          ]
+        },
+        "container-title": "Science",
+        "volume": "229",
+        "issue": "4716",
+        "page": "834\u2013838",
+        "DOI": "10.1126/science.4023714"
+      }
+    },
+    "Holm1979": {
+      "zotero_key": "K49FHZ3M",
+      "uri": "http://zotero.org/users/19110806/items/K49FHZ3M",
+      "itemData": {
+        "id": "Holm1979",
+        "type": "article-journal",
+        "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+        "author": [
+          {
+            "family": "Holm",
+            "given": "Sture"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              1979
+            ]
+          ]
+        },
+        "container-title": "Scand. J. Stat.",
+        "volume": "6",
+        "issue": "2",
+        "page": "65\u201370",
+        "URL": "https://www.jstor.org/stable/4615733"
+      }
+    },
+    "Olson2014": {
+      "zotero_key": "JG8XRC8W",
+      "uri": "http://zotero.org/users/19110806/items/JG8XRC8W",
+      "itemData": {
+        "id": "Olson2014",
+        "type": "article-journal",
+        "title": "A Comprehensive Biophysical Description of Pairwise Epistasis throughout an Entire Protein Domain",
+        "author": [
+          {
+            "family": "Olson",
+            "given": "C. Anders"
+          },
+          {
+            "family": "Wu",
+            "given": "Nicholas C."
+          },
+          {
+            "family": "Sun",
+            "given": "Ren"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2014
+            ]
+          ]
+        },
+        "container-title": "Curr. Biol.",
+        "volume": "24",
+        "issue": "22",
+        "page": "2643\u20132651",
+        "DOI": "10.1016/j.cub.2014.09.072"
+      }
+    },
+    "Sarkisyan2016": {
+      "zotero_key": "W6AHBDA9",
+      "uri": "http://zotero.org/users/19110806/items/W6AHBDA9",
+      "itemData": {
+        "id": "Sarkisyan2016",
+        "type": "article-journal",
+        "title": "Local Fitness Landscape of the Green Fluorescent Protein",
+        "author": [
+          {
+            "family": "Sarkisyan",
+            "given": "Karen S."
+          },
+          {
+            "family": "Bolotin",
+            "given": "Dmitry A."
+          },
+          {
+            "family": "Meer",
+            "given": "Margarita V."
+          },
+          {
+            "family": "Usmanova",
+            "given": "Dinara R."
+          },
+          {
+            "family": "Mishin",
+            "given": "Alexander S."
+          },
+          {
+            "family": "Sharonov",
+            "given": "George V."
+          },
+          {
+            "family": "Ivankov",
+            "given": "Dmitry N."
+          },
+          {
+            "family": "Bozhanova",
+            "given": "Nina G."
+          },
+          {
+            "family": "Baranov",
+            "given": "Mikhail S."
+          },
+          {
+            "family": "Soylemez",
+            "given": "Onuralp"
+          },
+          {
+            "family": "Bogatyreva",
+            "given": "Natalya S."
+          },
+          {
+            "family": "Vlasov",
+            "given": "Peter K."
+          },
+          {
+            "family": "Egorov",
+            "given": "Evgeny S."
+          },
+          {
+            "family": "Logacheva",
+            "given": "Maria D."
+          },
+          {
+            "family": "Kondrashov",
+            "given": "Alexey S."
+          },
+          {
+            "family": "Chudakov",
+            "given": "Dmitry M."
+          },
+          {
+            "family": "Putintseva",
+            "given": "Ekaterina V."
+          },
+          {
+            "family": "Mamedov",
+            "given": "Ilgar Z."
+          },
+          {
+            "family": "Tawfik",
+            "given": "Dan S."
+          },
+          {
+            "family": "Lukyanov",
+            "given": "Konstantin A."
+          },
+          {
+            "family": "Kondrashov",
+            "given": "Fyodor A."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2016
+            ]
+          ]
+        },
+        "container-title": "Nature",
+        "volume": "533",
+        "page": "397\u2013401",
+        "DOI": "10.1038/nature17995"
+      }
+    },
+    "Weile2017": {
+      "zotero_key": "9EM4KIZ2",
+      "uri": "http://zotero.org/users/19110806/items/9EM4KIZ2",
+      "itemData": {
+        "id": "Weile2017",
+        "type": "article-journal",
+        "title": "A Framework for Exhaustively Mapping Functional Missense Variants",
+        "author": [
+          {
+            "family": "Weile",
+            "given": "Jochen"
+          },
+          {
+            "family": "Sun",
+            "given": "Song"
+          },
+          {
+            "family": "Cote",
+            "given": "Atina G."
+          },
+          {
+            "family": "Knapp",
+            "given": "Jennifer"
+          },
+          {
+            "family": "Verby",
+            "given": "Marta"
+          },
+          {
+            "family": "Mellor",
+            "given": "Joseph C."
+          },
+          {
+            "family": "Wu",
+            "given": "Yingzhou"
+          },
+          {
+            "family": "Pons",
+            "given": "Carles"
+          },
+          {
+            "family": "Wong",
+            "given": "Cassandra"
+          },
+          {
+            "family": "van Lieshout",
+            "given": "Natascha"
+          },
+          {
+            "family": "Yang",
+            "given": "Fan"
+          },
+          {
+            "family": "Tasan",
+            "given": "Murat"
+          },
+          {
+            "family": "Tan",
+            "given": "Guihong"
+          },
+          {
+            "family": "Yang",
+            "given": "Shan"
+          },
+          {
+            "family": "Fowler",
+            "given": "Douglas M."
+          },
+          {
+            "family": "Nussbaum",
+            "given": "Robert"
+          },
+          {
+            "family": "Bloom",
+            "given": "Jesse D."
+          },
+          {
+            "family": "Vidal",
+            "given": "Marc"
+          },
+          {
+            "family": "Hill",
+            "given": "David E."
+          },
+          {
+            "family": "Aloy",
+            "given": "Patrick"
+          },
+          {
+            "family": "Roth",
+            "given": "Frederick P."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2017
+            ]
+          ]
+        },
+        "container-title": "Mol. Syst. Biol.",
+        "volume": "13",
+        "issue": "12",
+        "page": "957",
+        "DOI": "10.15252/msb.20177908"
+      }
+    },
+    "Lin2023": {
+      "zotero_key": "9F2GBX6A",
+      "uri": "http://zotero.org/users/19110806/items/9F2GBX6A",
+      "itemData": {
+        "id": "Lin2023",
+        "type": "article-journal",
+        "title": "Evolutionary-Scale Prediction of Atomic-Level Protein Structure with a Language Model",
+        "author": [
+          {
+            "family": "Lin",
+            "given": "Zeming"
+          },
+          {
+            "family": "Akin",
+            "given": "Halil"
+          },
+          {
+            "family": "Rao",
+            "given": "Roshan"
+          },
+          {
+            "family": "Hie",
+            "given": "Brian"
+          },
+          {
+            "family": "Zhu",
+            "given": "Zhongkai"
+          },
+          {
+            "family": "Lu",
+            "given": "Wenting"
+          },
+          {
+            "family": "Smetanin",
+            "given": "Nikita"
+          },
+          {
+            "family": "Verkuil",
+            "given": "Robert"
+          },
+          {
+            "family": "Kabeli",
+            "given": "Ori"
+          },
+          {
+            "family": "Shmueli",
+            "given": "Yaniv"
+          },
+          {
+            "family": "dos Santos Costa",
+            "given": "Allan"
+          },
+          {
+            "family": "Fazel-Zarandi",
+            "given": "Maryam"
+          },
+          {
+            "family": "Sercu",
+            "given": "Tom"
+          },
+          {
+            "family": "Candido",
+            "given": "Salvatore"
+          },
+          {
+            "family": "Rives",
+            "given": "Alexander"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "container-title": "Science",
+        "volume": "379",
+        "issue": "6637",
+        "page": "1123\u20131130",
+        "DOI": "10.1126/science.ade2574"
+      }
+    },
+    "Notin2023": {
+      "zotero_key": "N7KZTEEB",
+      "uri": "http://zotero.org/users/19110806/items/N7KZTEEB",
+      "itemData": {
+        "id": "Notin2023",
+        "type": "paper-conference",
+        "title": "ProteinGym: Large-Scale Benchmarks for Protein Fitness Prediction and Design",
+        "author": [
+          {
+            "family": "Notin",
+            "given": "Pascal"
+          },
+          {
+            "family": "Kollasch",
+            "given": "Aaron W."
+          },
+          {
+            "family": "Ritter",
+            "given": "Daniel"
+          },
+          {
+            "family": "van Niekerk",
+            "given": "Lood"
+          },
+          {
+            "family": "Paul",
+            "given": "Steffanie"
+          },
+          {
+            "family": "Spinner",
+            "given": "Han"
+          },
+          {
+            "family": "Rollins",
+            "given": "Nathan"
+          },
+          {
+            "family": "Shaw",
+            "given": "Ada"
+          },
+          {
+            "family": "Orenbuch",
+            "given": "Rose"
+          },
+          {
+            "family": "Weitzman",
+            "given": "Ruben"
+          },
+          {
+            "family": "Frazer",
+            "given": "Jonathan"
+          },
+          {
+            "family": "Dias",
+            "given": "Mafalda"
+          },
+          {
+            "family": "Franceschi",
+            "given": "Dinko"
+          },
+          {
+            "family": "Gal",
+            "given": "Yarin"
+          },
+          {
+            "family": "Marks",
+            "given": "Debora S."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "container-title": "Advances in Neural Information Processing Systems",
+        "volume": "36",
+        "DOI": "10.52202/075280-2810"
+      }
+    },
+    "Tsuboyama2023": {
+      "zotero_key": "J2BXE4C4",
+      "uri": "http://zotero.org/users/19110806/items/J2BXE4C4",
+      "itemData": {
+        "id": "Tsuboyama2023",
+        "type": "article-journal",
+        "title": "Mega-Scale Experimental Analysis of Protein Folding Stability in Biology and Design",
+        "author": [
+          {
+            "family": "Tsuboyama",
+            "given": "Kotaro"
+          },
+          {
+            "family": "Dauparas",
+            "given": "Justas"
+          },
+          {
+            "family": "Chen",
+            "given": "Jonathan"
+          },
+          {
+            "family": "Laine",
+            "given": "Elodie"
+          },
+          {
+            "family": "Mohseni Behbahani",
+            "given": "Yasser"
+          },
+          {
+            "family": "Weinstein",
+            "given": "Jonathan J."
+          },
+          {
+            "family": "Mangan",
+            "given": "Niall M."
+          },
+          {
+            "family": "Ovchinnikov",
+            "given": "Sergey"
+          },
+          {
+            "family": "Rocklin",
+            "given": "Gabriel J."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2023
+            ]
+          ]
+        },
+        "container-title": "Nature",
+        "volume": "620",
+        "issue": "7973",
+        "page": "434\u2013444",
+        "DOI": "10.1038/s41586-023-06328-6"
+      }
+    },
+    "Takehi2026": {
+      "zotero_key": "JZHKMJK9",
+      "uri": "http://zotero.org/users/19110806/items/JZHKMJK9",
+      "itemData": {
+        "id": "Takehi2026",
+        "type": "webpage",
+        "title": "Sparks of Weight-Space Programming: LLMs Can Natively Read and Write Neural Network Weights",
+        "author": [
+          {
+            "family": "Takehi",
+            "given": "Rikiya"
+          },
+          {
+            "family": "Teoh",
+            "given": "Jayden"
+          },
+          {
+            "family": "Zhang",
+            "given": "Alex"
+          },
+          {
+            "family": "Khattab",
+            "given": "Omar"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "URL": "https://rikiyat.github.io/blog/weight-space-programming/"
+      }
+    },
+    "Marasini2026": {
+      "zotero_key": "WVDHUB3M",
+      "uri": "http://zotero.org/users/19110806/items/WVDHUB3M",
+      "itemData": {
+        "id": "Marasini2026",
+        "type": "manuscript",
+        "title": "WeightBench: Evaluating Language Models as Weight-Space Programmers",
+        "author": [
+          {
+            "family": "Marasini",
+            "given": "Aayush"
+          },
+          {
+            "family": "Khadka",
+            "given": "Barsat"
+          },
+          {
+            "family": "Rahimi",
+            "given": "Nick"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.18553",
+        "URL": "https://arxiv.org/abs/2611.18553"
+      }
+    },
+    "Kundu2026": {
+      "zotero_key": "4E756SCQ",
+      "uri": "http://zotero.org/users/19110806/items/4E756SCQ",
+      "itemData": {
+        "id": "Kundu2026",
+        "type": "manuscript",
+        "title": "Same Fix, Different Weights: Replicating Weight-Space Programming with Claude",
+        "author": [
+          {
+            "family": "Kundu",
+            "given": "Subham"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.20953",
+        "URL": "https://arxiv.org/abs/2611.20953"
+      }
+    },
+    "Salem2026": {
+      "zotero_key": "USA9ZQK4",
+      "uri": "http://zotero.org/users/19110806/items/USA9ZQK4",
+      "itemData": {
+        "id": "Salem2026",
+        "type": "manuscript",
+        "title": "Can Large Language Models Optimize Pretrained Neural Network Weights? A Multi-Phase Empirical Evaluation of Gradient-Free Editing in YOLO26 Object Detection",
+        "author": [
+          {
+            "family": "Salem",
+            "given": "Mohamed Abdallah"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.17789",
+        "URL": "https://arxiv.org/abs/2611.17789"
+      }
+    },
+    "Hu2026": {
+      "zotero_key": "7WHQJAJU",
+      "uri": "http://zotero.org/users/19110806/items/7WHQJAJU",
+      "itemData": {
+        "id": "Hu2026",
+        "type": "manuscript",
+        "title": "Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations",
+        "author": [
+          {
+            "family": "Hu",
+            "given": "Junru"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.09382",
+        "URL": "https://arxiv.org/abs/2611.09382"
+      }
+    },
+    "Li2026": {
+      "zotero_key": "NR69GVED",
+      "uri": "http://zotero.org/users/19110806/items/NR69GVED",
+      "itemData": {
+        "id": "Li2026",
+        "type": "manuscript",
+        "title": "WeightLoop: Weight-Space Programming with Experimental Feedback",
+        "author": [
+          {
+            "family": "Li",
+            "given": "Mengran"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.07319",
+        "URL": "https://arxiv.org/abs/2611.07319"
+      }
+    },
+    "Hoo2026": {
+      "zotero_key": "RRSVU5IA",
+      "uri": "http://zotero.org/users/19110806/items/RRSVU5IA",
+      "itemData": {
+        "id": "Hoo2026",
+        "type": "manuscript",
+        "title": "Weights & Caches: LLMs Can Program Tabular Foundation Models",
+        "author": [
+          {
+            "family": "Hoo",
+            "given": "Shi Bin"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.20174",
+        "URL": "https://arxiv.org/abs/2611.20174"
+      }
+    },
+    "GarridoMerchan2026": {
+      "zotero_key": "ZNMR4JDH",
+      "uri": "http://zotero.org/users/19110806/items/ZNMR4JDH",
+      "itemData": {
+        "id": "GarridoMerchan2026",
+        "type": "manuscript",
+        "title": "Zero-Shot Weight-Space Programming for Prediction and Classification of Target Variables in Structured Datasets",
+        "author": [
+          {
+            "family": "Garrido-Merch\u00e1n",
+            "given": "Eduardo C."
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.19292",
+        "URL": "https://arxiv.org/abs/2611.19292"
+      }
+    },
+    "Sato2026": {
+      "zotero_key": "RXE6MBR6",
+      "uri": "http://zotero.org/users/19110806/items/RXE6MBR6",
+      "itemData": {
+        "id": "Sato2026",
+        "type": "manuscript",
+        "title": "Weight-Space Programming Changes How an LLM Uses Python for Computational Biology",
+        "author": [
+          {
+            "family": "Sato",
+            "given": "Makoto"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": "arXiv:2611.20566",
+        "URL": "https://arxiv.org/abs/2611.20566"
+      }
+    },
+    "RDKit": {
+      "zotero_key": "T7IINKE7",
+      "uri": "http://zotero.org/users/19110806/items/T7IINKE7",
+      "itemData": {
+        "id": "RDKit",
+        "type": "webpage",
+        "title": "RDKit: Open-Source Cheminformatics Software",
+        "author": [
+          {
+            "family": "Landrum",
+            "given": "Greg"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2022
+            ]
+          ]
+        },
+        "URL": "https://www.rdkit.org/"
+      }
+    },
+    "Chen2016": {
+      "zotero_key": "9FRZPA6I",
+      "uri": "http://zotero.org/users/19110806/items/9FRZPA6I",
+      "itemData": {
+        "id": "Chen2016",
+        "type": "paper-conference",
+        "title": "XGBoost: A Scalable Tree Boosting System",
+        "author": [
+          {
+            "family": "Chen",
+            "given": "Tianqi"
+          },
+          {
+            "family": "Guestrin",
+            "given": "Carlos"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2016
+            ]
+          ]
+        },
+        "container-title": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+        "page": "785\u2013794",
+        "DOI": "10.1145/2939672.2939785"
+      }
+    },
+    "Ke2017": {
+      "zotero_key": "4M4HJ4G6",
+      "uri": "http://zotero.org/users/19110806/items/4M4HJ4G6",
+      "itemData": {
+        "id": "Ke2017",
+        "type": "paper-conference",
+        "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+        "author": [
+          {
+            "family": "Ke",
+            "given": "Guolin"
+          },
+          {
+            "family": "Meng",
+            "given": "Qi"
+          },
+          {
+            "family": "Finley",
+            "given": "Thomas"
+          },
+          {
+            "family": "Wang",
+            "given": "Taifeng"
+          },
+          {
+            "family": "Chen",
+            "given": "Wei"
+          },
+          {
+            "family": "Ma",
+            "given": "Weidong"
+          },
+          {
+            "family": "Ye",
+            "given": "Qiwei"
+          },
+          {
+            "family": "Liu",
+            "given": "Tie-Yan"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2017
+            ]
+          ]
+        },
+        "container-title": "Advances in Neural Information Processing Systems",
+        "volume": "30",
+        "page": "3146\u20133154"
+      }
+    },
+    "Li2018": {
+      "zotero_key": "4DKP8UNS",
+      "uri": "http://zotero.org/users/19110806/items/4DKP8UNS",
+      "itemData": {
+        "id": "Li2018",
+        "type": "paper-conference",
+        "title": "Explicit Inductive Bias for Transfer Learning with Convolutional Networks",
+        "author": [
+          {
+            "family": "Li",
+            "given": "Xuhong"
+          },
+          {
+            "family": "Grandvalet",
+            "given": "Yves"
+          },
+          {
+            "family": "Davoine",
+            "given": "Franck"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2018
+            ]
+          ]
+        },
+        "container-title": "Proceedings of the 35th International Conference on Machine Learning",
+        "volume": "80",
+        "page": "2825\u20132834"
+      }
+    },
+    "Loshchilov2019": {
+      "zotero_key": "QZWBTEX5",
+      "uri": "http://zotero.org/users/19110806/items/QZWBTEX5",
+      "itemData": {
+        "id": "Loshchilov2019",
+        "type": "paper-conference",
+        "title": "Decoupled Weight Decay Regularization",
+        "author": [
+          {
+            "family": "Loshchilov",
+            "given": "Ilya"
+          },
+          {
+            "family": "Hutter",
+            "given": "Frank"
+          }
+        ],
+        "issued": {
+          "date-parts": [
+            [
+              2019
+            ]
+          ]
+        },
+        "container-title": "International Conference on Learning Representations",
+        "URL": "https://arxiv.org/abs/1711.05101"
+      }
+    }
+  }
+}

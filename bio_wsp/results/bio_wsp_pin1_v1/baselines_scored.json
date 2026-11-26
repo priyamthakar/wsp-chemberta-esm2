@@ -1,0 +1,137 @@
+{
+  "task": "pin1",
+  "dms_id": "PIN1_HUMAN_Tsuboyama_2023_1I6C",
+  "property": "thermodynamic folding stability (ddG)",
+  "seq_len": 39,
+  "counts": {
+    "tune": {
+      "n_muts": 401,
+      "n_positions": 23
+    },
+    "check": {
+      "n_muts": 146,
+      "n_positions": 8
+    },
+    "sealed": {
+      "n_muts": 139,
+      "n_positions": 8
+    }
+  },
+  "base_esm2_8m": {
+    "tune": {
+      "n": 401,
+      "rho": 0.57331,
+      "r": 0.62393,
+      "rmse_raw": 1.94753
+    },
+    "check": {
+      "n": 146,
+      "rho": 0.45108,
+      "r": 0.69038,
+      "rmse_raw": 1.74228
+    },
+    "sealed": {
+      "n": 139,
+      "rho": 0.75458,
+      "r": 0.73765,
+      "rmse_raw": 2.76111
+    }
+  },
+  "ridge_ceiling": {
+    "alpha": 1.0,
+    "sealed": {
+      "n": 139,
+      "rho": 0.72965,
+      "r": 0.70675,
+      "rmse_raw": 0.60294
+    },
+    "bootstrap": {
+      "n_positions": 8,
+      "delta_rho": {
+        "point": -0.02493,
+        "ci95": [
+          -0.13236,
+          0.08925
+        ]
+      },
+      "delta_r": {
+        "point": -0.0309,
+        "ci95": [
+          -0.16656,
+          0.08327
+        ]
+      }
+    }
+  },
+  "few_shot_ridge": {
+    "25": {
+      "sealed_rho_mean": 0.5394,
+      "sealed_rho_sd": 0.1339
+    },
+    "50": {
+      "sealed_rho_mean": 0.4991,
+      "sealed_rho_sd": 0.2685
+    },
+    "100": {
+      "sealed_rho_mean": 0.667,
+      "sealed_rho_sd": 0.0486
+    },
+    "250": {
+      "sealed_rho_mean": 0.7198,
+      "sealed_rho_sd": 0.028
+    }
+  },
+  "bb_random_bias_30": {
+    "evals": 30,
+    "sealed": {
+      "n": 139,
+      "rho": 0.73358,
+      "r": 0.73069,
+      "rmse_raw": 2.68164
+    },
+    "preservation": {
+      "unrelated_mlm_mean_r": 0.966404,
+      "unrelated_mlm_min_r": 0.918234,
+      "D_col": 0.033596,
+      "unrelated_dms_rhos": {
+        "sumo1": {
+          "base_rho": 0.21425,
+          "edited_rho": 0.25784
+        },
+        "ubc9": {
+          "base_rho": 0.05932,
+          "edited_rho": 0.00855
+        },
+        "gb1": {
+          "base_rho": 0.25469,
+          "edited_rho": 0.17457
+        }
+      },
+      "mean_dms_rho_drop": 0.04363
+    },
+    "bootstrap": {
+      "n_positions": 8,
+      "delta_rho": {
+        "point": -0.021,
+        "ci95": [
+          -0.08195,
+          0.04033
+        ]
+      },
+      "delta_r": {
+        "point": -0.00696,
+        "ci95": [
+          -0.06576,
+          0.03316
+        ]
+      }
+    },
+    "S_WB": 0.0,
+    "S_plus": 0.0
+  },
+  "preservation_base_rhos": {
+    "sumo1": 0.21425,
+    "ubc9": 0.05932,
+    "gb1": 0.25469
+  }
+}

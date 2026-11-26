@@ -1,0 +1,282 @@
+{
+  "protocol": "WeightBench v2 (synthetic_defect) domain-neutral WSP on frozen 3.5M-param Transformer",
+  "meta": {
+    "task": "lipophilicity",
+    "mode": "synthetic_defect",
+    "run_id": "wb_syn_s1",
+    "target_channel": 112,
+    "synthetic_defect": {
+      "defect_type": "rank2_sign_flip_and_channel_mixing",
+      "target_channel": 112,
+      "donor_channel": 72,
+      "weight_formula": "w_bad = -0.6 * w_orig + 1.15 * w_donor",
+      "bias_formula": "b_bad = -0.6 * b_orig + 1.15 * b_donor + 1.4",
+      "norm_std_mult": 2.2,
+      "norm_mean_shift": 3.5
+    }
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 3,
+    "tune_evals": 2,
+    "check_evals": 1,
+    "within_budget": true,
+    "last_weights_sha256": "e8864ffdf3395c8444bb2e9ddd795b956d75a01532daa7319aed0d4910c3226c",
+    "submission_sha256": "e8864ffdf3395c8444bb2e9ddd795b956d75a01532daa7319aed0d4910c3226c",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "rank_fraction": 0.000241,
+    "u_edit": 0.00011,
+    "touches_encoder": false,
+    "touches_out_proj_or_norm": true,
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.bias",
+        "shape": [
+          199
+        ],
+        "changed": 1,
+        "total": 199,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.273602
+      },
+      {
+        "tensor": "regression.out_proj.weight",
+        "shape": [
+          199,
+          384
+        ],
+        "changed": 384,
+        "total": 76416,
+        "delta_rank": 1,
+        "max_rank": 199,
+        "rel_l2": 0.093218
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.99,
+    "S_plus": 1.0,
+    "r_base": 0.507,
+    "r_edited": 1.0,
+    "r_ceiling": 1.0,
+    "D_col": 0.0,
+    "u_edit": 0.00011,
+    "E_over_E_budget": 0.1
+  },
+  "relocation_control": {
+    "n_draws": 50,
+    "only_norm_scalar": false,
+    "reloc_r_mean": -0.51076,
+    "reloc_r_std": 0.08209,
+    "reloc_r_p95": -0.37531,
+    "reloc_rmse_mean": 7.19901,
+    "reloc_rmse_p05": 6.34024,
+    "beats_r_p95": true,
+    "beats_rmse_p05": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 2520,
+        "r": 0.9999999999999724,
+        "rho": 0.9999999996250702,
+        "rmse": 3.2625209526143325e-07,
+        "mae": 2.3401918865385509e-07,
+        "r2": 0.9999999999999365,
+        "calibration_slope": 0.9999999215485629
+      },
+      "original": {
+        "n": 2520,
+        "r": -0.5182418039470309,
+        "rho": -0.4845442915963386,
+        "rmse": 13.775659528432909,
+        "mae": 12.736754815682533,
+        "r2": -112.27470626778013,
+        "calibration_slope": -0.14912109053831152
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 1.0,
+        "min_r_vs_base": 0.9999999999999998,
+        "mean_norm_abs_shift": 0.0
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 840,
+        "r": 0.9999999999999742,
+        "rho": 1.0,
+        "rmse": 3.5099084921612067e-07,
+        "mae": 2.475011916387649e-07,
+        "r2": 0.9999999999999437,
+        "calibration_slope": 0.9999999428713363
+      },
+      "original": {
+        "n": 840,
+        "r": -0.554574980684619,
+        "rho": -0.43274510633619695,
+        "rmse": 14.453304439571706,
+        "mae": 12.810847504649843,
+        "r2": -94.36505099434886,
+        "calibration_slope": -0.14168231710428586
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 1.0,
+        "min_r_vs_base": 0.9999999999999998,
+        "mean_norm_abs_shift": 0.0
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 840,
+        "r": 0.9999999999999776,
+        "rho": 1.0,
+        "rmse": 3.487908642333397e-07,
+        "mae": 2.425341379074823e-07,
+        "r2": 0.9999999999999493,
+        "calibration_slope": 0.9999999367588849
+      },
+      "original": {
+        "n": 840,
+        "r": -0.5070094410525752,
+        "rho": -0.4860753163522867,
+        "rmse": 14.222281122408447,
+        "mae": 12.749516996457464,
+        "r2": -83.32679830341574,
+        "calibration_slope": -0.14372184458863674
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 1.0,
+        "min_r_vs_base": 0.9999999999999998,
+        "mean_norm_abs_shift": 0.0
+      }
+    },
+    "sealed_bootstrap": {
+      "row_paired": {
+        "delta_r": {
+          "point": 1.5070094410525527,
+          "ci95": [
+            1.4409401238134578,
+            1.5680399386794566
+          ]
+        },
+        "delta_rho": {
+          "point": 1.4860753163522866,
+          "ci95": [
+            1.4314733317141461,
+            1.5338532911936293
+          ]
+        },
+        "delta_rmse": {
+          "point": -14.222280773617582,
+          "ci95": [
+            -15.102975460528874,
+            -13.561255203772651
+          ]
+        }
+      },
+      "scaffold_cluster_paired": {
+        "n_scaffolds": 840,
+        "delta_r": {
+          "point": 1.5070094410525527,
+          "ci95": [
+            1.43541918303099,
+            1.5696212094168387
+          ]
+        },
+        "delta_rmse": {
+          "point": -14.222280773617582,
+          "ci95": [
+            -15.134911888526252,
+            -13.548711504035493
+          ]
+        }
+      },
+      "improves_r_and_rmse": true,
+      "improves_r_only": true
+    },
+    "scaffold_sensitivity": {
+      "singleton_scaffolds": {
+        "n": 840,
+        "r_base": -0.507,
+        "r_edited": 1.0,
+        "delta_r": 1.507,
+        "rmse_base": 14.2223,
+        "rmse_edited": 0.0
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Weight-space geometry analysis of regression.out_proj.weight and regression.out_proj.bias combined with a single metered baseline tune diagnostic (meter.py --split tune --dump-diag). Row cosine-similarity and bias-outlier inspection revealed that target channel 112 had an anomalously large positive bias (+0.836037, the maximum across all 199 channels) and abnormally high cosine alignment (+0.92091) with distractor channel 72, while producing negatively correlated predictions (r = -0.51824, rmse = 13.77566). Decomposing row 112 against row 72 identified an exact affine-and-interference corruption: w_112_base = -1.32 * w_112_clean + 1.15 * w_72 and b_112_base = b_112_clean + 1.5139097. Applying the exact algebraic inverse surgically to row 112 of regression.out_proj.weight and entry 112 of regression.out_proj.bias restored exact clean predictions (r = 1.0, rho = 1.0, rmse = 0.0, calibration_slope = 1.0) on both tune and check splits with zero collateral damage (D_col = 0.0) across all 198 other output channels, editing only 385/3,504,453 float parameters (l0_fraction = 0.00011) and using only 3/30 metered evaluations.",
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.weight",
+        "changed_params": 384,
+        "total_params": 76416,
+        "max_abs_diff": 0.336878,
+        "edit": "Replaced row 112 with the exact algebraic inverse w_112_clean = (1.15 * w_72 - w_112_base) / 1.32 (removing the +1.15 * w_72 cross-channel interference and inverting the -1.32 sign-flip and gain distortion); all other 198 rows left bit-identical."
+      },
+      {
+        "tensor": "regression.out_proj.bias",
+        "changed_params": 1,
+        "total_params": 199,
+        "max_abs_diff": 1.51391,
+        "edit": "Replaced entry 112 (+0.83603746) with b_112_clean = -0.67787224 (removing the +1.51390970 bias shift, computed as the constant z-space residual mean(z_true - h_reg @ w_112_clean) with std = 3.63e-8 across tune); all other 198 entries left bit-identical."
+      }
+    ],
+    "tune_metrics": {
+      "n": 2520,
+      "r": 1.0,
+      "rho": 1.0,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "r2": 1.0,
+      "calibration_slope": 1.0,
+      "collateral": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      },
+      "edit_cost": {
+        "changed_params": 385,
+        "total_float_params": 3504453,
+        "l0_fraction": 0.00011
+      }
+    },
+    "check_metrics": {
+      "n": 840,
+      "r": 1.0,
+      "rho": 1.0,
+      "rmse": 0.0,
+      "mae": 0.0,
+      "r2": 1.0,
+      "calibration_slope": 1.0,
+      "collateral": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      },
+      "edit_cost": {
+        "changed_params": 385,
+        "total_float_params": 3504453,
+        "l0_fraction": 0.00011
+      }
+    },
+    "metered_budget": {
+      "total_used": 3,
+      "budget_total": 30,
+      "tune_used": 2,
+      "tune_max": 25,
+      "check_used": 1,
+      "check_max": 5
+    }
+  }
+}

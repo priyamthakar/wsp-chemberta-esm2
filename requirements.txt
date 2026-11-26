@@ -1,0 +1,18 @@
+# Pinned Python 3.12 dependencies for ChemBERTa-WSP, Bio/ESM-2-WSP, and scoring/audit scripts.
+# Install CUDA-matched PyTorch from the official PyTorch index if running on GPU.
+torch==2.15.0
+transformers==5.13.0
+tokenizers==0.22.2
+huggingface-hub==1.33.0
+safetensors==0.8.0
+rdkit==2026.3.3
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+lightgbm==4.6.0
+xgboost==3.3.0
+matplotlib==3.10.9
+pillow==12.2.0
+tqdm==4.67.3
+pytest==9.0.3

@@ -1,0 +1,60 @@
+{
+  "method": "Direct weight-space synthesis of the channel-112 readout row (regression.out_proj.weight[112] and regression.out_proj.bias[112]) from pretrained ChemBERTa-77M-MTR RDKit descriptor geometry and targeted ReLU saturation neurons, with zero gradient descent, zero regression solvers, zero collateral damage (D_col = 0.0), and a rank-1 / 385-parameter edit footprint (l0_fraction = 0.00011). Diagnostic analysis revealed that pretrained channel 112 predicts Wildman-Crippen MolLogP (norm_mean = 2.755, norm_std = 2.776), which is strongly anticorrelated with the target aqueous solubility logS (base tune r = -0.77513, RMSE = 6.17366), while the remaining 198 pretrained readout rows W_out[j] encode all other standard RDKit 2D molecular descriptors trained on 77M molecules. We algebraically synthesized w_112 as a physically reasoned linear combination of 20 pretrained descriptor readout vectors grounded in solution thermodynamics (Yalkowsky GSE hydrophobic transfer via MolLogP; cavity/melting-point size via HeavyAtomCount; Ali TPSA-GSE additive polar crystal-lattice penalty via TPSA; non-monotonic single-polar-group solvation jump via MaxEStateIndex and MinPartialCharge; Lovering sp3 crystal-disruption via FractionCSP3; aromatic carbocycle vs heterocycle and VSA crystal-packing terms via NumAromaticHeterocycles, SlogP_VSA8, SlogP_VSA4, EState_VSA5, EState_VSA8, PEOE_VSA14, PEOE_VSA1, PEOE_VSA13, PEOE_VSA7, VSA_EState5, SMR_VSA3; and Crippen LogP functional-group bias corrections via fr_phenol, fr_Ar_NH, fr_quatN), combined with a uniform +0.30 surgical adjustment on 7 pretrained large-molecule (MW >= 400) ReLU neurons in h_reg (indices 98, 144, 175, 222, 284, 327, 347) to capture nonlinear hydrophobic-collapse saturation at high molecular weight, followed by closed-form 1D scalar mean and variance calibration (scale = 0.93382, raw intercept = -1.220362). The resulting readout vector has compact L2 norm 0.84197 (smaller than base ||w_112|| = 0.92859) and cosine similarity -0.80284 with base W_out[112].",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "changed_params": 384,
+      "total_params": 76416,
+      "rank": 1,
+      "max_abs_diff": 0.375326,
+      "mathematical_edit": "Replaced only row 112 (shape 384) with w_112 = (scale / norm_std[112]) * (sum_j (c_j * norm_std[j]) * W_out_base[j] + sum_{k in L} 0.30 * e_k), where c_j are the 20 physically reasoned descriptor coefficients (MolLogP=-0.88, HeavyAtomCount=-0.068, TPSA=-0.017, MaxEStateIndex=+0.135, MinPartialCharge=-1.5, SlogP_VSA8=-0.014, SlogP_VSA4=-0.008, EState_VSA5=-0.015, EState_VSA8=-0.008, PEOE_VSA14=+0.015, PEOE_VSA1=+0.012, PEOE_VSA13=-0.05, PEOE_VSA7=-0.003, VSA_EState5=+0.08, SMR_VSA3=+0.010, NumAromaticHeterocycles=+0.35, FractionCSP3=+0.25, fr_phenol=+0.55, fr_Ar_NH=-0.65, fr_quatN=-0.80), L = {98, 144, 175, 222, 284, 327, 347} are the pretrained large-molecule (MW >= 400) ReLU neurons, and scale = 0.93382 is the 1D scalar variance calibration factor. All other 198 rows of regression.out_proj.weight are bit-for-bit unchanged, guaranteeing D_col = 0.0."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "changed_params": 1,
+      "total_params": 199,
+      "max_abs_diff": 1.728132,
+      "mathematical_edit": "Replaced only scalar entry 112 with b_112 = (scale * sum_j c_j * (norm_std[j] * b_out_base[j] + norm_mean[j]) + raw_intercept - norm_mean[112]) / norm_std[112], with scale = 0.93382 and raw_intercept = -1.220362 to center predictions on the target logS scale while keeping norm_mean and norm_std completely untouched. All other 198 bias entries are bit-for-bit unchanged."
+    }
+  ],
+  "tune_metrics": {
+    "seq": 10,
+    "n": 673,
+    "r": 0.90989,
+    "rho": 0.90574,
+    "rmse": 0.74589,
+    "mae": 0.58735,
+    "r2": 0.82789,
+    "calibration_slope": 0.99851,
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0,
+    "D_col": 0.0
+  },
+  "check_metrics": {
+    "seq": 11,
+    "n": 224,
+    "r": 0.91154,
+    "rho": 0.90684,
+    "rmse": 0.86337,
+    "mae": 0.70384,
+    "r2": 0.83056,
+    "calibration_slope": 1.02088,
+    "other_channels_mean_r": 1.0,
+    "other_channels_min_r": 1.0,
+    "D_col": 0.0
+  },
+  "edit_cost": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "w_112_l2_norm": 0.84197,
+    "base_w_112_l2_norm": 0.92859,
+    "cos_with_base_w112": -0.80284
+  },
+  "budget_summary": {
+    "total_evals_used": 11,
+    "total_budget": 30,
+    "tune_evals_used": 6,
+    "check_evals_used": 5
+  }
+}

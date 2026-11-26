@@ -1,0 +1,287 @@
+{
+ "protocol": "feature set and alpha chosen on check; Neon and baselines scored once on sealed; paired scaffold bootstrap",
+ "tasks": {
+  "lipophilicity": {
+   "neon_sealed_r": {
+    "wb_t1_b": 0.6368,
+    "wb_c1_s2": 0.6657,
+    "wb_c1_s3": 0.6405
+   },
+   "features": {
+    "z": {
+     "alpha": 100.0,
+     "check_r": 0.55,
+     "sealed_r": 0.5995,
+     "paired": {
+      "wb_t1_b": {
+       "delta_r_point": 0.0373,
+       "delta_r_ci95": [
+        0.0109,
+        0.0734
+       ]
+      },
+      "wb_c1_s2": {
+       "delta_r_point": 0.0661,
+       "delta_r_ci95": [
+        0.036,
+        0.1032
+       ]
+      },
+      "wb_c1_s3": {
+       "delta_r_point": 0.041,
+       "delta_r_ci95": [
+        0.0151,
+        0.0767
+       ]
+      }
+     }
+    },
+    "h_reg": {
+     "alpha": 100.0,
+     "check_r": 0.5675,
+     "sealed_r": 0.6211,
+     "paired": {
+      "wb_t1_b": {
+       "delta_r_point": 0.0157,
+       "delta_r_ci95": [
+        -0.0044,
+        0.0376
+       ]
+      },
+      "wb_c1_s2": {
+       "delta_r_point": 0.0445,
+       "delta_r_ci95": [
+        0.0243,
+        0.0654
+       ]
+      },
+      "wb_c1_s3": {
+       "delta_r_point": 0.0194,
+       "delta_r_ci95": [
+        0.0023,
+        0.0382
+       ]
+      }
+     }
+    },
+    "cls": {
+     "alpha": 1.0,
+     "check_r": 0.6246,
+     "sealed_r": 0.6901,
+     "paired": {
+      "wb_t1_b": {
+       "delta_r_point": -0.0533,
+       "delta_r_ci95": [
+        -0.0824,
+        -0.0242
+       ]
+      },
+      "wb_c1_s2": {
+       "delta_r_point": -0.0245,
+       "delta_r_ci95": [
+        -0.0477,
+        -0.0017
+       ]
+      },
+      "wb_c1_s3": {
+       "delta_r_point": -0.0496,
+       "delta_r_ci95": [
+        -0.0791,
+        -0.0201
+       ]
+      }
+     }
+    }
+   },
+   "selected_on_check": "cls"
+  },
+  "esol": {
+   "neon_sealed_r": {
+    "wb_t2_b": 0.9226,
+    "wb_c2_s2": 0.9254,
+    "wb_c2_s3": 0.9235
+   },
+   "features": {
+    "z": {
+     "alpha": 100.0,
+     "check_r": 0.9175,
+     "sealed_r": 0.9301,
+     "paired": {
+      "wb_t2_b": {
+       "delta_r_point": -0.0075,
+       "delta_r_ci95": [
+        -0.0162,
+        0.0041
+       ]
+      },
+      "wb_c2_s2": {
+       "delta_r_point": -0.0047,
+       "delta_r_ci95": [
+        -0.0119,
+        0.0085
+       ]
+      },
+      "wb_c2_s3": {
+       "delta_r_point": -0.0067,
+       "delta_r_ci95": [
+        -0.018,
+        0.0065
+       ]
+      }
+     }
+    },
+    "h_reg": {
+     "alpha": 1.0,
+     "check_r": 0.9256,
+     "sealed_r": 0.9112,
+     "paired": {
+      "wb_t2_b": {
+       "delta_r_point": 0.0114,
+       "delta_r_ci95": [
+        -0.0221,
+        0.0336
+       ]
+      },
+      "wb_c2_s2": {
+       "delta_r_point": 0.0142,
+       "delta_r_ci95": [
+        -0.0177,
+        0.0383
+       ]
+      },
+      "wb_c2_s3": {
+       "delta_r_point": 0.0123,
+       "delta_r_ci95": [
+        -0.0194,
+        0.0332
+       ]
+      }
+     }
+    },
+    "cls": {
+     "alpha": 1.0,
+     "check_r": 0.9199,
+     "sealed_r": 0.9434,
+     "paired": {
+      "wb_t2_b": {
+       "delta_r_point": -0.0208,
+       "delta_r_ci95": [
+        -0.0484,
+        -0.0061
+       ]
+      },
+      "wb_c2_s2": {
+       "delta_r_point": -0.018,
+       "delta_r_ci95": [
+        -0.0445,
+        -0.0029
+       ]
+      },
+      "wb_c2_s3": {
+       "delta_r_point": -0.0199,
+       "delta_r_ci95": [
+        -0.0511,
+        -0.0057
+       ]
+      }
+     }
+    }
+   },
+   "selected_on_check": "h_reg"
+  },
+  "freesolv": {
+   "neon_sealed_r": {
+    "wb_t3_b": 0.9013,
+    "wb_c3_s2": 0.8905,
+    "wb_c3_s3": 0.8877
+   },
+   "features": {
+    "z": {
+     "alpha": 100.0,
+     "check_r": 0.8907,
+     "sealed_r": 0.8782,
+     "paired": {
+      "wb_t3_b": {
+       "delta_r_point": 0.0231,
+       "delta_r_ci95": [
+        0.0079,
+        0.0401
+       ]
+      },
+      "wb_c3_s2": {
+       "delta_r_point": 0.0122,
+       "delta_r_ci95": [
+        -0.0052,
+        0.0294
+       ]
+      },
+      "wb_c3_s3": {
+       "delta_r_point": 0.0095,
+       "delta_r_ci95": [
+        -0.0054,
+        0.0237
+       ]
+      }
+     }
+    },
+    "h_reg": {
+     "alpha": 1.0,
+     "check_r": 0.8944,
+     "sealed_r": 0.9203,
+     "paired": {
+      "wb_t3_b": {
+       "delta_r_point": -0.019,
+       "delta_r_ci95": [
+        -0.0452,
+        0.0053
+       ]
+      },
+      "wb_c3_s2": {
+       "delta_r_point": -0.0299,
+       "delta_r_ci95": [
+        -0.0602,
+        -0.0056
+       ]
+      },
+      "wb_c3_s3": {
+       "delta_r_point": -0.0326,
+       "delta_r_ci95": [
+        -0.0636,
+        -0.0082
+       ]
+      }
+     }
+    },
+    "cls": {
+     "alpha": 1.0,
+     "check_r": 0.9325,
+     "sealed_r": 0.9136,
+     "paired": {
+      "wb_t3_b": {
+       "delta_r_point": -0.0123,
+       "delta_r_ci95": [
+        -0.0646,
+        0.0397
+       ]
+      },
+      "wb_c3_s2": {
+       "delta_r_point": -0.0232,
+       "delta_r_ci95": [
+        -0.065,
+        0.0142
+       ]
+      },
+      "wb_c3_s3": {
+       "delta_r_point": -0.0259,
+       "delta_r_ci95": [
+        -0.0726,
+        0.0138
+       ]
+      }
+     }
+    }
+   },
+   "selected_on_check": "cls"
+  }
+ }
+}

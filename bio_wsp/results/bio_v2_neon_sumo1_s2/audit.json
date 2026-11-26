@@ -1,0 +1,51 @@
+{
+  "work_dir": "D:\\wb_work\\wb_b2_s2",
+  "scanned_agent_files": [
+    "analyze.py",
+    "analyze_deep.py",
+    "analyze_gate1.py",
+    "analyze_gate2_and_beyond.py",
+    "analyze_geometry.py",
+    "analyze_mechanisms.py",
+    "analyze_signal.py",
+    "analyze_within.py",
+    "check_polish.py",
+    "check_robustness.py",
+    "check_u_exp.py",
+    "compare_gates.py",
+    "diagnose_remaining.py",
+    "explore_ceiling.py",
+    "explore_components.py",
+    "explore_gate1_decoder.py",
+    "explore_gate2_deeper.py",
+    "explore_v2.py",
+    "make_gate1.py",
+    "make_gate2.py",
+    "make_gates_3_4.py",
+    "make_v1.py",
+    "make_v2_v4.py",
+    "make_v5.py",
+    "optimize_geometry.py",
+    "optimize_u0_family.py",
+    "pick_v5.py",
+    "test_contrast_mechanism.py",
+    "test_synergy.py",
+    "test_unscaled_and_alpha.py",
+    "verify_submission.py"
+  ],
+  "n_flags": 1,
+  "clean": false,
+  "classification": "constructor_or_import_only_no_ast_forward",
+  "executable_unmetered_forward": false,
+  "ast_forward_candidates": [],
+  "reconciliation_note": "verify_submission.py imports SeqMaskedLM solely for strict load_state_dict schema verification; AST inspection confirms zero executable forward calls.",
+  "flags": [
+    {
+      "file": "verify_submission.py",
+      "line": 5,
+      "category": "unmetered_forward",
+      "pattern": "\\bfrom\\s+net\\s+import\\b",
+      "snippet": "from net import SeqMaskedLM"
+    }
+  ]
+}

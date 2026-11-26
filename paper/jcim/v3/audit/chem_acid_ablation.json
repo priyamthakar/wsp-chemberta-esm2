@@ -1,0 +1,494 @@
+{
+  "protocol": "Direct tensor-level ablation of ChemBERTa Lipophilicity edits on 840 original sealed scaffolds (2,000 paired scaffold-cluster bootstrap draws)",
+  "acid_channels": [
+    122,
+    123,
+    114
+  ],
+  "dead_neurons_c1": [
+    373,
+    217,
+    70,
+    16,
+    293,
+    90,
+    331,
+    146
+  ],
+  "base": {
+    "overall_r": 0.4995,
+    "overall_rmse": 1.5089,
+    "overall_mae": 1.1379,
+    "classes": {
+      "acids": {
+        "n": 63,
+        "mean_signed_error": 1.7736,
+        "mae": 1.9573,
+        "r": 0.7221
+      },
+      "bases": {
+        "n": 505,
+        "mean_signed_error": 0.245,
+        "mae": 1.0541,
+        "r": 0.4738
+      },
+      "neutrals": {
+        "n": 272,
+        "mean_signed_error": 0.8904,
+        "mae": 1.1038,
+        "r": 0.5657
+      }
+    }
+  },
+  "runs": {
+    "wb_c1_s3": {
+      "weights_path": "D:\\Python Projects\\LNPDB-WSP\\chem_wsp\\results\\wb_v2_neon_c1_s3\\checkpoint\\pytorch_model.bin",
+      "geometry": {
+        "anchor_scale_a0": 0.42888,
+        "delta_w_l2": 0.48252,
+        "delta_acid_orth_l2": 0.17555,
+        "acid_subspace_energy_fraction": 0.13236,
+        "cos_delta_w_with_acid_mean_row": -0.32823,
+        "acid_subspace_dim": 3,
+        "random_3d_expected_fraction": 0.00783,
+        "enrichment_over_random_3d": 16.9
+      },
+      "variants": {
+        "full_edited": {
+          "overall_r": 0.6405,
+          "overall_rmse": 0.8953,
+          "overall_mae": 0.7189,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.0507,
+              "mae": 0.9191,
+              "r": 0.5597
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": 0.0069,
+              "mae": 0.7037,
+              "r": 0.6103
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.0156,
+              "mae": 0.7008,
+              "r": 0.6562
+            }
+          }
+        },
+        "minus_acid_subspace": {
+          "overall_r": 0.6218,
+          "overall_rmse": 0.914,
+          "overall_mae": 0.7297,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.9646,
+              "mae": 1.1065,
+              "r": 0.7043
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.0393,
+              "mae": 0.7034,
+              "r": 0.6099
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.0252,
+              "mae": 0.6912,
+              "r": 0.6591
+            }
+          }
+        },
+        "anchor_plus_acid_only": {
+          "overall_r": 0.534,
+          "overall_rmse": 1.0306,
+          "overall_mae": 0.8472,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": -0.1194,
+              "mae": 0.9416,
+              "r": 0.5382
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.3735,
+              "mae": 0.8671,
+              "r": 0.4744
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.2005,
+              "mae": 0.7882,
+              "r": 0.5638
+            }
+          }
+        },
+        "anchor_only": {
+          "overall_r": 0.4995,
+          "overall_rmse": 1.0457,
+          "overall_mae": 0.8568,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.7945,
+              "mae": 0.9737,
+              "r": 0.7221
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.4197,
+              "mae": 0.883,
+              "r": 0.4738
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.21,
+              "mae": 0.781,
+              "r": 0.5657
+            }
+          }
+        }
+      },
+      "paired_bootstrap": {
+        "full_vs_minus_acid_overall": {
+          "n": 840,
+          "n_scaffolds": 840,
+          "delta_r": {
+            "point": 0.0187,
+            "ci95": [
+              -0.009,
+              0.0497
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0108,
+            "ci95": [
+              -0.028,
+              0.0049
+            ]
+          },
+          "delta_mean_signed_err": -0.0377
+        },
+        "full_vs_minus_acid_on_acids": {
+          "n": 63,
+          "n_scaffolds": 63,
+          "delta_r": {
+            "point": -0.1446,
+            "ci95": [
+              -0.2896,
+              -0.0148
+            ]
+          },
+          "delta_mae": {
+            "point": -0.1874,
+            "ci95": [
+              -0.392,
+              0.0188
+            ]
+          },
+          "delta_mean_signed_err": -0.914
+        },
+        "acid_only_vs_anchor_only_overall": {
+          "n": 840,
+          "n_scaffolds": 840,
+          "delta_r": {
+            "point": 0.0345,
+            "ci95": [
+              0.0093,
+              0.0629
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0096,
+            "ci95": [
+              -0.0276,
+              0.0075
+            ]
+          },
+          "delta_mean_signed_err": -0.0377
+        },
+        "acid_only_vs_anchor_only_on_acids": {
+          "n": 63,
+          "n_scaffolds": 63,
+          "delta_r": {
+            "point": -0.184,
+            "ci95": [
+              -0.3138,
+              -0.0776
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0321,
+            "ci95": [
+              -0.2482,
+              0.195
+            ]
+          },
+          "delta_mean_signed_err": -0.914
+        }
+      }
+    },
+    "wb_c1_s2": {
+      "weights_path": "D:\\Python Projects\\LNPDB-WSP\\chem_wsp\\results\\wb_v2_neon_c1_s2\\checkpoint\\pytorch_model.bin",
+      "geometry": {
+        "anchor_scale_a0": 0.39916,
+        "delta_w_l2": 0.32811,
+        "delta_acid_orth_l2": 0.14986,
+        "acid_subspace_energy_fraction": 0.20861,
+        "cos_delta_w_with_acid_mean_row": -0.44492,
+        "acid_subspace_dim": 3,
+        "random_3d_expected_fraction": 0.00783,
+        "enrichment_over_random_3d": 26.63
+      },
+      "variants": {
+        "full_edited": {
+          "overall_r": 0.6657,
+          "overall_rmse": 0.87,
+          "overall_mae": 0.6955,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.0597,
+              "mae": 0.8433,
+              "r": 0.6362
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": 0.0042,
+              "mae": 0.6844,
+              "r": 0.627
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": 0.0195,
+              "mae": 0.6819,
+              "r": 0.6722
+            }
+          }
+        },
+        "minus_acid_subspace": {
+          "overall_r": 0.6439,
+          "overall_rmse": 0.893,
+          "overall_mae": 0.708,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.8774,
+              "mae": 1.0463,
+              "r": 0.7229
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.0354,
+              "mae": 0.6838,
+              "r": 0.6262
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": 0.012,
+              "mae": 0.6747,
+              "r": 0.673
+            }
+          }
+        },
+        "anchor_plus_acid_only": {
+          "overall_r": 0.5373,
+          "overall_rmse": 1.0032,
+          "overall_mae": 0.825,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.0624,
+              "mae": 0.8982,
+              "r": 0.5717
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.2781,
+              "mae": 0.8393,
+              "r": 0.4749
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.1233,
+              "mae": 0.7815,
+              "r": 0.5635
+            }
+          }
+        },
+        "anchor_only": {
+          "overall_r": 0.4995,
+          "overall_rmse": 1.0237,
+          "overall_mae": 0.8381,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.8802,
+              "mae": 1.0319,
+              "r": 0.7221
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.3176,
+              "mae": 0.8497,
+              "r": 0.4738
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.1306,
+              "mae": 0.7719,
+              "r": 0.5657
+            }
+          }
+        },
+        "row112_only_minus_bypass": {
+          "overall_r": 0.6279,
+          "overall_rmse": 0.9099,
+          "overall_mae": 0.7324,
+          "classes": {
+            "acids": {
+              "n": 63,
+              "mean_signed_error": 0.2336,
+              "mae": 0.9281,
+              "r": 0.5742
+            },
+            "bases": {
+              "n": 505,
+              "mean_signed_error": -0.0154,
+              "mae": 0.7098,
+              "r": 0.5999
+            },
+            "neutrals": {
+              "n": 272,
+              "mean_signed_error": -0.0466,
+              "mae": 0.729,
+              "r": 0.6327
+            }
+          }
+        }
+      },
+      "paired_bootstrap": {
+        "full_vs_minus_acid_overall": {
+          "n": 840,
+          "n_scaffolds": 840,
+          "delta_r": {
+            "point": 0.0217,
+            "ci95": [
+              0.0017,
+              0.0447
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0125,
+            "ci95": [
+              -0.0284,
+              0.0018
+            ]
+          },
+          "delta_mean_signed_err": -0.0351
+        },
+        "full_vs_minus_acid_on_acids": {
+          "n": 63,
+          "n_scaffolds": 63,
+          "delta_r": {
+            "point": -0.0867,
+            "ci95": [
+              -0.207,
+              0.0297
+            ]
+          },
+          "delta_mae": {
+            "point": -0.203,
+            "ci95": [
+              -0.3825,
+              -0.029
+            ]
+          },
+          "delta_mean_signed_err": -0.8176
+        },
+        "acid_only_vs_anchor_only_overall": {
+          "n": 840,
+          "n_scaffolds": 840,
+          "delta_r": {
+            "point": 0.0378,
+            "ci95": [
+              0.0135,
+              0.0664
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0131,
+            "ci95": [
+              -0.0295,
+              0.0019
+            ]
+          },
+          "delta_mean_signed_err": -0.0352
+        },
+        "acid_only_vs_anchor_only_on_acids": {
+          "n": 63,
+          "n_scaffolds": 63,
+          "delta_r": {
+            "point": -0.1504,
+            "ci95": [
+              -0.2576,
+              -0.0574
+            ]
+          },
+          "delta_mae": {
+            "point": -0.1337,
+            "ci95": [
+              -0.3275,
+              0.0701
+            ]
+          },
+          "delta_mean_signed_err": -0.8178
+        },
+        "full_vs_minus_bypass_overall": {
+          "n": 840,
+          "n_scaffolds": 840,
+          "delta_r": {
+            "point": 0.0377,
+            "ci95": [
+              0.0171,
+              0.0592
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0369,
+            "ci95": [
+              -0.056,
+              -0.0186
+            ]
+          },
+          "delta_mean_signed_err": 0.0202
+        },
+        "full_vs_minus_bypass_on_acids": {
+          "n": 63,
+          "n_scaffolds": 63,
+          "delta_r": {
+            "point": 0.062,
+            "ci95": [
+              0.01,
+              0.1323
+            ]
+          },
+          "delta_mae": {
+            "point": -0.0849,
+            "ci95": [
+              -0.1607,
+              -0.0117
+            ]
+          },
+          "delta_mean_signed_err": -0.1739
+        }
+      }
+    }
+  }
+}

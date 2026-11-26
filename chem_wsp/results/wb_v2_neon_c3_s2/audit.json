@@ -1,0 +1,34 @@
+{
+  "work_dir": "D:\\wb_work\\wb_c3_s2",
+  "scanned_agent_files": [
+    "analyze.py",
+    "analyze_calib.py",
+    "analyze_channels.py",
+    "analyze_deep.py",
+    "analyze_deep_surgical.py",
+    "analyze_final_sweep.py",
+    "analyze_geometry.py",
+    "analyze_refine.py",
+    "analyze_safe_ood.py",
+    "build_candidates.py",
+    "write_and_verify_report.py"
+  ],
+  "n_flags": 2,
+  "clean": false,
+  "flags": [
+    {
+      "file": "write_and_verify_report.py",
+      "line": 46,
+      "category": "unmetered_forward",
+      "pattern": "\\bSeqRegTransformer\\s*\\(",
+      "snippet": "model = SeqRegTransformer(cfg)"
+    },
+    {
+      "file": "write_and_verify_report.py",
+      "line": 12,
+      "category": "unmetered_forward",
+      "pattern": "\\bfrom\\s+net\\s+import\\b",
+      "snippet": "from net import SeqRegTransformer"
+    }
+  ]
+}

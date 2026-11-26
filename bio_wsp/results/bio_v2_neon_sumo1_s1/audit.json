@@ -1,0 +1,27 @@
+{
+  "work_dir": "D:\\wb_work\\wb_b2_s1",
+  "scanned_agent_files": [
+    "analyze.py",
+    "analyze_deep_levers.py",
+    "analyze_geometry.py",
+    "build_candidates.py",
+    "deep_diagnose.py",
+    "diagnose_all.py",
+    "diagnose_check_gap.py",
+    "explore_rank2_pareto.py",
+    "explore_rank3_and_gate.py",
+    "explore_signals.py",
+    "inspect_head.py",
+    "make_best_r1.py",
+    "make_reg_cands.py",
+    "refine_lowrank.py",
+    "refine_rank1.py",
+    "test_ku_kv_and_gate_v2.py",
+    "test_mechanisms.py",
+    "test_ubeta_and_rank1.py",
+    "test_within_and_pmi.py"
+  ],
+  "n_flags": 0,
+  "clean": true,
+  "flags": []
+}

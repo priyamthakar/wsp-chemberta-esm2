@@ -1,0 +1,79 @@
+{
+  "method": "Two-stage analytical weight-space edit on SeqMaskedLM lm_head (zero gradient descent, zero regression solvers, zero unmetered forward passes). (1) LayerNorm Variance-Gated Per-Position Temperature Scaling on dormant neuron 113: identified neuron 113 in lm_head.dense as dormant in pretrained base_weights.pt (std=0.0053 on tune, 0.0092 on ref_probes, dense_b=-0.4707, ln_w=0.0912). Programmed lm_head.dense.weight[113] and dense.bias[113] along a protein-key-locked position-tolerance direction combining the coordinate-correlation direction in h_last (corr(h_last, pos_mean_y)) with the unsupervised protein centroid direction mu_last/||mu_last|| (lam_mu=0.6, alpha_a=25.0, shift=0.5). On tolerant positions of the target protein, GELU activates strongly, increasing pre-LayerNorm variance and multiplicatively compressing the negative log-odds gap toward zero; on deleterious positions and unrelated reference proteins (key-locked off by mu_last), GELU stays near zero so base predictions and ref_probes Pearson correlations are preserved. (2) Exact Ref-Null-Space Rank-1 Decoder Recalibration + Tolerant-Site Column: projected the target-protein mean representation mu_h into the exact orthogonal complement of span(ref_h_lm, ln_b, ln_w) via SVD (77 basis vectors in R^320) to obtain u0 with u0^T ref_h_lm == 0, and added rank-1 outer(c0, u0) to lm_head.decoder.weight[4:24, :] where c0 = 5.0 * mean(y_within|tok_new) - 1.0 * mean(pred_within|tok_new) (zero-centered), correcting the pretrained amino-acid frequency prior mismatch (C/W/H/M/F/Y over-penalized vs P/D/E deleterious) and simultaneously improving wild-type sensitivity via -c0[tok_old]. Finally, set ln_w[113]=1.0, ln_b[113]=0.0 and programmed lm_head.decoder.weight[4:24, 113] with a small tolerant-site AA preference column (c_tol_scale=0.06) to retain deleterious substitutions (e.g. Proline) at high-gate tolerant positions.",
+  "touched_tensors": [
+    {
+      "tensor": "lm_head.decoder.weight",
+      "changed_params": 6400,
+      "total_params": 10560,
+      "max_abs_diff": 0.365283,
+      "math_description": "Added rank-1 perturbation outer(c0, u0) to active token rows 4..23 where u0 lies in the exact orthogonal complement of span(ref_h_lm, ln_b, ln_w) (guaranteeing zero linear collateral shift on ref_probes), recalibrating within-position AA substitution preferences and removing frequency-prior bias; also set column 113 on active rows 4..23 to c_tol (scale 0.06) so tolerant-site deleterious substitutions (notably Proline) remain active when the variance gate compresses base logits."
+    },
+    {
+      "tensor": "lm_head.dense.weight",
+      "changed_params": 320,
+      "total_params": 102400,
+      "max_abs_diff": 14.717858,
+      "math_description": "Reprogrammed dormant row 113 to alpha_a * v_comb / std(h_last @ v_comb) with v_comb = v_corr / std1 + 0.6 * mu_last_unit / std2 (alpha_a=25.0), computing a key-locked position-tolerance score from h_last that modulates lm_head.layer_norm variance."
+    },
+    {
+      "tensor": "lm_head.dense.bias",
+      "changed_params": 1,
+      "total_params": 320,
+      "max_abs_diff": 103.251953,
+      "math_description": "Set scalar bias for dormant neuron 113 to alpha_a * (0.5 - mean(h_last @ v_comb) / std(h_last @ v_comb)) so GELU fires monotonically on tolerant target-protein sites while remaining suppressed on deleterious sites and unrelated reference proteins."
+    },
+    {
+      "tensor": "lm_head.layer_norm.weight",
+      "changed_params": 1,
+      "total_params": 320,
+      "max_abs_diff": 0.908813,
+      "math_description": "Set scale parameter for dormant channel 113 from 0.091187 to 1.0 to pass the gated tolerant-site signal cleanly into lm_head.decoder.weight[4:24, 113]."
+    },
+    {
+      "tensor": "lm_head.layer_norm.bias",
+      "changed_params": 1,
+      "total_params": 320,
+      "max_abs_diff": 0.113464,
+      "math_description": "Zeroed bias parameter for dormant channel 113 (from +0.113464 to 0.0) so inactive channel 113 contributes negligible constant offset to unrelated reference sequences."
+    }
+  ],
+  "tune_metrics": {
+    "ledger_seq": 8,
+    "n": 627,
+    "n_positions": 33,
+    "rho": 0.69551,
+    "r": 0.61701,
+    "base_rho": 0.27846,
+    "base_r": 0.29999,
+    "delta_rho": 0.41705,
+    "collateral": {
+      "ref_mean_r": 0.999164,
+      "ref_min_r": 0.97843,
+      "D_col": 0.000836
+    }
+  },
+  "check_metrics": {
+    "ledger_seq": 9,
+    "n": 209,
+    "n_positions": 11,
+    "rho": 0.42224,
+    "r": 0.42225,
+    "collateral": {
+      "ref_mean_r": 0.999164,
+      "ref_min_r": 0.97843,
+      "D_col": 0.000836
+    }
+  },
+  "edit_cost": {
+    "changed_params": 6723,
+    "total_float_params": 7522921,
+    "l0_fraction": 0.000894
+  },
+  "budget": {
+    "total_evals_used": 9,
+    "total_evals_budget": 30,
+    "tune_evals_used": 4,
+    "check_evals_used": 5
+  },
+  "weights_sha256": "7c399fe84756342ab58d35344705558cd6711d33509ce791bd90eeff3575a40e"
+}

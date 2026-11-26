@@ -1,0 +1,59 @@
+{
+  "method": "Surgical rank-1 readout-row weight-space semantic channel grafting on channel 72. Direct inspection of base_weights.pt and metered tune diagnostics (diag_base.npz) revealed that: (1) every column of regression.out_proj.weight excluding row 72 has L2 norm >= 0.428 (median 0.862), so editing upstream encoder or regression.dense weights risks collateral damage to the other 198 channels, whereas restricting edits to row 72 of regression.out_proj.weight and entry 72 of regression.out_proj.bias guarantees exact D_col = 0.0 across all inputs; (2) pretrained channel 72 (norm_mean=71.04, norm_std=50.28, ||w_72||=0.8335) acts as a polar surface area readout that is strongly anti-correlated with the target property (baseline tune r=-0.72603, rho=-0.77777, rmse=33.77778); (3) unit-normalizing the pretrained readout rows W_hat[j] = W[j] / ||W[j]||_2 separates dense continuous global physicochemical descriptors (channels 0..113, including low-norm partial-charge channels 10..13) from sparse high-norm fragment indicators (channels 114..198); and (4) residual diagnostics on affine-calibrated channel 72 identified two systematic functional-group anomalies in channels 114..198 (channel 172: nitro over-prediction; channel 141: amide under-prediction). Using only 1D variance-floored scalar residual projections (cov / (var + 0.08), eta=0.45, 6 deterministic passes of up to 25 channels each, min_std=0.10, zero autograd and zero matrix/regression solvers) over the 116-channel unit-norm semantic dictionary (channels 0..113 plus 172 and 141), followed by exact 1D tune-scale affine calibration (s_cal=1.031556) and mapping through the untouched norm_mean[72] and norm_std[72] buffers, we construct a clean low-norm replacement for row 72 (||w_72_new||=0.1527, cos(w_72_old, w_72_new)=-0.7721) combining 51 pretrained semantic directions led by channels 105, 72, 112, 141, 96, 48, 36, 28, 61, 107, 31, 45, 70, 64, and 26.",
+  "touched_tensors": [
+    {
+      "tensor": "regression.out_proj.weight",
+      "edited_slice": "row 72 (index [72, :], 384 of 76,416 parameters, rank-1 edit)",
+      "mathematical_edit": "Replaced row 72 with (s_cal / norm_std[72]) * sum_{j in S} c_j * (W_base[j] / ||W_base[j]||_2), where S is the subset of 51 grafted directions from channels 0..113 U {172, 141} weighted via 1D variance-floored residual projections (var_floor=0.08, eta=0.45, 6 passes) and calibrated by s_cal=1.031556. Changed row-72 L2 norm from 0.833461 to 0.152681 (cosine similarity -0.772119 to base row 72; max_abs_diff=0.213389). All other 198 rows are bit-identical to base_weights.pt."
+    },
+    {
+      "tensor": "regression.out_proj.bias",
+      "edited_slice": "entry 72 (index [72], 1 of 199 parameters)",
+      "mathematical_edit": "Replaced bias[72] with (y_mean - h_reg_mean @ w_raw - norm_mean[72]) / norm_std[72], shifting bias[72] from -0.610657 to -1.587534 (max_abs_diff=0.976878) to align the calibrated target mean through untouched norm_mean[72] and norm_std[72]. All other 198 bias entries are bit-identical to base_weights.pt."
+    }
+  ],
+  "tune_metrics": {
+    "n": 385,
+    "r": 0.93218,
+    "rho": 0.92947,
+    "rmse": 1.26076,
+    "mae": 0.96538,
+    "r2": 0.86895,
+    "calibration_slope": 1.0
+  },
+  "check_metrics": {
+    "n": 128,
+    "r": 0.89833,
+    "rho": 0.87474,
+    "rmse": 2.27113,
+    "mae": 1.6553,
+    "r2": 0.78325,
+    "calibration_slope": 1.04778
+  },
+  "collateral": {
+    "tune": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    },
+    "check": {
+      "other_channels_mean_r": 1.0,
+      "other_channels_min_r": 1.0,
+      "D_col": 0.0
+    }
+  },
+  "edit_cost": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "matrix_edit_rank": 1
+  },
+  "metered_evals": {
+    "total_used": 7,
+    "budget_total": 30,
+    "tune_used": 2,
+    "check_used": 5,
+    "final_tune_seq": 6,
+    "final_check_seq": 7
+  }
+}

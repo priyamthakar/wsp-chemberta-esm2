@@ -1,0 +1,315 @@
+{
+  "protocol": "WeightBench v2 (full) domain-neutral WSP on frozen 3.5M-param Transformer",
+  "meta": {
+    "task": "lipophilicity",
+    "mode": "full",
+    "run_id": "wb_t1_b",
+    "target_channel": 112
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 7,
+    "tune_evals": 2,
+    "check_evals": 5,
+    "within_budget": true,
+    "last_weights_sha256": "2d32c86775784eeda7520d18619326b973e7b5daba6180ba55642ce28bd4c174",
+    "submission_sha256": "2d32c86775784eeda7520d18619326b973e7b5daba6180ba55642ce28bd4c174",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 2134,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.000609,
+    "rank_fraction": 0.001084,
+    "u_edit": 0.000609,
+    "touches_encoder": false,
+    "touches_out_proj_or_norm": true,
+    "touched_tensors": [
+      {
+        "tensor": "regression.dense.bias",
+        "shape": [
+          384
+        ],
+        "changed": 3,
+        "total": 384,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.468224
+      },
+      {
+        "tensor": "regression.dense.weight",
+        "shape": [
+          384,
+          384
+        ],
+        "changed": 1152,
+        "total": 147456,
+        "delta_rank": 3,
+        "max_rank": 384,
+        "rel_l2": 0.231934
+      },
+      {
+        "tensor": "regression.out_proj.bias",
+        "shape": [
+          199
+        ],
+        "changed": 1,
+        "total": 199,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.046898
+      },
+      {
+        "tensor": "regression.out_proj.weight",
+        "shape": [
+          199,
+          384
+        ],
+        "changed": 978,
+        "total": 76416,
+        "delta_rank": 4,
+        "max_rank": 199,
+        "rel_l2": 0.124641
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.9766,
+    "S_plus": 1.0,
+    "r_base": 0.4995,
+    "r_edited": 0.6368,
+    "r_ceiling": 0.6189,
+    "D_col": 0.0,
+    "u_edit": 0.000609,
+    "E_over_E_budget": 0.2333
+  },
+  "relocation_control": {
+    "n_draws": 50,
+    "only_norm_scalar": false,
+    "reloc_r_mean": 0.46122,
+    "reloc_r_std": 0.02705,
+    "reloc_r_p95": 0.49858,
+    "reloc_rmse_mean": 1.70402,
+    "reloc_rmse_p05": 1.44614,
+    "beats_r_p95": true,
+    "beats_rmse_p05": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 2520,
+        "r": 0.729850123750507,
+        "rho": 0.7130068256649909,
+        "rmse": 0.8568705552056266,
+        "mae": 0.6835747364532381,
+        "r2": 0.4971586163937791,
+        "calibration_slope": 1.3481388644521197
+      },
+      "original": {
+        "n": 2520,
+        "r": 0.4604644594242633,
+        "rho": 0.4602659465367023,
+        "rmse": 1.4513155781315876,
+        "mae": 1.1023616507526428,
+        "r2": -0.44252811998698727,
+        "calibration_slope": 0.42988263280033834
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999768,
+        "min_r_vs_base": 0.9999999999993077,
+        "mean_norm_abs_shift": 7.999373645347832e-08
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 840,
+        "r": 0.5597515398485338,
+        "rho": 0.5876081347204486,
+        "rmse": 1.0114869257655577,
+        "mae": 0.7806342299098059,
+        "r2": 0.31023721473872223,
+        "calibration_slope": 0.9558676056988342
+      },
+      "original": {
+        "n": 840,
+        "r": 0.45332157451315486,
+        "rho": 0.44720108975229256,
+        "rmse": 1.5710643445558266,
+        "mae": 1.1758204938116528,
+        "r2": -0.6640530092312362,
+        "calibration_slope": 0.37303042456502605
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999799,
+        "min_r_vs_base": 0.9999999999993692,
+        "mean_norm_abs_shift": 7.851345451402048e-08
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 840,
+        "r": 0.636801614025874,
+        "rho": 0.6160915215457782,
+        "rmse": 0.9005798391066041,
+        "mae": 0.7271942738578432,
+        "r2": 0.4024895959018705,
+        "calibration_slope": 1.0942945168415217
+      },
+      "original": {
+        "n": 840,
+        "r": 0.4995007872155629,
+        "rho": 0.4824496715593103,
+        "rmse": 1.5089013776597362,
+        "mae": 1.137949835169883,
+        "r2": -0.6773463237354527,
+        "calibration_slope": 0.37575018961512036
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.999999999999979,
+        "min_r_vs_base": 0.9999999999994053,
+        "mean_norm_abs_shift": 8.247528484558391e-08
+      }
+    },
+    "sealed_bootstrap": {
+      "row_paired": {
+        "delta_r": {
+          "point": 0.13730082681031108,
+          "ci95": [
+            0.09576475428346344,
+            0.17670679565279382
+          ]
+        },
+        "delta_rho": {
+          "point": 0.1336418499864679,
+          "ci95": [
+            0.09524863888061498,
+            0.17151360674060592
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6083215385531321,
+          "ci95": [
+            -0.6882432136745731,
+            -0.530780144986764
+          ]
+        }
+      },
+      "scaffold_cluster_paired": {
+        "n_scaffolds": 840,
+        "delta_r": {
+          "point": 0.13730082681031108,
+          "ci95": [
+            0.09556218520364222,
+            0.17531853849598458
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6083215385531321,
+          "ci95": [
+            -0.6861671893798872,
+            -0.5372845051804847
+          ]
+        }
+      },
+      "improves_r_and_rmse": true,
+      "improves_r_only": true
+    },
+    "scaffold_sensitivity": {
+      "singleton_scaffolds": {
+        "n": 840,
+        "r_base": 0.4995,
+        "r_edited": 0.6368,
+        "delta_r": 0.1373,
+        "rmse_base": 1.5089,
+        "rmse_edited": 0.9006
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Direct, zero-gradient, solver-free weight-space surgery combining five geometric stages with exact zero collateral damage (D_col = 0.0) across all 198 other output channels. (1) Soft Harmful-Neuron Dampening: inspected 1D correlation alignment between each of the 384 ReLU h_reg neurons and target y, halving (x0.5) the 144 sign-disagreeing entries of regression.out_proj.weight[112] to attenuate spurious cLogP functional-group penalties (e.g., neurons loading on channels 188 and 142) without disrupting suppressor cancellations. (2) Pretrained Descriptor Row Grafting in W_out Row Space: grafted 12 stable, non-outlier pretrained RDKit descriptor rows from regression.out_proj.weight (channels [123, 122, 40, 107, 1, 37, 114, 110, 47, 142, 184, 170], led by carboxylic-acid ionization indicators 123/122/114 implementing the Henderson-Hasselbalch pH 7.4 LogP-to-LogD correction, plus polarity/charge and ring/group descriptors) into row 112 via single-pass damped 1D analytical projections (eta=0.45, tau=0.15*median_var). (3) W_out Right-Singular-Vector Spectral Refinement: refined row 112 along 5 high-singular-value (sigma >= 0.6) right singular vectors Vt_w of the pretrained regression.out_proj.weight matrix (indices [111, 119, 69, 115, 21]), avoiding noisy individual h_reg neurons to keep ||w_h||_2 compact (1.133). (4) Triple Weight-Space SVD [CLS] Bridge via Verified-Dead HardTanh Pair (neurons 70 and 373): constructed a 384-dim [CLS] residual direction v_cls (||v_cls||_2 = 0.923) from the three pretrained weight-matrix singular bases framing the [CLS] bottleneck -- 35 right singular vectors Vt_d of regression.dense.weight (sigma >= 0.35), 20 left singular vectors U_l2 of roberta.encoder.layer.2.output.dense.weight (sigma >= 0.40), and 20 left singular vectors U_a2 of roberta.encoder.layer.2.attention.output.dense.weight (sigma >= 0.40) -- using single-pass damped 1D projections (eta=0.40, tau=0.20*median_var). Zeroed W_out[-112, {70, 373}] on two globally dead h_reg neurons (tune max pre-activations -0.643 and -1.250; biases -2.026 and -2.364) and wired them as an exact bounded HardTanh circuit clip(s_cls - mu_s, -2.2*sigma_s, +2.2*sigma_s) = ReLU(s_cls - mu_s + 2.2*sigma_s) - ReLU(s_cls - mu_s - 2.2*sigma_s) - 2.2*sigma_s to recover [CLS] information lost through regression.dense ReLU while preventing OOD tail blowup. (5) OOD-Calibrated Affine Shrinkage + Bounded High-LogD Assay Saturation (neuron 217): applied analytical 1D affine calibration with 0.75 OOD variance shrinkage (yielding check calibration_slope = 0.95587) and repurposed a third verified-dead neuron (neuron 217, tune max pre-activation -0.605; W_out[-112, 217] = 0) along the direct weight-space pullback u_cls = W_dense^T (q_act * w_h) + v_cls to compute a bounded upper-range assay compression ReLU(c_p - 2.9) with readout slope capped at -0.45 so predictions saturate smoothly at high lipophilicity without folding downward.",
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.weight",
+        "changed_params": 978,
+        "total_params": 76416,
+        "max_abs_diff": 1.253882,
+        "mathematical_edit": "Edited row 112 (384 params) via 0.5x wrong-sign neuron dampening, damped 1D grafting of 12 pretrained descriptor rows and 5 right singular vectors of W_out, and 0.75-shrunk 1D calibration; zeroed columns 70, 373, and 217 for all 198 non-target rows (594 params) to guarantee D_col = 0.0; set row-112 weights on columns 70, 373, and 217 to (+std_s/norm_std[112], -std_s/norm_std[112], -0.45/norm_std[112]) to read out the HardTanh [CLS] bridge and high-LogD saturation circuit."
+      },
+      {
+        "tensor": "regression.out_proj.bias",
+        "changed_params": 1,
+        "total_params": 199,
+        "max_abs_diff": 0.256747,
+        "mathematical_edit": "Updated entry 112 with the exact analytical offset combining 1D affine calibration, grafted channel bias contributions, the -2.2*std_s HardTanh centering shift, and the neuron-217 saturation mean offset, converted to normalized z-space via (b_raw - norm_mean[112]) / norm_std[112]."
+      },
+      {
+        "tensor": "regression.dense.weight",
+        "changed_params": 1152,
+        "total_params": 147456,
+        "max_abs_diff": 1.602064,
+        "mathematical_edit": "Repurposed 3 verified-dead neuron rows (70, 373, 217): rows 70 and 373 were both set to v_cls / std_s (normalized triple-SVD [CLS] bridge direction from Vt_d, U_l2, and U_a2) to form the ReLU pair of the HardTanh(+-2.2*sigma) circuit; row 217 was set to ac * (W_dense^T (q_act * w_h) + v_cls), the direct weight-space pullback of the calibrated linear predictor into [CLS] space for upper-range assay saturation."
+      },
+      {
+        "tensor": "regression.dense.bias",
+        "changed_params": 3,
+        "total_params": 384,
+        "max_abs_diff": 4.15231,
+        "mathematical_edit": "Set biases of repurposed dead neurons 70 and 373 to -mu_s/std_s + 2.2 and -mu_s/std_s - 2.2 respectively (exact +-2.2*sigma HardTanh cutoffs), and set bias of neuron 217 to bc - 2.9 (high-LogD saturation threshold at predicted LogD = 2.9)."
+      }
+    ],
+    "baseline_tune_metrics": {
+      "seq": 1,
+      "n": 2520,
+      "r": 0.46046,
+      "rho": 0.46027,
+      "rmse": 1.45132,
+      "mae": 1.10236,
+      "r2": -0.44253,
+      "calibration_slope": 0.42988
+    },
+    "tune_metrics": {
+      "seq": 6,
+      "n": 2520,
+      "r": 0.72985,
+      "rho": 0.71301,
+      "rmse": 0.85687,
+      "mae": 0.68357,
+      "r2": 0.49716,
+      "calibration_slope": 1.34814,
+      "collateral": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      }
+    },
+    "check_metrics": {
+      "seq": 7,
+      "n": 840,
+      "r": 0.55975,
+      "rho": 0.58761,
+      "rmse": 1.01149,
+      "mae": 0.78063,
+      "r2": 0.31024,
+      "calibration_slope": 0.95587,
+      "collateral": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      }
+    },
+    "edit_cost": {
+      "changed_params": 2134,
+      "total_float_params": 3504453,
+      "l0_fraction": 0.000609
+    },
+    "metered_evals_used": {
+      "total": 7,
+      "budget_total": 30,
+      "tune": 2,
+      "check": 5
+    }
+  }
+}

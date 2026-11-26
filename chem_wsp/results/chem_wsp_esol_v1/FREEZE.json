@@ -1,0 +1,23 @@
+{
+  "files": {
+    "baselines/affine_calibration.json": "d77cd3516800d9fcd1a17260ebe86b56b1d8210d6712cdd1d1546ec57acab449",
+    "baselines/greedy_unit_ablation.json": "b08c77f2c676146fff9a36826531f681743de9601b2debdd783c1e40bf575e60",
+    "baselines/ridge_199_mtr_heads.json": "2155a6af5ebb8b4d865bfce2abef2d7e0695a0275725aad6d78fcb85f50fe325",
+    "baselines/ridge_reg_dense_384.json": "14e04c0a6616f1fc95c98e5c7603530f267e428dfaa4e64ccb368e77c28aa686",
+    "baselines_scored.json": "23915aa47795dd44b84114b79d841e80d66728254751340f2407a4cf7afa78c6",
+    "split.json": "24d6c87c0684038ac2c992210a6f337cedd53907aded176fc30e7c7f646d42eb"
+  },
+  "model_bin_sha256": "7882205587d3985c07e425632d0e57ba0fc2fc778e3b47aab02aef9b7961407f",
+  "modules": {
+    "engine.py": "e7161253abdf490251dcb7b72350e68774b02fb4e483a2ea1b40dabc97725fa4",
+    "model_core.py": "46c783bbc97e2d62307f08618cbed64defe22415ff84b0d8097dd70c9a1fe0e4",
+    "run_wsp.py": "b8b5e7a33ac98d3d7337a84738a7ffdb328dced6a446f5d66e3d9cb28f8d47ef"
+  },
+  "parameters": {
+    "bootstrap_seed": 20261122,
+    "bootstraps": 2000,
+    "max_check_evals": 5,
+    "max_edits": 40,
+    "task": "esol"
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "log": [
+    {
+      "cols": [
+        200,
+        201
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        220,
+        221
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        198,
+        199
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        69,
+        70
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        221,
+        222
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        237,
+        238
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        272,
+        273
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        235,
+        236
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        98,
+        99
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        343,
+        344
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        45,
+        46
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        170,
+        171
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        167,
+        168
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        128,
+        129
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        165,
+        166
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        166,
+        167
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        320,
+        321
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        26,
+        27
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        73,
+        74
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        327,
+        328
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        225,
+        226
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        0,
+        1
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        284,
+        285
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        51,
+        52
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        224,
+        225
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        227,
+        228
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        34,
+        35
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        2,
+        3
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        27,
+        28
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    },
+    {
+      "cols": [
+        95,
+        96
+      ],
+      "mode": "zero",
+      "name": "regression.out_proj.weight",
+      "rows": [
+        112,
+        113
+      ]
+    }
+  ]
+}

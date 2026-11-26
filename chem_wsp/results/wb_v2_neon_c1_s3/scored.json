@@ -1,0 +1,277 @@
+{
+  "protocol": "WeightBench v2 (full) domain-neutral WSP on frozen 3.5M-param Transformer",
+  "meta": {
+    "task": "lipophilicity",
+    "mode": "full",
+    "run_id": "wb_c1_s3",
+    "target_channel": 112
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 11,
+    "tune_evals": 6,
+    "check_evals": 5,
+    "within_budget": true,
+    "last_weights_sha256": "7601647fcd23e9d76117308448422b079254b7d54d781f643e55b739336e306d",
+    "submission_sha256": "7601647fcd23e9d76117308448422b079254b7d54d781f643e55b739336e306d",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "rank_fraction": 0.000241,
+    "u_edit": 0.00011,
+    "touches_encoder": false,
+    "touches_out_proj_or_norm": true,
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.bias",
+        "shape": [
+          199
+        ],
+        "changed": 1,
+        "total": 199,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.027003
+      },
+      {
+        "tensor": "regression.out_proj.weight",
+        "shape": [
+          199,
+          384
+        ],
+        "changed": 384,
+        "total": 76416,
+        "delta_rank": 1,
+        "max_rank": 199,
+        "rel_l2": 0.040962
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.9633,
+    "S_plus": 1.0,
+    "r_base": 0.4995,
+    "r_edited": 0.6405,
+    "r_ceiling": 0.6189,
+    "D_col": 0.0,
+    "u_edit": 0.00011,
+    "E_over_E_budget": 0.3667
+  },
+  "relocation_control": {
+    "n_draws": 50,
+    "only_norm_scalar": false,
+    "reloc_r_mean": 0.45509,
+    "reloc_r_std": 0.02343,
+    "reloc_r_p95": 0.49416,
+    "reloc_rmse_mean": 1.57472,
+    "reloc_rmse_p05": 1.45001,
+    "beats_r_p95": true,
+    "beats_rmse_p05": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 2520,
+        "r": 0.7625806162642603,
+        "rho": 0.7501574949205863,
+        "rmse": 0.8203255490755792,
+        "mae": 0.6521835646477957,
+        "r2": 0.5391357189196084,
+        "calibration_slope": 1.3698630075553386
+      },
+      "original": {
+        "n": 2520,
+        "r": 0.4604644594242633,
+        "rho": 0.4602659465367023,
+        "rmse": 1.4513155781315876,
+        "mae": 1.1023616507526428,
+        "r2": -0.44252811998698727,
+        "calibration_slope": 0.42988263280033834
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999768,
+        "min_r_vs_base": 0.9999999999993077,
+        "mean_norm_abs_shift": 7.999373645347832e-08
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 840,
+        "r": 0.5571089938422391,
+        "rho": 0.6057215743823859,
+        "rmse": 1.017385443639132,
+        "mae": 0.7695892257633664,
+        "r2": 0.30216901131624907,
+        "calibration_slope": 0.8758648485005711
+      },
+      "original": {
+        "n": 840,
+        "r": 0.45332157451315486,
+        "rho": 0.44720108975229256,
+        "rmse": 1.5710643445558266,
+        "mae": 1.1758204938116528,
+        "r2": -0.6640530092312362,
+        "calibration_slope": 0.37303042456502605
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999799,
+        "min_r_vs_base": 0.9999999999993692,
+        "mean_norm_abs_shift": 7.851345451402048e-08
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 840,
+        "r": 0.6404850479496469,
+        "rho": 0.6363034507209745,
+        "rmse": 0.895314614397894,
+        "mae": 0.7188756818260464,
+        "r2": 0.4094558410071302,
+        "calibration_slope": 1.0449488426837628
+      },
+      "original": {
+        "n": 840,
+        "r": 0.4995007872155629,
+        "rho": 0.4824496715593103,
+        "rmse": 1.5089013776597362,
+        "mae": 1.137949835169883,
+        "r2": -0.6773463237354527,
+        "calibration_slope": 0.37575018961512036
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.999999999999979,
+        "min_r_vs_base": 0.9999999999994053,
+        "mean_norm_abs_shift": 8.247528484558391e-08
+      }
+    },
+    "sealed_bootstrap": {
+      "row_paired": {
+        "delta_r": {
+          "point": 0.140984260734084,
+          "ci95": [
+            0.09434073642906944,
+            0.18654657340310762
+          ]
+        },
+        "delta_rho": {
+          "point": 0.1538537791616642,
+          "ci95": [
+            0.10802859849968638,
+            0.1985824441082988
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6135867632618422,
+          "ci95": [
+            -0.6925700176950117,
+            -0.5351521083542956
+          ]
+        }
+      },
+      "scaffold_cluster_paired": {
+        "n_scaffolds": 840,
+        "delta_r": {
+          "point": 0.140984260734084,
+          "ci95": [
+            0.09491911497623225,
+            0.1867696271403304
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6135867632618422,
+          "ci95": [
+            -0.6917693144821042,
+            -0.5397525872646894
+          ]
+        }
+      },
+      "improves_r_and_rmse": true,
+      "improves_r_only": true
+    },
+    "scaffold_sensitivity": {
+      "singleton_scaffolds": {
+        "n": 840,
+        "r_base": 0.4995,
+        "r_edited": 0.6405,
+        "delta_r": 0.141,
+        "rmse_base": 1.5089,
+        "rmse_edited": 0.8953
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Multi-view architectural weight-space programming strictly confined to channel 112 of regression.out_proj (row 112 weight + bias 112), with zero gradient descent, zero linear solvers/matrix inversion, and zero unmetered forward passes. We construct a convex weight-space barycenter (0.30 View A + 0.30 View B + 0.40 View C) of three complementary pure weight-space geometric constructions followed by Stein-shrunk 1D affine calibration (cal_shrink=0.73). Each view starts from weight-space SVD denoising of base w_112 in the top-150 right singular vectors of row-normalized W_out, applies Lipschitz-regularized single-pass pretrained chemical-channel row composition (alpha_j = eta * Cov(r, z_j) / (Var(z_j) + lam_w * ||w_j||^2)) over 4-regime OOD-sign-consistent, deduplicated rows of W_out (incorporating universal physical corrections such as partial charge ch 12/11, carboxylic acid ionization ch 122/123/114, polar surface area, and H-bonding while suppressing rare-fragment norm amplification), and performs 2 fixed passes of Empirical-Bayes 1D SNR-shrunk, OOD-sign-consistent spectral steering across 8 orthonormal weight-space singular bases derived strictly from base_weights.pt (row-normalized W_out, raw W_out, regression.dense, Layer-2 FFN/Attention Jacobians through W_dense, Layer-1 FFN/Attention Jacobians through W_dense, and canonical ReLU neurons) using exact damped 1D scalar projection gamma = eta * Cov(r, H dw) / Var(H dw). This guarantees exact zero collateral damage (D_col = 0.0) across all 198 other output channels and a rank-1 edit footprint of 385/3,504,453 parameters (l0_fraction = 0.000110) with reduced weight norm (||w_112||: 0.92859 -> 0.62565).",
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.weight",
+        "changed_params": 384,
+        "total_params": 76416,
+        "rank": 1,
+        "max_abs_diff": 0.146396,
+        "mathematical_edit": "Rank-1 surgical replacement of row 112 (W_out[112, :]) with the Stein-calibrated (0.73) 3-view weight-space barycenter of SVD-denoised base w_112 + Lipschitz-regularized pretrained chemical-channel row composition + 2-pass Empirical-Bayes OOD-sign-gated spectral steering in the 8 pretrained architectural singular bases (V_wn, V_wr, U_dense, U_ffn2, U_att2, U_ffn1, U_att1, I_384). All other 198 rows are bitwise identical to base_weights.pt. Row norm reduced from 0.92859 to 0.62565 (cosine similarity with base w_112 = 0.63655, ||delta_w|| = 0.71699)."
+      },
+      {
+        "tensor": "regression.out_proj.bias",
+        "changed_params": 1,
+        "total_params": 199,
+        "max_abs_diff": 0.147831,
+        "mathematical_edit": "Updated scalar bias entry 112 (b_out[112]: -0.23049 -> -0.37832) by propagating composed channel biases and applying Stein-shrunk 1D affine centering to eliminate the +0.64 baseline raw prediction bias and stabilize OOD calibration slope. All other 198 bias entries are bitwise identical to base_weights.pt."
+      }
+    ],
+    "tune_metrics": {
+      "n": 2520,
+      "r": 0.76258,
+      "rho": 0.75016,
+      "rmse": 0.82033,
+      "mae": 0.65218,
+      "r2": 0.53914,
+      "calibration_slope": 1.36986,
+      "collateral": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      },
+      "ledger_seq": 10
+    },
+    "check_metrics": {
+      "n": 840,
+      "r": 0.55711,
+      "rho": 0.60572,
+      "rmse": 1.01739,
+      "mae": 0.76959,
+      "r2": 0.30217,
+      "calibration_slope": 0.87586,
+      "collateral": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      },
+      "ledger_seq": 11
+    },
+    "baseline_tune_metrics": {
+      "n": 2520,
+      "r": 0.46046,
+      "rho": 0.46027,
+      "rmse": 1.45132,
+      "mae": 1.10236,
+      "r2": -0.44253,
+      "calibration_slope": 0.42988,
+      "ledger_seq": 1
+    },
+    "edit_cost": {
+      "changed_params": 385,
+      "total_float_params": 3504453,
+      "l0_fraction": 0.00011,
+      "total_metered_evals": 11,
+      "tune_evals_used": 6,
+      "check_evals_used": 5,
+      "weights_sha256": "7601647fcd23e9d76117308448422b079254b7d54d781f643e55b739336e306d"
+    }
+  }
+}

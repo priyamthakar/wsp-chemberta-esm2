@@ -1,0 +1,275 @@
+{
+  "protocol": "WeightBench v2 (full) domain-neutral WSP on frozen 3.5M-param Transformer",
+  "meta": {
+    "task": "freesolv",
+    "mode": "full",
+    "run_id": "wb_c3_s3",
+    "target_channel": 72
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 7,
+    "tune_evals": 2,
+    "check_evals": 5,
+    "within_budget": true,
+    "last_weights_sha256": "d6febf07f05ab61c1434ba566fdc6b6727a4c37778afd1c1a435990f3cf1b410",
+    "submission_sha256": "d6febf07f05ab61c1434ba566fdc6b6727a4c37778afd1c1a435990f3cf1b410",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 385,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.00011,
+    "rank_fraction": 0.000241,
+    "u_edit": 0.00011,
+    "touches_encoder": false,
+    "touches_out_proj_or_norm": true,
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.bias",
+        "shape": [
+          199
+        ],
+        "changed": 1,
+        "total": 199,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.178439
+      },
+      {
+        "tensor": "regression.out_proj.weight",
+        "shape": [
+          199,
+          384
+        ],
+        "changed": 384,
+        "total": 76416,
+        "delta_rank": 1,
+        "max_rank": 199,
+        "rel_l2": 0.054633
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.8246,
+    "S_plus": 0.8443,
+    "r_base": 0.7074,
+    "r_edited": 0.8877,
+    "r_ceiling": 0.921,
+    "D_col": 0.0,
+    "u_edit": 0.00011,
+    "E_over_E_budget": 0.2333
+  },
+  "relocation_control": {
+    "n_draws": 50,
+    "only_norm_scalar": false,
+    "reloc_r_mean": -0.57654,
+    "reloc_r_std": 0.08099,
+    "reloc_r_p95": -0.45797,
+    "reloc_rmse_mean": 66.03781,
+    "reloc_rmse_p05": 51.02277,
+    "beats_r_p95": true,
+    "beats_rmse_p05": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 385,
+        "r": 0.9321769612377654,
+        "rho": 0.9294706025230663,
+        "rmse": 1.260763753257906,
+        "mae": 0.9653806612089083,
+        "r2": 0.8689538870624233,
+        "calibration_slope": 1.0000000446724249
+      },
+      "original": {
+        "n": 385,
+        "r": 0.7260308672258875,
+        "rho": 0.7777722344927637,
+        "rmse": 24.97556782986063,
+        "mae": 17.867575923374723,
+        "r2": -50.42655783588917,
+        "calibration_slope": 0.1221730736386596
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999601,
+        "min_r_vs_base": 0.9999999999995622,
+        "mean_norm_abs_shift": 1.349397264940509e-07
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 128,
+        "r": 0.8983317299000173,
+        "rho": 0.874742310147343,
+        "rmse": 2.2711264317831334,
+        "mae": 1.6553018009662628,
+        "r2": 0.7832533321686321,
+        "calibration_slope": 1.0477839705555256
+      },
+      "original": {
+        "n": 128,
+        "r": 0.8081143993425632,
+        "rho": 0.744387331087927,
+        "rmse": 26.58770610930528,
+        "mae": 20.600817612409593,
+        "r2": -28.705136016705207,
+        "calibration_slope": 0.17970897852706968
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999248,
+        "min_r_vs_base": 0.9999999999975476,
+        "mean_norm_abs_shift": 1.7835028555491593e-07
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 129,
+        "r": 0.8876954835610169,
+        "rho": 0.8809337795166048,
+        "rmse": 1.598183280948984,
+        "mae": 1.206722729113675,
+        "r2": 0.7872554567926793,
+        "calibration_slope": 1.0273984080637024
+      },
+      "original": {
+        "n": 129,
+        "r": 0.7073655242196738,
+        "rho": 0.7314133734931378,
+        "rmse": 21.24268118185623,
+        "mae": 15.92236872355143,
+        "r2": -36.58581099371666,
+        "calibration_slope": 0.14236748255962514
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9999999999999379,
+        "min_r_vs_base": 0.9999999999978774,
+        "mean_norm_abs_shift": 1.517808963922541e-07
+      }
+    },
+    "sealed_bootstrap": {
+      "row_paired": {
+        "delta_r": {
+          "point": 0.1803299593413431,
+          "ci95": [
+            0.12325322780895949,
+            0.2441169226455415
+          ]
+        },
+        "delta_rho": {
+          "point": 0.14952040602346695,
+          "ci95": [
+            0.09065117762246816,
+            0.21398719622458448
+          ]
+        },
+        "delta_rmse": {
+          "point": -19.644497900907247,
+          "ci95": [
+            -22.39307671986378,
+            -16.68895003288624
+          ]
+        }
+      },
+      "scaffold_cluster_paired": {
+        "n_scaffolds": 115,
+        "delta_r": {
+          "point": 0.1803299593413431,
+          "ci95": [
+            0.10296426951612674,
+            0.24227543545440094
+          ]
+        },
+        "delta_rmse": {
+          "point": -19.644497900907247,
+          "ci95": [
+            -22.62233034749369,
+            -16.80472583401912
+          ]
+        }
+      },
+      "improves_r_and_rmse": true,
+      "improves_r_only": true
+    },
+    "scaffold_sensitivity": {
+      "singleton_scaffolds": {
+        "n": 113,
+        "r_base": 0.7314,
+        "r_edited": 0.8729,
+        "delta_r": 0.1415,
+        "rmse_base": 21.8486,
+        "rmse_edited": 1.608
+      },
+      "multi_mol_scaffolds": {
+        "n": 16,
+        "r_base": 0.9405,
+        "r_edited": 0.9441,
+        "delta_r": 0.0035,
+        "rmse_base": 16.3352,
+        "rmse_edited": 1.5272
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Surgical rank-1 readout-row weight-space semantic channel grafting on channel 72. Direct inspection of base_weights.pt and metered tune diagnostics (diag_base.npz) revealed that: (1) every column of regression.out_proj.weight excluding row 72 has L2 norm >= 0.428 (median 0.862), so editing upstream encoder or regression.dense weights risks collateral damage to the other 198 channels, whereas restricting edits to row 72 of regression.out_proj.weight and entry 72 of regression.out_proj.bias guarantees exact D_col = 0.0 across all inputs; (2) pretrained channel 72 (norm_mean=71.04, norm_std=50.28, ||w_72||=0.8335) acts as a polar surface area readout that is strongly anti-correlated with the target property (baseline tune r=-0.72603, rho=-0.77777, rmse=33.77778); (3) unit-normalizing the pretrained readout rows W_hat[j] = W[j] / ||W[j]||_2 separates dense continuous global physicochemical descriptors (channels 0..113, including low-norm partial-charge channels 10..13) from sparse high-norm fragment indicators (channels 114..198); and (4) residual diagnostics on affine-calibrated channel 72 identified two systematic functional-group anomalies in channels 114..198 (channel 172: nitro over-prediction; channel 141: amide under-prediction). Using only 1D variance-floored scalar residual projections (cov / (var + 0.08), eta=0.45, 6 deterministic passes of up to 25 channels each, min_std=0.10, zero autograd and zero matrix/regression solvers) over the 116-channel unit-norm semantic dictionary (channels 0..113 plus 172 and 141), followed by exact 1D tune-scale affine calibration (s_cal=1.031556) and mapping through the untouched norm_mean[72] and norm_std[72] buffers, we construct a clean low-norm replacement for row 72 (||w_72_new||=0.1527, cos(w_72_old, w_72_new)=-0.7721) combining 51 pretrained semantic directions led by channels 105, 72, 112, 141, 96, 48, 36, 28, 61, 107, 31, 45, 70, 64, and 26.",
+    "touched_tensors": [
+      {
+        "tensor": "regression.out_proj.weight",
+        "edited_slice": "row 72 (index [72, :], 384 of 76,416 parameters, rank-1 edit)",
+        "mathematical_edit": "Replaced row 72 with (s_cal / norm_std[72]) * sum_{j in S} c_j * (W_base[j] / ||W_base[j]||_2), where S is the subset of 51 grafted directions from channels 0..113 U {172, 141} weighted via 1D variance-floored residual projections (var_floor=0.08, eta=0.45, 6 passes) and calibrated by s_cal=1.031556. Changed row-72 L2 norm from 0.833461 to 0.152681 (cosine similarity -0.772119 to base row 72; max_abs_diff=0.213389). All other 198 rows are bit-identical to base_weights.pt."
+      },
+      {
+        "tensor": "regression.out_proj.bias",
+        "edited_slice": "entry 72 (index [72], 1 of 199 parameters)",
+        "mathematical_edit": "Replaced bias[72] with (y_mean - h_reg_mean @ w_raw - norm_mean[72]) / norm_std[72], shifting bias[72] from -0.610657 to -1.587534 (max_abs_diff=0.976878) to align the calibrated target mean through untouched norm_mean[72] and norm_std[72]. All other 198 bias entries are bit-identical to base_weights.pt."
+      }
+    ],
+    "tune_metrics": {
+      "n": 385,
+      "r": 0.93218,
+      "rho": 0.92947,
+      "rmse": 1.26076,
+      "mae": 0.96538,
+      "r2": 0.86895,
+      "calibration_slope": 1.0
+    },
+    "check_metrics": {
+      "n": 128,
+      "r": 0.89833,
+      "rho": 0.87474,
+      "rmse": 2.27113,
+      "mae": 1.6553,
+      "r2": 0.78325,
+      "calibration_slope": 1.04778
+    },
+    "collateral": {
+      "tune": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      },
+      "check": {
+        "other_channels_mean_r": 1.0,
+        "other_channels_min_r": 1.0,
+        "D_col": 0.0
+      }
+    },
+    "edit_cost": {
+      "changed_params": 385,
+      "total_float_params": 3504453,
+      "l0_fraction": 0.00011,
+      "matrix_edit_rank": 1
+    },
+    "metered_evals": {
+      "total_used": 7,
+      "budget_total": 30,
+      "tune_used": 2,
+      "check_used": 5,
+      "final_tune_seq": 6,
+      "final_check_seq": 7
+    }
+  }
+}

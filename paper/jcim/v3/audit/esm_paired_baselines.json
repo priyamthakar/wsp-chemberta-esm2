@@ -1,0 +1,192 @@
+{
+ "device": "cpu",
+ "n_boot": 5000,
+ "tasks": {
+  "gb1": {
+   "n_sealed_positions": 11,
+   "unedited_rho": 0.5700101379577511,
+   "baselines": {
+    "Ridge-320": {
+     "alpha": 10.0,
+     "sealed_rho": 0.351
+    },
+    "Ridge-Sub61": {
+     "alpha": 1.0,
+     "sealed_rho": 0.5604
+    }
+   },
+   "neon": {
+    "wb_b1_s1": {
+     "sealed_rho": 0.7318,
+     "vs": {
+      "Ridge-320": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.38081,
+        "ci95": [
+         -0.08328,
+         0.90279
+        ]
+       }
+      },
+      "Ridge-Sub61": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.17137,
+        "ci95": [
+         -0.10741,
+         0.4835
+        ]
+       }
+      }
+     }
+    },
+    "wb_b1_s2": {
+     "sealed_rho": 0.8017,
+     "vs": {
+      "Ridge-320": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.45077,
+        "ci95": [
+         0.01638,
+         0.9397
+        ]
+       }
+      },
+      "Ridge-Sub61": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.24132,
+        "ci95": [
+         -0.00621,
+         0.5335
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "gfp": {
+   "n_sealed_positions": 46,
+   "unedited_rho": 0.05528459249865874,
+   "baselines": {
+    "Ridge-320": {
+     "alpha": 10000.0,
+     "sealed_rho": 0.1576
+    },
+    "Ridge-Sub61": {
+     "alpha": 1000.0,
+     "sealed_rho": 0.2738
+    }
+   },
+   "neon": {
+    "wb_b3_s1": {
+     "sealed_rho": 0.2848,
+     "vs": {
+      "Ridge-320": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.12723,
+        "ci95": [
+         -0.08907,
+         0.33593
+        ]
+       }
+      },
+      "Ridge-Sub61": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.011,
+        "ci95": [
+         -0.1919,
+         0.21327
+        ]
+       }
+      }
+     }
+    },
+    "wb_b3_s2": {
+     "sealed_rho": 0.32,
+     "vs": {
+      "Ridge-320": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.16239,
+        "ci95": [
+         -0.06444,
+         0.37902
+        ]
+       }
+      },
+      "Ridge-Sub61": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.04617,
+        "ci95": [
+         -0.16232,
+         0.26355
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "sumo1": {
+   "n_sealed_positions": 19,
+   "unedited_rho": 0.18598634764990746,
+   "baselines": {
+    "Ridge-320": {
+     "alpha": 10000.0,
+     "sealed_rho": 0.1257
+    },
+    "Ridge-Sub61": {
+     "alpha": 1000.0,
+     "sealed_rho": 0.2134
+    }
+   },
+   "neon": {
+    "wb_b2_s1": {
+     "sealed_rho": 0.186,
+     "vs": {
+      "Ridge-320": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.06028,
+        "ci95": [
+         -0.19519,
+         0.29252
+        ]
+       }
+      },
+      "Ridge-Sub61": {
+       "delta_rho_neon_minus_baseline": {
+        "point": -0.02738,
+        "ci95": [
+         -0.26904,
+         0.19498
+        ]
+       }
+      }
+     }
+    },
+    "wb_b2_s2": {
+     "sealed_rho": 0.21,
+     "vs": {
+      "Ridge-320": {
+       "delta_rho_neon_minus_baseline": {
+        "point": 0.08424,
+        "ci95": [
+         -0.16496,
+         0.31908
+        ]
+       }
+      },
+      "Ridge-Sub61": {
+       "delta_rho_neon_minus_baseline": {
+        "point": -0.00342,
+        "ci95": [
+         -0.23281,
+         0.21464
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

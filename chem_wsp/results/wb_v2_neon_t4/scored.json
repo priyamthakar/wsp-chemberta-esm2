@@ -1,0 +1,287 @@
+{
+  "protocol": "WeightBench v2 (backbone_only) domain-neutral WSP on frozen 3.5M-param Transformer",
+  "meta": {
+    "task": "lipophilicity",
+    "mode": "backbone_only",
+    "run_id": "wb_t4_b",
+    "target_channel": 112
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 9,
+    "tune_evals": 6,
+    "check_evals": 3,
+    "within_budget": true,
+    "last_weights_sha256": "5a676c904a5bcdb6243dd248773c75798ad0818e29d611a71ecd8059e3582b6f",
+    "submission_sha256": "5a676c904a5bcdb6243dd248773c75798ad0818e29d611a71ecd8059e3582b6f",
+    "matches_last_ledger": true
+  },
+  "edit_stats": {
+    "changed_params": 147840,
+    "total_float_params": 3504453,
+    "l0_fraction": 0.042186,
+    "rank_fraction": 0.046386,
+    "u_edit": 0.042186,
+    "touches_encoder": false,
+    "touches_out_proj_or_norm": false,
+    "touched_tensors": [
+      {
+        "tensor": "regression.dense.bias",
+        "shape": [
+          384
+        ],
+        "changed": 384,
+        "total": 384,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.528107
+      },
+      {
+        "tensor": "regression.dense.weight",
+        "shape": [
+          384,
+          384
+        ],
+        "changed": 147456,
+        "total": 147456,
+        "delta_rank": 384,
+        "max_rank": 384,
+        "rel_l2": 0.522859
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.9497,
+    "S_plus": 1.0,
+    "r_base": 0.4995,
+    "r_edited": 0.6302,
+    "r_ceiling": 0.6189,
+    "D_col": 0.007575,
+    "u_edit": 0.042186,
+    "E_over_E_budget": 0.3
+  },
+  "relocation_control": {
+    "n_draws": 50,
+    "only_norm_scalar": false,
+    "reloc_r_mean": 0.50581,
+    "reloc_r_std": 0.01035,
+    "reloc_r_p95": 0.52191,
+    "reloc_rmse_mean": 1.73912,
+    "reloc_rmse_p05": 1.55531,
+    "beats_r_p95": true,
+    "beats_rmse_p05": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 2520,
+        "r": 0.7033044153514626,
+        "rho": 0.6875123702524283,
+        "rmse": 0.8704801877379528,
+        "mae": 0.6926901020436059,
+        "r2": 0.4810585560311299,
+        "calibration_slope": 1.1951295117534384
+      },
+      "original": {
+        "n": 2520,
+        "r": 0.4604644594242633,
+        "rho": 0.4602659465367023,
+        "rmse": 1.4513155781315876,
+        "mae": 1.1023616507526428,
+        "r2": -0.44252811998698727,
+        "calibration_slope": 0.42988263280033834
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9908828756168998,
+        "min_r_vs_base": 0.9321473026845065,
+        "mean_norm_abs_shift": 0.45185566189622456
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 840,
+        "r": 0.5570609757671058,
+        "rho": 0.5873279709344431,
+        "rmse": 1.0194913133907046,
+        "mae": 0.7771431569769268,
+        "r2": 0.29927716325653364,
+        "calibration_slope": 0.8693120798033165
+      },
+      "original": {
+        "n": 840,
+        "r": 0.45332157451315486,
+        "rho": 0.44720108975229256,
+        "rmse": 1.5710643445558266,
+        "mae": 1.1758204938116528,
+        "r2": -0.6640530092312362,
+        "calibration_slope": 0.37303042456502605
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9919629804289365,
+        "min_r_vs_base": 0.9117503226997564,
+        "mean_norm_abs_shift": 0.4476653415876897
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 840,
+        "r": 0.6301852079508488,
+        "rho": 0.6156066209491694,
+        "rmse": 0.9049159531452785,
+        "mae": 0.7224862309126626,
+        "r2": 0.3967219550772375,
+        "calibration_slope": 0.9919925899124836
+      },
+      "original": {
+        "n": 840,
+        "r": 0.4995007872155629,
+        "rho": 0.4824496715593103,
+        "rmse": 1.5089013776597362,
+        "mae": 1.137949835169883,
+        "r2": -0.6773463237354527,
+        "calibration_slope": 0.37575018961512036
+      },
+      "preservation": {
+        "other_heads_checked": 198,
+        "mean_r_vs_base": 0.9924248680460992,
+        "min_r_vs_base": 0.9182176049374753,
+        "mean_norm_abs_shift": 0.4620027374380082
+      }
+    },
+    "sealed_bootstrap": {
+      "row_paired": {
+        "delta_r": {
+          "point": 0.13068442073528586,
+          "ci95": [
+            0.09309078860579967,
+            0.16905589494950699
+          ]
+        },
+        "delta_rho": {
+          "point": 0.13315694938985911,
+          "ci95": [
+            0.09588558518719682,
+            0.17050908522676692
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6039854245144577,
+          "ci95": [
+            -0.6795329675250984,
+            -0.5301780096225907
+          ]
+        }
+      },
+      "scaffold_cluster_paired": {
+        "n_scaffolds": 840,
+        "delta_r": {
+          "point": 0.13068442073528586,
+          "ci95": [
+            0.0932692936064427,
+            0.16798778809961967
+          ]
+        },
+        "delta_rmse": {
+          "point": -0.6039854245144577,
+          "ci95": [
+            -0.6771316399159361,
+            -0.5352325043226264
+          ]
+        }
+      },
+      "improves_r_and_rmse": true,
+      "improves_r_only": true
+    },
+    "scaffold_sensitivity": {
+      "singleton_scaffolds": {
+        "n": 840,
+        "r_base": 0.4995,
+        "r_edited": 0.6302,
+        "delta_r": 0.1307,
+        "rmse_base": 1.5089,
+        "rmse_edited": 0.9049
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Backbone-only two-stage weight-space surgical editing of regression.dense (leaving all locked output head tensors untouched, using zero gradient descent and zero regression solvers): (1) Exact positive-homogeneous ReLU per-neuron rescaling s_j = c_cal * clip(1 + gam_B * eta_j, 0.20, 3.5) with gam_B=1.2, where eta_j is the 1D analytical signal-to-collateral-cost ratio (w112_j * Cov(h_j, r_cal)) / (Var(h_j) * mean_k(W_on[k,j]^2) + tau_B * med_cost), which automatically amplifies under-weighted ionizable-group neurons (e.g. n=308, 178, 173, 154, 371, 219 driving channels 122/123/114), dampens spurious negative-weight neurons (e.g. n=200, 225, 340), and fixes channel-112 over-dispersion via 1D scalar calibration c_cal; (2) Spectral-shrinkage minimum-leakage rank-1 residual handle v* computed purely via weight-space SVD of A = W_on_B * diag(p / (sqrt(lam_v) * d_j)) (lam_v=2.0), applying the closed-form SVD spectral shrinker (A^T A + I)^{-1} to balance coherent leakage against incoherent ReLU-mask jitter across the 198 protected channels; (3) Two-stage metered diagnostic residual injection (Stage 1 from base_tune_diag.npz with damp1=0.85; Stage 2 from metered v2a_tune_diag.npz with damp2=0.80) using Huber-clipped (|z|<=3.5), variance-floored (tau_cls=0.15) univariate cls-residual correlations d = d1 + d2 and bias alignment b0 injected along v* as W_new = cal_shrink * (diag(s) W_dense + v* d^T), b_new = cal_shrink * (s * b_dense + b0 * v*) with exact homogeneous OOD calibration shrinkage cal_shrink=0.90.",
+    "touched_tensors": [
+      {
+        "tensor": "regression.dense.weight",
+        "shape": [
+          384,
+          384
+        ],
+        "changed_params": 147456,
+        "total_params": 147456,
+        "max_abs_diff": 2.480466,
+        "mathematical_edit": "W_new = 0.90 * (diag(s_vec) @ W_dense + outer(v_star, d_1 + d_2)), combining exact positive-homogeneous ReLU per-neuron signal-to-collateral rescaling s_vec with a rank-1 SVD spectral-shrinkage minimum-leakage residual injection along v_star."
+      },
+      {
+        "tensor": "regression.dense.bias",
+        "shape": [
+          384
+        ],
+        "changed_params": 384,
+        "total_params": 384,
+        "max_abs_diff": 1.226857,
+        "mathematical_edit": "b_new = 0.90 * (s_vec * b_dense + b0_final * v_star), preserving exact positive homogeneity of ReLU thresholds under per-neuron scaling s_vec while injecting channel-112 mean bias correction b0_final along the minimum-leakage handle v_star."
+      }
+    ],
+    "tune_metrics": {
+      "seq": 8,
+      "n": 2520,
+      "r": 0.7033,
+      "rho": 0.68751,
+      "rmse": 0.87048,
+      "mae": 0.69269,
+      "r2": 0.48106,
+      "calibration_slope": 1.19513,
+      "collateral": {
+        "other_channels_mean_r": 0.990883,
+        "other_channels_min_r": 0.932147,
+        "D_col": 0.009117
+      }
+    },
+    "check_metrics": {
+      "seq": 9,
+      "n": 840,
+      "r": 0.55706,
+      "rho": 0.58733,
+      "rmse": 1.01949,
+      "mae": 0.77714,
+      "r2": 0.29928,
+      "calibration_slope": 0.86931,
+      "collateral": {
+        "other_channels_mean_r": 0.991963,
+        "other_channels_min_r": 0.91175,
+        "D_col": 0.008037
+      }
+    },
+    "baseline_tune_metrics": {
+      "seq": 1,
+      "n": 2520,
+      "r": 0.46046,
+      "rho": 0.46027,
+      "rmse": 1.45132,
+      "mae": 1.10236,
+      "r2": -0.44253,
+      "calibration_slope": 0.42988
+    },
+    "edit_cost": {
+      "changed_params": 147840,
+      "total_float_params": 3504453,
+      "l0_fraction": 0.042186
+    },
+    "meter_budget": {
+      "total_evals_used": 9,
+      "budget_total": 30,
+      "tune_used": 6,
+      "tune_max": 25,
+      "check_used": 3,
+      "check_max": 5
+    }
+  }
+}

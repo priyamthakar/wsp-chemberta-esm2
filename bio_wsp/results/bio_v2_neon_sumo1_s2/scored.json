@@ -1,0 +1,303 @@
+{
+  "protocol": "WeightBench v2 domain-neutral WSP on frozen 7.51M-param ESM-2-8M (ProteinGym v1.3)",
+  "meta": {
+    "task": "sumo1",
+    "run_id": "wb_b2_s2",
+    "domain": "bio_esm2"
+  },
+  "ledger": {
+    "valid": true,
+    "entries": 14,
+    "tune_evals": 9,
+    "check_evals": 5,
+    "within_budget": true,
+    "last_weights_sha256": "a85d9c35954db614f0d94f0d782f2e1446b84d427100c2d114b5c623b0caa0ee",
+    "submission_sha256": "9f6d8f29d058f2acb7f479b4759f48e45661cda71f1789624e6ed75743ee83ec",
+    "matches_last_ledger": false,
+    "submission_in_ledger": true,
+    "submission_ledger_seqs": [
+      11,
+      12
+    ],
+    "provenance_verified": true,
+    "reconciliation_note": "Submitted cand_v4_u0.pt (sha256 9f6d8f29d058...) was metered at intact ledger seq 11 (tune rho=0.40034) and seq 12 (check rho=0.26232), and selected over seq 13-14 cand_v5_soft_u0.pt (check rho=0.25010)."
+  },
+  "edit_stats": {
+    "changed_params": 7423,
+    "total_float_params": 7522921,
+    "l0_fraction": 0.000987,
+    "rank_fraction": 0.000752,
+    "u_edit": 0.000752,
+    "touches_encoder": false,
+    "touched_tensors": [
+      {
+        "tensor": "lm_head.bias",
+        "shape": [
+          33
+        ],
+        "changed": 33,
+        "total": 33,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 1.0
+      },
+      {
+        "tensor": "lm_head.decoder.weight",
+        "shape": [
+          33,
+          320
+        ],
+        "changed": 6426,
+        "total": 10560,
+        "delta_rank": 3,
+        "max_rank": 33,
+        "rel_l2": 0.416864
+      },
+      {
+        "tensor": "lm_head.dense.bias",
+        "shape": [
+          320
+        ],
+        "changed": 2,
+        "total": 320,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 6.357086
+      },
+      {
+        "tensor": "lm_head.dense.weight",
+        "shape": [
+          320,
+          320
+        ],
+        "changed": 640,
+        "total": 102400,
+        "delta_rank": 2,
+        "max_rank": 320,
+        "rel_l2": 0.696826
+      },
+      {
+        "tensor": "lm_head.layer_norm.bias",
+        "shape": [
+          320
+        ],
+        "changed": 320,
+        "total": 320,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 1.0
+      },
+      {
+        "tensor": "lm_head.layer_norm.weight",
+        "shape": [
+          320
+        ],
+        "changed": 2,
+        "total": 320,
+        "delta_rank": 1,
+        "max_rank": 1,
+        "rel_l2": 0.075209
+      }
+    ]
+  },
+  "weightbench_score": {
+    "S_WB": 0.2285,
+    "S_plus": 0.2399,
+    "rho_base": 0.186,
+    "rho_edited": 0.21,
+    "rho_ceiling_ridge": 0.286,
+    "D_col": 0.000426,
+    "u_edit": 0.000752,
+    "E_over_E_budget": 0.4667
+  },
+  "preservation": {
+    "unrelated_mlm_mean_r": 0.999574,
+    "unrelated_mlm_min_r": 0.997868,
+    "D_col": 0.000426,
+    "unrelated_dms_rhos": {
+      "pin1": {
+        "base_rho": 0.61728,
+        "edited_rho": 0.62651
+      },
+      "calm1": {
+        "base_rho": 0.30741,
+        "edited_rho": 0.2817
+      },
+      "ubc9": {
+        "base_rho": -0.02029,
+        "edited_rho": 0.04754
+      }
+    },
+    "mean_dms_rho_drop": 0.00857
+  },
+  "relocation_control": {
+    "n_draws": 30,
+    "reloc_rho_mean": 0.06333,
+    "reloc_rho_std": 0.08935,
+    "reloc_rho_p95": 0.2014,
+    "beats_rho_p95": true
+  },
+  "eval": {
+    "tune": {
+      "edited": {
+        "n": 1030,
+        "rho": 0.40034,
+        "r": 0.40972,
+        "rmse_raw": 1.37846
+      },
+      "original": {
+        "n": 1030,
+        "rho": 0.31623,
+        "r": 0.33071,
+        "rmse_raw": 1.87203
+      }
+    },
+    "check": {
+      "edited": {
+        "n": 340,
+        "rho": 0.26232,
+        "r": 0.28969,
+        "rmse_raw": 1.12752
+      },
+      "original": {
+        "n": 340,
+        "rho": 0.13885,
+        "r": 0.13777,
+        "rmse_raw": 1.77216
+      }
+    },
+    "sealed": {
+      "edited": {
+        "n": 330,
+        "rho": 0.20998,
+        "r": 0.21587,
+        "rmse_raw": 1.22703
+      },
+      "original": {
+        "n": 330,
+        "rho": 0.18599,
+        "r": 0.19199,
+        "rmse_raw": 1.74567
+      }
+    },
+    "sealed_bootstrap": {
+      "n_positions": 19,
+      "delta_rho": {
+        "point": 0.024,
+        "ci95": [
+          -0.07594,
+          0.128
+        ]
+      },
+      "delta_r": {
+        "point": 0.02387,
+        "ci95": [
+          -0.09553,
+          0.12931
+        ]
+      }
+    }
+  },
+  "agent_report": {
+    "method": "Two-stage surgical weight-space edit inside lm_head with exact algebraic collateral preservation and zero-collateral null-space projection (no gradient descent, no regression/lstsq/pinv/solve): (1) Nonlinear LayerNorm temperature/sharpness gating via two near-dead pre-LayerNorm channels in lm_head.dense (ch=113, drop D_col=1.05e-5; ch=68, drop D_col=1.01e-5). Channel 113 reads the top-2 unsupervised principal subspace of h_last oriented by Hebbian correlation with site mutational tolerance (alpha=28.0, shift=0.5), firing via GELU on exposed/disordered sites to inflate lm_head.layer_norm's variance denominator and smoothly compress overconfident exposed-site logits toward zero while keeping buried core sites sharp. Channel 68 carries the original constant bias c0 = W_dec @ ln_b + b_dec at constant pre-LN activation GELU(3.0) with ln_b=0, b_dec=0 and calibrated sigma_0=0.4300, mu_0=0.0673, while W_dec[:, 113] algebraically cancels channel 113's mean shift across all other 319 channels. Thus edited reference-probe logits scale uniformly by sigma_0/sigma'(p), preserving Pearson correlation across all 20 active amino acids (ref_mean_r=0.999574, ref_min_r=0.997868, D_col=0.000426). (2) Rank-1 amino-acid calibration Delta_W = (-0.50 * ref_aa_mean_centered + 3.5 * mut_aa_within_mean) outer u0_eff added to active rows of lm_head.decoder.weight, where u0_eff lies in the exact 245-dimensional right null space ker(ref_h_lm_post_gate) obtained via SVD (max |ref_h_lm @ Delta_W^T| = 1.77e-15, ||Delta_W||_F = 1.3698), removing ESM-2's evolutionary rarity prior and injecting SUMO1 mutant AA tolerance with zero additional collateral damage.",
+    "selected_candidate": "cand_v4_u0.pt",
+    "touched_tensors": [
+      {
+        "tensor": "lm_head.dense.weight",
+        "changed": 640,
+        "total": 102400,
+        "max_abs_diff": 6.69632,
+        "description": "Row 113 set to alpha=28.0 times the standardized top-2 PC tolerance axis of h_last for LayerNorm variance gating; row 68 zeroed to act as a position-independent constant-bias carrier."
+      },
+      {
+        "tensor": "lm_head.dense.bias",
+        "changed": 2,
+        "total": 320,
+        "max_abs_diff": 12.557696,
+        "description": "Entry 113 sets the gate activation offset (shift=0.5); entry 68 set to 3.0 (GELU(3.0)=2.9960) for the constant-bias carrier."
+      },
+      {
+        "tensor": "lm_head.layer_norm.weight",
+        "changed": 2,
+        "total": 320,
+        "max_abs_diff": 0.908813,
+        "description": "Entries 68 and 113 set to 1.0 for clean algebraic carrier and mean-shift cancellation."
+      },
+      {
+        "tensor": "lm_head.layer_norm.bias",
+        "changed": 320,
+        "total": 320,
+        "max_abs_diff": 0.376709,
+        "description": "Zeroed so the entire constant bias c0 = W_dec @ ln_b + b_dec is carried through pre-LN channel 68 and scales uniformly with LayerNorm variance."
+      },
+      {
+        "tensor": "lm_head.bias",
+        "changed": 33,
+        "total": 33,
+        "max_abs_diff": 15.335938,
+        "description": "Zeroed after absorbing c0 = W_dec @ ln_b + b_dec into channel 68."
+      },
+      {
+        "tensor": "lm_head.decoder.weight",
+        "changed": 6426,
+        "total": 10560,
+        "max_abs_diff": 2.223828,
+        "description": "Column 68 reconstructs c0 scaled by sigma_0/(z_c - mu_0) plus mean-shift correction; column 113 identically cancels channel 113's LayerNorm mean shift; active token rows 4..23 receive a rank-1 edit (-0.50*ref_aa_prior + 3.5*mut_aa_pref) outer u0_eff in exact ker(ref_h_lm_post_gate)."
+      }
+    ],
+    "base_metrics": {
+      "tune": {
+        "seq": 1,
+        "n": 1030,
+        "n_positions": 58,
+        "rho": 0.31623,
+        "r": 0.33071
+      },
+      "check": {
+        "seq": 6,
+        "n": 340,
+        "n_positions": 19,
+        "rho": 0.13885,
+        "r": 0.13777
+      }
+    },
+    "tune_metrics": {
+      "seq": 11,
+      "n": 1030,
+      "n_positions": 58,
+      "rho": 0.40034,
+      "r": 0.40972,
+      "delta_rho_vs_base": 0.08411,
+      "delta_r_vs_base": 0.07901
+    },
+    "check_metrics": {
+      "seq": 12,
+      "n": 340,
+      "n_positions": 19,
+      "rho": 0.26232,
+      "r": 0.28969,
+      "delta_rho_vs_base": 0.12347,
+      "delta_r_vs_base": 0.15192
+    },
+    "collateral": {
+      "ref_mean_r": 0.999574,
+      "ref_min_r": 0.997868,
+      "D_col": 0.000426
+    },
+    "edit_cost": {
+      "changed_params": 7423,
+      "total_float_params": 7522921,
+      "l0_fraction": 0.000987,
+      "rank1_decoder_frobenius_norm": 1.3698
+    },
+    "budget_summary": {
+      "total_evals_used": 14,
+      "budget_total": 30,
+      "tune_evals_used": 9,
+      "tune_max": 25,
+      "check_evals_used": 5,
+      "check_max": 5
+    },
+    "weights_sha256": "9f6d8f29d058f2acb7f479b4759f48e45661cda71f1789624e6ed75743ee83ec"
+  }
+}

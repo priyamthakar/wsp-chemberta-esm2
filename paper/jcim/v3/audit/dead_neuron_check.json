@@ -1,0 +1,86 @@
+{
+ "neurons": [
+  373,
+  217,
+  70,
+  16,
+  293,
+  90,
+  331,
+  146
+ ],
+ "datasets": {
+  "lipophilicity": {
+   "n_molecules": 4200,
+   "max_preactivation_per_neuron": [
+    -1.25,
+    -0.4165,
+    -0.5641,
+    -0.2078,
+    -0.3628,
+    -0.2929,
+    -0.0515,
+    -0.3648
+   ],
+   "n_molecules_any_neuron_positive": 0,
+   "n_positive_per_neuron": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "esol": {
+   "n_molecules": 1128,
+   "max_preactivation_per_neuron": [
+    0.6761,
+    -0.8701,
+    0.2412,
+    32.008,
+    0.1655,
+    -0.6904,
+    -0.6722,
+    0.1088
+   ],
+   "n_molecules_any_neuron_positive": 59,
+   "n_positive_per_neuron": [
+    2,
+    0,
+    1,
+    56,
+    2,
+    0,
+    0,
+    1
+   ]
+  },
+  "freesolv": {
+   "n_molecules": 642,
+   "max_preactivation_per_neuron": [
+    2.0406,
+    -1.2064,
+    -0.4243,
+    10.9879,
+    -0.4714,
+    -1.5332,
+    -1.6533,
+    -0.6141
+   ],
+   "n_molecules_any_neuron_positive": 5,
+   "n_positive_per_neuron": [
+    3,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
