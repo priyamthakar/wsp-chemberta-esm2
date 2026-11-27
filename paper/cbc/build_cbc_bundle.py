@@ -612,15 +612,43 @@ def build_cover_letter_docx():
     print(f"wrote {out} ({out.stat().st_size / 1024:.1f} KB)")
 
 
+def _latex_math_to_unicode(text: str) -> str:
+    """Convert inline $...$ LaTeX expressions in SI markdown to clean Unicode typography."""
+    sub_map = str.maketrans("0123456789.,", "₀₁₂₃₄₅₆₇₈₉.,")
+    sup_map = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
+
+    def _conv(m: re.Match[str]) -> str:
+        s = m.group(1)
+        s = s.replace(r"\mathrm{WB}", "WB").replace(r"\mathrm{col,195}", "col,195")
+        s = s.replace(r"\mathrm{col}", "col").replace(r"\mathrm{hyd}", "hyd")
+        s = s.replace(r"\mathrm{MAE}", "MAE")
+        s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+        s = s.replace(r"\times", "×").replace(r"\Delta", "Δ").replace(r"\rho", "ρ")
+        s = s.replace(r"\alpha", "α").replace(r"\lambda", "λ").replace(r"\ell", "ℓ")
+        s = s.replace(r"\in", "∈").replace(r"\log", "log").replace(r"\|", "‖")
+        # Handle _2^2 or _{...} and ^{...}
+        s = re.sub(r"_\{([0-9.,]+)\}", lambda x: x.group(1).translate(sub_map), s)
+        s = re.sub(r"_\{([^}]+)\}", r"_\1", s)
+        s = re.sub(r"_([0-9])", lambda x: x.group(1).translate(sub_map), s)
+        s = re.sub(r"\^\{([0-9+\-]+)\}", lambda x: x.group(1).translate(sup_map), s)
+        s = re.sub(r"\^([0-9])", lambda x: x.group(1).translate(sup_map), s)
+        return s
+
+    return re.sub(r"\$([^$\n]+)\$", _conv, text)
+
+
 def build_si_md_and_docx():
     si_md_out = CBC / "CBC_Supporting_Information.md"
-    adapted = si_md_out.read_text(encoding="utf-8")
+    adapted = _latex_math_to_unicode(si_md_out.read_text(encoding="utf-8"))
 
     doc = init_house_doc()
     blocks = [b.strip() for b in re.split(r"\n\s*\n", adapted.strip()) if b.strip()]
     i = 0
     while i < len(blocks):
         b = blocks[i]
+        if b == "---":
+            i += 1
+            continue
         if b.startswith("# "):
             p = doc.add_paragraph(style="Normal")
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER

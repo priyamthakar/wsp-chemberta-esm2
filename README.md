@@ -51,6 +51,8 @@ python paper/jcim/v3/audit/make_figures_v3.py
 python paper/cbc/build_cbc_bundle.py
 ```
 
+`make_figures_v3.py` regenerates Figures 2–6 directly into `paper/cbc/figures/` (Figure 1 is the pre-rendered schematic), and `build_cbc_bundle.py` compiles all four submission `.docx` files with live Zotero citations.
+
 ## Repository Structure
 
 ```text
@@ -60,6 +62,7 @@ python paper/cbc/build_cbc_bundle.py
 ├── bio_wsp/                           # ESM-2-8M / 35M evaluation, collateral scoring & ProteinGym harness
 ├── archive/wb_runs_2026-11-24/        # Archived Phase-1 Neon edit_report.json provenance logs
 ├── paper/
+│   ├── SUMMARY_STATS.json             # Phase-1 Holm–Bonferroni family & replicate summary ledger
 │   ├── cbc/                           # Elsevier Computational Biology and Chemistry submission package
 │   │   ├── CBC_Manuscript.{md,docx}
 │   │   ├── CBC_Highlights.{md,docx}
@@ -69,6 +72,8 @@ python paper/cbc/build_cbc_bundle.py
 │   │   ├── figures/                   # 300-dpi PNG & PDF figures (fig1–fig6)
 │   │   └── build_cbc_bundle.py        # Reproducible submission DOCX builder
 │   └── jcim/
+│       ├── AUDIT_V2_2026-11-24.json   # Phase-1 AST compliance audit ledger
+│       ├── HELDOUT_COLLATERAL_V2_2026-11-24.json  # Held-out complementary-position ESM-2 collateral ledger
 │       ├── references.bib             # 38-entry BibTeX bibliography
 │       └── v3/audit/                  # Analysis, ablation, comparator & plotting scripts + JSON/MD results
 ├── scripts/validate_checkout.py       # Clean-checkout compiler, safety guard & pytest runner

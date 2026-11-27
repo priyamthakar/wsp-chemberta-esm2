@@ -25,7 +25,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[4]
 AUDIT = ROOT / "paper" / "jcim" / "v3" / "audit"
 OUT = ROOT / "paper" / "jcim" / "v3" / "figures"
+OUT_CBC = ROOT / "paper" / "cbc" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
+OUT_CBC.mkdir(parents=True, exist_ok=True)
 
 nums = json.loads((AUDIT / "extracted_numbers.json").read_text(encoding="utf-8"))
 mb = json.loads((ROOT / "chem_wsp/results/wb_matched_baselines.json").read_text(encoding="utf-8"))
@@ -47,8 +49,9 @@ plt.rcParams.update({
 
 
 def save(fig, stem):
-    fig.savefig(OUT / f"{stem}.pdf", bbox_inches="tight")
-    fig.savefig(OUT / f"{stem}.png", dpi=300, bbox_inches="tight")
+    for out_dir in (OUT, OUT_CBC):
+        fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight")
+        fig.savefig(out_dir / f"{stem}.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 

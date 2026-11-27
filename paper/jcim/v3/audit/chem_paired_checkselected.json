@@ -12,6 +12,7 @@
      "alpha": 100.0,
      "check_r": 0.55,
      "sealed_r": 0.5995,
+     "sealed_rmse": 0.9512,
      "paired": {
       "wb_t1_b": {
        "delta_r_point": 0.0373,
@@ -40,6 +41,7 @@
      "alpha": 100.0,
      "check_r": 0.5675,
      "sealed_r": 0.6211,
+     "sealed_rmse": 0.9177,
      "paired": {
       "wb_t1_b": {
        "delta_r_point": 0.0157,
@@ -68,6 +70,7 @@
      "alpha": 1.0,
      "check_r": 0.6246,
      "sealed_r": 0.6901,
+     "sealed_rmse": 0.8637,
      "paired": {
       "wb_t1_b": {
        "delta_r_point": -0.0533,
@@ -106,6 +109,7 @@
      "alpha": 100.0,
      "check_r": 0.9175,
      "sealed_r": 0.9301,
+     "sealed_rmse": 1.0511,
      "paired": {
       "wb_t2_b": {
        "delta_r_point": -0.0075,
@@ -134,6 +138,7 @@
      "alpha": 1.0,
      "check_r": 0.9256,
      "sealed_r": 0.9112,
+     "sealed_rmse": 1.1557,
      "paired": {
       "wb_t2_b": {
        "delta_r_point": 0.0114,
@@ -162,6 +167,7 @@
      "alpha": 1.0,
      "check_r": 0.9199,
      "sealed_r": 0.9434,
+     "sealed_rmse": 0.9396,
      "paired": {
       "wb_t2_b": {
        "delta_r_point": -0.0208,
@@ -200,6 +206,7 @@
      "alpha": 100.0,
      "check_r": 0.8907,
      "sealed_r": 0.8782,
+     "sealed_rmse": 1.7064,
      "paired": {
       "wb_t3_b": {
        "delta_r_point": 0.0231,
@@ -228,6 +235,7 @@
      "alpha": 1.0,
      "check_r": 0.8944,
      "sealed_r": 0.9203,
+     "sealed_rmse": 1.3554,
      "paired": {
       "wb_t3_b": {
        "delta_r_point": -0.019,
@@ -256,6 +264,7 @@
      "alpha": 1.0,
      "check_r": 0.9325,
      "sealed_r": 0.9136,
+     "sealed_rmse": 1.453,
      "paired": {
       "wb_t3_b": {
        "delta_r_point": -0.0123,

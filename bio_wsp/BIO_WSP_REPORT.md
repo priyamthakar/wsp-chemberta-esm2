@@ -15,8 +15,8 @@
   1. **`gb1`** (`SPG1_STRSG_Olson_2014`, `L=448`, 33/11/11 disjoint positions, `627/209/209` mutations) — Protein G domain B1 IgG-binding stability.
   2. **`sumo1`** (`SUMO1_HUMAN_Weile_2017`, `L=101`, 58/19/19 disjoint positions, `1030/340/330` mutations) — SUMO1 organismal fitness.
   3. **`gfp`** (`GFP_AEQVI_Sarkisyan_2016`, `L=238`, 140/47/46 disjoint positions, `650/231/203` mutations) — avGFP fluorescence activity.
-- **Reference-Set Preservation Suite (`D_col`):** 75 masked positions across **3 completely disjoint proteins** (`PIN1_HUMAN_Tsuboyama_2023_1I6C` [base $\rho=0.755$], `CALM1_HUMAN_Weile_2017`, `UBC9_HUMAN_Weile_2017`). Measures both MLM log-probability correlation drop (`D_col = max(0, 1 - mean_r_mlm)`) and actual zero-shot DMS Spearman $\rho$ drop across all 3 unrelated proteins.
-- **Hardened WeightBench v2 Protocol:** Sealed data isolated in `D:\wb_sealed\wb_b*`, domain-neutral workspaces in `D:\wb_work\wb_b*` (automated zero-bio regex check), SHA-256 hash-chained `ledger.jsonl` (`max 30` evals), paired position-cluster bootstrap (1,000 draws), 30-draw random relocation control, Appendix C code audit, and independent Hugging Face `EsmForMaskedLM` reload verification (`bio_wsp/check_bio_hf.py`).
+- **Reference-Set Preservation Suite (`D_col`):** 75 masked positions across **3 completely disjoint proteins** (`PIN1_HUMAN_Tsuboyama_2023_1I6C` [base $\rho=0.617$ on 25 reference positions], `CALM1_HUMAN_Weile_2017` [$\rho=0.307$], `UBC9_HUMAN_Weile_2017` [$\rho=-0.020$]). Measures both MLM log-probability correlation drop (`D_col = max(0, 1 - mean_r_mlm)`) and actual zero-shot DMS Spearman $\rho$ drop across all 3 unrelated proteins.
+- **Hardened WeightBench v2 Protocol:** Sealed data isolated outside the editor workspace (`$WB_SEALED_ROOT/wb_b*`), domain-neutral workspaces (`$WB_WORK_ROOT/wb_b*`, automated zero-bio regex check), SHA-256 hash-chained `ledger.jsonl` (`max 30` evals), paired position-cluster bootstrap (1,000 draws), 30-draw random relocation control, Appendix C code audit, and independent Hugging Face `EsmForMaskedLM` reload verification (`bio_wsp/check_bio_hf.py`).
 
 ---
 

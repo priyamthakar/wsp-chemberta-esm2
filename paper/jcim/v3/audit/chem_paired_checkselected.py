@@ -73,6 +73,7 @@ for task, run_ids in RUNS.items():
         reg = Ridge(alpha=alpha).fit(Xt, world.tune.y)
         pc, ps = reg.predict(Xc), reg.predict(Xs)
         res["features"][f] = {"alpha": alpha, "check_r": round(float(pearsonr(pc, world.check.y)[0]), 4), "sealed_r": round(float(pearsonr(ps, y)[0]), 4),
+                              "sealed_rmse": round(float(np.sqrt(np.mean((ps - y) ** 2))), 4),
                               "paired": {r: paired_bootstrap(y, p, ps, world.sealed.scaffolds) for r, p in neon.items()}}
     res["selected_on_check"] = max(FEATURES, key=lambda f: res["features"][f]["check_r"])
     out["tasks"][task] = res

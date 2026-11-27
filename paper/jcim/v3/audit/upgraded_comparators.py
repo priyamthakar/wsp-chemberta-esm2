@@ -1,6 +1,6 @@
 """Upgraded, non-strawman comparators answering JCIM Reviewer #2 (zero LLM spend):
 
-1. Widened ESM-2 Ridge alpha grid (1e-2 to 1e7, 19 log points) with 5-fold position-grouped CV on tune
+1. Widened ESM-2 Ridge alpha grid (1e-5 to 1e7, 25 log points) with 5-fold position-grouped CV on tune
    across all 24 multi-split seeds + ESM-2-35M GB1 (fixes 11-position check-split grid-edge collapses).
 2. Richer cheminformatics baselines on all 3 MoleculeNet scaffold splits:
    - ECFP4 count fingerprints + 2D RDKit physicochemical descriptors + Ridge & LightGBM

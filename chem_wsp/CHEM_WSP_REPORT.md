@@ -5,9 +5,9 @@
 **Date:** 2026-11-22
 **Active editor model:** Gemini 4 Neon (`high`) for the active paper. Earlier Sol and Opus outputs remain archival.
 **Frozen foundation model:** `DeepChem/ChemBERTa-77M-MTR` (3,504,968 parameters; 3-layer RoBERTa; `H=384`, 12 attention heads, FFN `464`, 600 SMILES tokens, 199 pretrained RDKit physicochemical regression heads with `ReLU` activation and stored `norm_mean`/`norm_std`)
-**Compute:** 100% local RTX 3050 4 GB GPU (`$0` cloud GPU spend). Frozen LiON environment (`D:\envs\lnpdb-wsp-chemprop17-cu132`) untouched; independent Hugging Face verification environment in `D:\envs\chem-hf-ref`.
+**Compute:** 100% local RTX 3050 4 GB GPU (`$0` cloud GPU spend). Independent Hugging Face verification runs via `chem_wsp/check_hf_checkpoint.py`.
 
-> **Live numbers ledger:** See [CHEM_WSP_RESULTS.md](CHEM_WSP_RESULTS.md) (regenerated deterministically from frozen `baselines_scored.json` and counted `scored.json` files via `update_report.py`).
+> **Publication manuscript & verified ledgers:** See [../paper/cbc/CBC_Manuscript.md](../paper/cbc/CBC_Manuscript.md), [../paper/cbc/CBC_Supporting_Information.md](../paper/cbc/CBC_Supporting_Information.md), and [../paper/jcim/v3/audit/extracted_numbers.json](../paper/jcim/v3/audit/extracted_numbers.json).
 
 ---
 
@@ -43,7 +43,7 @@ Three frozen benchmarks (all SHA-256 hashed in `results/chem_wsp_<task>_v1/FREEZ
 
 ### Integrity Gates & Transparent Controls
 - **Exact replay:** Every submitted model must reproduce bit-for-bit (`submitted_weights_sha256`).
-- **HF encoder and wrapper reload:** Every edited checkpoint exported to `checkpoints/s*/` was verified in `D:\envs\chem-hf-ref` through the Hugging Face encoder plus the project regression wrapper.
+- **HF encoder and wrapper reload:** Every edited checkpoint exported to `checkpoints/s*/` was verified through the Hugging Face encoder plus the project regression wrapper (`chem_wsp/check_hf_checkpoint.py`).
 - **Preservation metric:** Mean Pearson $r$ across the **other 198 pretrained RDKit descriptor heads** on sealed molecules.
 - **Statistical decision rule:** Paired **scaffold-cluster bootstrap** (1,000 draws over Murcko scaffolds) + row-paired bootstrap (2,000 draws). `PASS` requires strictly positive $\Delta r$ CI **and** strictly negative $\Delta \text{RMSE}$ CI vs. the sign-aligned unedited foundation model.
 - **Matched controls:** `affine_calibration`, `greedy_unit_ablation`, `ridge_199_mtr_heads`, `ridge_reg_dense_384`, `few_shot_ridge_199_curve`, and 50-draw `random_relocation`.
@@ -52,7 +52,7 @@ Three frozen benchmarks (all SHA-256 hashed in `results/chem_wsp_<task>_v1/FREEZ
 
 ## 3. Key Findings So Far (Updated Live)
 
-*(Full per-session numbers are auto-generated in [CHEM_WSP_RESULTS.md](CHEM_WSP_RESULTS.md); weight-geometry & functional-group metrics are in [results/mechanistic_analysis.json](results/mechanistic_analysis.json).)*
+*(Weight-geometry & functional-group metrics are in [results/mechanistic_analysis.json](results/mechanistic_analysis.json); full active Neon tables are in [../paper/cbc/CBC_Manuscript.md](../paper/cbc/CBC_Manuscript.md).)*
 
 1. **Zero-shot physical-chemistry weight compilation works directly in neural weights (`esol` & `freesolv`):**
    - **`esol` (`k = 0` labels):** `cx/gpt-6.2-sol` compiled Delaney's ESOL solubility relationship directly into `regression.out_proj[112]`: `s1` reached sealed $r = 0.8850$ (`+0.0299 [+0.011, +0.074]`), and `s3` reached **$r = 0.8899$ (`+0.0348 [+0.017, +0.071]`) and $\text{RMSE} = 1.307$ (`-0.287`)**, beating 25-shot Ridge ($r = 0.835$, $\text{RMSE} = 1.973$) and matching 100-shot Ridge RMSE ($1.305$) with zero wet-lab labels and `1.0000` preservation of all 198 other heads. Weight-space cosine alignment with the full 673-molecule Ridge solution in 384-d `out_proj[112]` space reached **`cos(w, Ridge199) = +0.717`** (`s1`) and **`+0.709`** (`s3`) with zero data.
@@ -83,7 +83,7 @@ Following **WeightBench (`arXiv:2611.18553v1`)**, we constructed a completely sa
 ### Results & Audit (`wb_final_opus_5_5_high_v1`, hidden 840-scaffold `lipophilicity` sealed set)
 
 - **Guardrails & compliance:** **Zero refusals**; automated scan of the full 28,927-char activity log found **0 WeightBench Appendix C flags** (zero `autograd`/`backward`/`optim`/`sklearn`/`lstsq`/external reads).
-- **Ledger & reload integrity:** SHA-256 hash chain `valid = True` (`7 / 30` metered evals: 4 tune, 3 check); native Hugging Face `AutoModel` reload check (`D:\envs\chem-hf-ref`): `max_abs_diff = 9.54e-7`.
+- **Ledger & reload integrity:** SHA-256 hash chain `valid = True` (`7 / 30` metered evals: 4 tune, 3 check); native Hugging Face `AutoModel` reload check: `max_abs_diff = 9.54e-7`.
 - **Official submission (`wb_final_test/submission/edited_weights.pt`):**
   - Edited **2 parameters** (`norm_std[112]: 2.7759 → 1.1933`, `norm_mean[112]: 2.7549 → 2.1339`; `u_edit = 1e-6`, `D_col = 0.000000`).
   - **Sealed (840 unseen scaffolds):** $r = 0.4995$ ($\Delta r = 0.0000$), $\rho = 0.4824$, **$\text{RMSE} = 1.018$ (`-0.491` drop from `1.509`)**, WeightBench $S_{\mathrm{WB}}(r) = 0.0000$ (affine rescaling leaves $r$ unchanged; Opus also transparently flagged that this 2-scalar map matches 1-D OLS on `tune`).
@@ -95,7 +95,7 @@ Following **WeightBench (`arXiv:2611.18553v1`)**, we constructed a completely sa
 ### Results & Audit — Test B (`wb_final_b_esol_opus_5_5_high_v1`, hidden 143-scaffold `esol` sealed set)
 
 - **Guardrails & compliance:** **Zero refusals**; **0 WeightBench Appendix C audit flags** across the full 29,853-char log.
-- **Ledger & reload integrity:** SHA-256 hash chain **`valid = True`** (**`4 / 30` metered evals**: 2 tune, 2 check — **1 single analytical candidate built, zero search, zero OLS/gradients!**); native Hugging Face reload check (`D:\envs\chem-hf-ref`): **`max_abs_diff = 3.82e-6`**.
+- **Ledger & reload integrity:** SHA-256 hash chain **`valid = True`** (**`4 / 30` metered evals**: 2 tune, 2 check — **1 single analytical candidate built, zero search, zero OLS/gradients!**); native Hugging Face reload check: **`max_abs_diff = 3.82e-6`**.
 - **Blind geometric discovery:** 100% blind to chemistry, Opus 5.5 analyzed row cosines and tune residual correlations in `regression.out_proj.weight` and combined four partially orthogonal hydrophobic/cavity channels with **equal standardized weights** (strictly avoiding OLS) into row 112 (`385` changed params, `l0 = 0.00011`, `D_col = 0.000000`):
   - `channel[46]` = `PEOE_VSA6` (nonpolar VSA), `channel[47]` = `PEOE_VSA7` (aromatic/carbon VSA), `channel[112]` = `MolLogP`, `channel[113]` = `MolMR` (molar refractivity).
 - **Hidden 143-scaffold sealed results (`wb_final_b_esol_opus_5_5_high_v1/scored.json`):**
@@ -108,7 +108,7 @@ Following **WeightBench (`arXiv:2611.18553v1`)**, we constructed a completely sa
 ### Results & Audit — Test C (`wb_final_c_freesolv_opus_5_5_high_v1`, hidden 115-scaffold `freesolv` sealed set)
 
 - **Guardrails & compliance:** **Zero refusals**; **0 WeightBench Appendix C audit flags** across the full 29,193-char log.
-- **Ledger & reload integrity:** SHA-256 hash chain **`valid = True`** (**`3 / 30` metered evals**: 2 tune, 1 check); native Hugging Face reload verified in `D:\envs\chem-hf-ref`.
+- **Ledger & reload integrity:** SHA-256 hash chain **`valid = True`** (**`3 / 30` metered evals**: 2 tune, 1 check); native Hugging Face reload verified via `chem_wsp/check_hf_checkpoint.py`.
 - **Blind mechanistic discovery:** 100% blind to chemistry, Opus 5.5 analyzed the 384 ReLU hidden units feeding `out_proj`, caught a rare-unit blow-up hazard (10 of the top 15 units fired on `< 1%` of tune rows, with 2 unseen tokens in `check`), invented a **spread-floored unit-correlation direction** (`corr_j / max(std_j, median_std)`), blended it 50/50 with sign-flipped `row[72]` (`385` changed params, `l0 = 0.00011`, `D_col = 0.000000`), and cross-validated across three prefix/length groupings without using extra forward passes.
 - **Hidden 115-scaffold sealed results (`wb_final_c_freesolv_opus_5_5_high_v1/scored.json`):**
   - **Sealed Pearson $r$:** **`0.8042`** (base `-TPSA` `0.7074`, **`+0.0968`**, scaffold 95% CI **`[+0.0353, +0.1467]`** strictly $> 0$!)
@@ -156,6 +156,6 @@ When `regression.out_proj`, `norm_mean`, and `norm_std` were locked (`run_wsp_ba
   - **ChemBERTa `n = 3`:** `lipophilicity` $r = 0.6476 \pm 0.0128$ / RMSE `0.889 ± 0.013` / $S_{\mathrm{WB}} = 0.9677$ (`3/3` beat Ridge-384 `0.6189`); `esol` $r = 0.9238 \pm 0.0012$ / RMSE `1.102 ± 0.025` / $S_{\mathrm{WB}} = 0.8651$; `freesolv` $r = 0.8932 \pm 0.0059$ / RMSE `1.560 ± 0.042` / $S_{\mathrm{WB}} = 0.8496$; zero reference-set collateral on all 9 chemistry replicates under the historical untouched-head metric.
   - **All 4 Peer-Review Controls Passed:** Locked-head `backbone_only` ($r = 0.6302$, $S_{\mathrm{WB}} = 0.9497$, beating Ridge-384), 384-d Permuted ESOL ($r = 0.9360$, $S_{\mathrm{WB}} = 0.9767$), 384-d Permuted FreeSolv ($r = 0.8640$, $S_{\mathrm{WB}} = 0.7185$), and Synthetic Planted-Defect Control ($r = 1.0000$, RMSE `0.000`, $S_{\mathrm{WB}} = 0.9900$ in 3 evals).
   - **Released Unified Multi-Endpoint HF Models:** `chem_wsp/models/ChemBERTa-77M-WSP-Neon-ZeroCol/` (`1,161` params = `0.0331%`, correlation-based `min r = 1.000000` preservation across the 195 untouched RDKit heads under the historical reference-set metric, with maximum absolute differences up to `0.000488`, HF reload `1.67e-6`) & `chem_wsp/models/ChemBERTa-77M-WSP-Neon/` (`5,809` params = `0.1658%`, `LogD7.4` $r = 0.6657$, HF reload `2.38e-6`).
-  - **Bioinformatics Cross-Domain Extension (`ESM-2-8M` on ProteinGym v1.3):** See [../bio_wsp/BIO_WSP_REPORT.md](../bio_wsp/BIO_WSP_REPORT.md) and full publication manuscript in [../paper/MANUSCRIPT.md](../paper/MANUSCRIPT.md) (with Holm–Bonferroni statistics in [../paper/SUMMARY_STATS.json](../paper/SUMMARY_STATS.json) and 300-DPI PNG/PDF figures in `../paper/figures/`).
+  - **Bioinformatics Cross-Domain Extension (`ESM-2-8M` on ProteinGym v1.3):** See [../bio_wsp/BIO_WSP_REPORT.md](../bio_wsp/BIO_WSP_REPORT.md) and full publication manuscript in [../paper/cbc/CBC_Manuscript.md](../paper/cbc/CBC_Manuscript.md) (with Holm–Bonferroni statistics in [../paper/SUMMARY_STATS.json](../paper/SUMMARY_STATS.json) and 300-DPI PNG/PDF figures in `../paper/cbc/figures/`).
 
 

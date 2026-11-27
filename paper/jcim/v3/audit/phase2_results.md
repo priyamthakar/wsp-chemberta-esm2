@@ -1,5 +1,7 @@
 # Phase-2 Process-Isolated Cross-Editor & Scale-Check Results
 
+> **Active-paper scope:** Only the Gemini 4 Neon 12-layer ESM-2-35M scale-check run (`wbm35m_neon_gb1_s1`) enters the 56-trajectory active manuscript cohort (`Table 7` / `Table S7`). The four `claude-opus-5` entries are retained here strictly as exploratory cross-editor archival records.
+
 | Run | Model | Executed Editor | Task | Seed | Evals | Enc? | L0 (%) | Unedited | Ridge-Sub61 | Ridge-Full | Edited rho | Δ vs Base | Δ vs Sub61 | Δ vs Full | D_col (ref) | D_col (comp mean) | Problems |
 |---|---|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | wbm_opus_gb1_01 | esm2_t6_8M_UR50D | claude-opus-5 | gb1 | 20261201 | 5 | No | 0.085% | -0.0051 | 0.2041 | 0.3638 | 0.2368 | +0.2419 | +0.0327 | -0.1270 | 0.003022 | 0.006719 | none |

@@ -42,7 +42,7 @@
   },
   "runs": {
     "wb_c1_s3": {
-      "weights_path": "D:\\Python Projects\\LNPDB-WSP\\chem_wsp\\results\\wb_v2_neon_c1_s3\\checkpoint\\pytorch_model.bin",
+      "weights_path": "chem_wsp/results/wb_v2_neon_c1_s3/checkpoint/pytorch_model.bin",
       "geometry": {
         "anchor_scale_a0": 0.42888,
         "delta_w_l2": 0.48252,
@@ -235,7 +235,7 @@
       }
     },
     "wb_c1_s2": {
-      "weights_path": "D:\\Python Projects\\LNPDB-WSP\\chem_wsp\\results\\wb_v2_neon_c1_s2\\checkpoint\\pytorch_model.bin",
+      "weights_path": "chem_wsp/results/wb_v2_neon_c1_s2/checkpoint/pytorch_model.bin",
       "geometry": {
         "anchor_scale_a0": 0.39916,
         "delta_w_l2": 0.32811,

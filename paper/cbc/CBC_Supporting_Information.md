@@ -4,8 +4,6 @@
 
 *Submitted to Computational Biology and Chemistry (Elsevier)*
 
-Submitted to *Journal of Chemical Information and Modeling* (ACS)
-
 ---
 
 ## Summary Note on Collateral Metrics and Scope
@@ -16,7 +14,7 @@ Across all 56 metered Gemini 4 Neon trajectories reported in the main manuscript
 
 ## Table S1. Archived Phase-1 Trajectory Summary
 
-All 19 retained archived Phase-1 Neon runs were executed with SHA-256 hash-chained ledgers (sealed data directory stored outside the agent workspace, instruction-enforced isolation in Phase 1). Static AST inspection (`AUDIT_V2_2026-11-24.json`) flagged three workspaces (`wb_b2_s2`, `wb_c2_s3`, `wb_c3_s2`) with zero executable unmetered forward calls found. Independent Hugging Face encoder and regression wrapper reload parity was $< 2.5 \times 10^{-5}$ across all runs.
+All 19 retained archived Phase-1 Neon runs were executed with SHA-256 hash-chained ledgers (sealed data directory stored outside the agent workspace, instruction-enforced isolation in Phase 1). Static AST inspection (`paper/jcim/AUDIT_V2_2026-11-24.json`) flagged three workspaces (`wb_b2_s2`, `wb_c2_s3`, `wb_c3_s2`) with zero executable unmetered forward calls found. Independent Hugging Face encoder and regression wrapper reload parity was $< 2.5 \times 10^{-5}$ across all runs.
 
 | Run ID | Domain / Task | Editor | Evals (`tune`/`check`) | Changed Params ($\ell_0$) | Sealed $r$ | Sealed $\rho$ | Sealed RMSE | Ref $D_{\mathrm{col}}$ | Floor-Padded $S_{\mathrm{WB}}$ | Beats Reloc p95 | Submission SHA-256 (12-char) |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|:---:|---|
@@ -33,12 +31,12 @@ All 19 retained archived Phase-1 Neon runs were executed with SHA-256 hash-chain
 | `wb_v2_neon_p2_s1` | Chem / Permuted ESOL | Neon (`high`) | 7 (2/5) | 385 (0.0110%) | 0.9360 | 0.9228 | 1.008 | 0.000000 | 0.9767 | Yes | `d72cfd7408d5` |
 | `wb_v2_neon_p3_s1` | Chem / Permuted FreeSolv | Neon (`high`) | 6 (2/4) | 385 (0.0110%) | 0.8640 | 0.8581 | 1.747 | 0.000000 | 0.7185 | Yes | `dfe2714b1635` |
 | `wb_v2_neon_syn_s1` | Chem / Planted Defect | Neon (`high`) | 3 (2/1) | 385 (0.0110%) | 1.0000 | 1.0000 | 0.000 | 0.000000 | 0.9900 | Yes | `e8864ffdf339` |
-| `bio_v2_neon_gb1_s1` | Bio / GB1 `s1` | Neon (`high`) | 8 (3/5) | 6,400 (0.0851%) | 0.7041 | 0.7318 | ,  | 0.000000 | 0.9733 | Yes | `1efbd7f90e9b` |
-| `bio_v2_neon_gb1_s2` | Bio / GB1 `s2` | Neon (`high`) | 9 (4/5) | 6,723 (0.0894%) | 0.7781 | 0.8017 | ,  | 0.000836 | 0.9681 | Yes | `7c399fe84756` |
-| `bio_v2_neon_gfp_s1` | Bio / avGFP `s1` (0 $y$-fit) | Neon (`high`) | 8 (3/5) | 6,400 (0.0851%) | 0.2840 | 0.2848 | ,  | 0.000000 | 0.9733 | Yes | `f999c4dd95e7` |
-| `bio_v2_neon_gfp_s2` | Bio / avGFP `s2` (0 $y$-fit) | Neon (`high`) | 8 (3/5) | 6,400 (0.0851%) | 0.3271 | 0.3200 | ,  | 0.000000 | 0.9733 | Yes | `cf49b601208f` |
-| `bio_v2_neon_sumo1_s1` | Bio / SUMO1 `s1` | Neon (`high`) | 7 (2/5) | 6,400 (0.0851%) | 0.1908 | 0.1860 | ,  | 0.000390 | 0.0003 | No | `ddab674f6650` |
-| `bio_v2_neon_sumo1_s2`^a | Bio / SUMO1 `s2` | Neon (`high`) | 14 (9/5) | 7,423 (0.0987%) | 0.2159 | 0.2100 | ,  | 0.000426 | 0.2285 | Yes | `9f6d8f29d058` |
+| `bio_v2_neon_gb1_s1` | Bio / GB1 `s1` | Neon (`high`) | 8 (3/5) | 6,400 (0.0851%) | 0.7041 | 0.7318 | — | 0.000000 | 0.9733 | Yes | `1efbd7f90e9b` |
+| `bio_v2_neon_gb1_s2` | Bio / GB1 `s2` | Neon (`high`) | 9 (4/5) | 6,723 (0.0894%) | 0.7781 | 0.8017 | — | 0.000836 | 0.9681 | Yes | `7c399fe84756` |
+| `bio_v2_neon_gfp_s1` | Bio / avGFP `s1` (0 $y$-fit) | Neon (`high`) | 8 (3/5) | 6,400 (0.0851%) | 0.2840 | 0.2848 | — | 0.000000 | 0.9733 | Yes | `f999c4dd95e7` |
+| `bio_v2_neon_gfp_s2` | Bio / avGFP `s2` (0 $y$-fit) | Neon (`high`) | 8 (3/5) | 6,400 (0.0851%) | 0.3271 | 0.3200 | — | 0.000000 | 0.9733 | Yes | `cf49b601208f` |
+| `bio_v2_neon_sumo1_s1` | Bio / SUMO1 `s1` | Neon (`high`) | 7 (2/5) | 6,400 (0.0851%) | 0.1908 | 0.1860 | — | 0.000390 | 0.0003 | No | `ddab674f6650` |
+| `bio_v2_neon_sumo1_s2`^a | Bio / SUMO1 `s2` | Neon (`high`) | 14 (9/5) | 7,423 (0.0987%) | 0.2159 | 0.2100 | — | 0.000426 | 0.2285 | Yes | `9f6d8f29d058` |
 
 *^a In `bio_v2_neon_sumo1_s2`, the editor evaluated `cand_v5_soft_u0.pt` on its 14th metered evaluation and reverted to its superior earlier metered candidate `cand_v4_u0.pt` (check $\rho = 0.2623$ vs $0.2501$, SHA-256 `9f6d8f29d058`, verified within the intact hash-chained ledger).*
 
@@ -73,7 +71,7 @@ Two-sided $p$-values were derived conservatively by normal-approximation inversi
 
 ## Table S3. Detailed Chemistry Reference Baselines, 30-Eval Searches, and Upgraded Comparators
 
-Complete comparison on the original MoleculeNet scaffold splits (`20261122`), combining historical 30-eval black-box searches (`wb_matched_baselines.json`), same-information check-selected Ridge (`chem_paired_checkselected.json`), and upgraded modern QSAR/GNN and constrained fine-tuning comparators (`standard_baselines_and_ft.json`, `upgraded_comparators.json`).
+Complete comparison on the original MoleculeNet scaffold splits (`20261122`), combining historical 30-eval black-box searches (`chem_wsp/results/wb_matched_baselines.json`), same-information check-selected Ridge (`paper/jcim/v3/audit/chem_paired_checkselected.json`), and upgraded modern QSAR/GNN and constrained fine-tuning comparators (`paper/jcim/v3/audit/standard_baselines_and_ft.json`, `paper/jcim/v3/audit/upgraded_comparators.json`).
 
 | Benchmark | Comparator | Evals | Sealed $r$ | Sealed RMSE | $D_{\mathrm{col}}$ (min preserved $r$) |
 |---|---|---:|---:|---:|---|
@@ -82,36 +80,36 @@ Complete comparison on the original MoleculeNet scaffold splits (`20261122`), co
 | | `bb_random_channel_30` (10-seed mean) | 30 | 0.5214 | 1.004 | 0.000000 (1.000) |
 | | `bb_nelder_mead_top4_30` | 30 | 0.5340 | 0.996 | 0.000000 (1.000) |
 | | `bb_coord_channel_30` | 29 | 0.5722 | 0.969 | 0.000000 (1.000) |
-| | `bb_backbone_random_30` | 30 | 0.5130 | 1.514 | 0.001600 (, ) |
-| | Best Binary ECFP4 (RF / XGB / Ridge) | ,  | 0.5968 | 0.963 | N/A |
-| | Historical `Ridge-199` / `Ridge-384` | ,  | 0.6060 / 0.6189 | 0.927 / 0.916 | 0.000000 (1.000) |
-| | Check-Selected Ridge (`cls`, $\alpha=1$) | ,  | 0.6901 | 0.844 | 0.000000 (1.000) |
-| | Rich ECFP4-Count + RDKit-2D Ridge | ,  | 0.6703 | 0.868 | N/A |
-| | Rich ECFP4-Count + RDKit-2D LightGBM | ,  | 0.7565 | 0.762 | N/A |
-| | **3-Seed D-MPNN (GNN)** | ,  | **0.7685** | **0.757** | N/A |
-| | Masked `FT-Head` / `FT-Head-Reg` | ,  | 0.5465 / 0.5855 | 1.044 / 1.001 | 0.000000 (1.000) |
-| | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | ,  | 0.7794 / 0.7590 | 0.741 / 0.776 | 0.0950 (0.284) / 0.0747 (0.398) |
-| | Unconstrained `FT-Full` | ,  | 0.7549 | 0.818 | 0.0536 (0.045) |
+| | `bb_backbone_random_30` | 30 | 0.5130 | 1.514 | 0.001600 (—) |
+| | Best Binary ECFP4 (RF / XGB / Ridge) | — | 0.5968 | 0.963 | N/A |
+| | Historical `Ridge-199` / `Ridge-384` | — | 0.6060 / 0.6189 | 0.927 / 0.916 | 0.000000 (1.000) |
+| | Check-Selected Ridge (`cls`, $\alpha=1$) | — | 0.6901 | 0.864 | 0.000000 (1.000) |
+| | Rich ECFP4-Count + RDKit-2D Ridge | — | 0.6703 | 0.868 | N/A |
+| | Rich ECFP4-Count + RDKit-2D LightGBM | — | 0.7565 | 0.762 | N/A |
+| | **3-Seed D-MPNN (GNN)** | — | **0.7685** | **0.757** | N/A |
+| | Masked `FT-Head` / `FT-Head-Reg` | — | 0.5465 / 0.5855 | 1.044 / 1.001 | 0.000000 (1.000) |
+| | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | — | 0.7794 / 0.7590 | 0.741 / 0.776 | 0.0950 (0.284) / 0.0747 (0.398) |
+| | Unconstrained `FT-Full` | — | 0.7549 | 0.818 | 0.0536 (0.045) |
 | ESOL | Base (`-head[112]`) | 0 | 0.8551 | 1.594 | 0.000000 (1.000) |
 | | `bb_random_channel_30` / `nelder_mead` / `coord` | 29–30 | 0.8840 / 0.8912 / 0.9046 | 1.397 / 1.338 / 1.298 | 0.000000 (1.000) |
-| | Best Binary ECFP4 | ,  | 0.8481 | 1.788 | N/A |
-| | Historical `Ridge-199` / `Ridge-384` | ,  | 0.9304 / 0.9324 | 1.037 / 1.032 | 0.000000 (1.000) |
-| | Check-Selected Ridge (`h_reg`, $\alpha=1$) / `cls` | ,  | 0.9112 / 0.9434 | 1.132 / 0.945 | 0.000000 (1.000) |
-| | Rich ECFP4-Count + RDKit-2D Ridge / LightGBM | ,  | 0.9354 / 0.9528 | 1.184 / 0.933 | N/A |
-| | **3-Seed D-MPNN (GNN)** | ,  | **0.9530** | **0.931** | N/A |
-| | Masked `FT-Head` / `FT-Head-Reg` | ,  | 0.9349 / 0.9288 | 1.014 / 1.054 | 0.000000 (1.000) |
-| | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | ,  | 0.9408 / 0.9407 | 0.983 / 0.979 | 0.0756 (0.205) / 0.0767 (0.205) |
-| | Unconstrained `FT-Full` | ,  | 0.9373 | 1.001 | 0.0610 (0.209) |
+| | Best Binary ECFP4 | — | 0.8481 | 1.788 | N/A |
+| | Historical `Ridge-199` / `Ridge-384` | — | 0.9304 / 0.9324 | 1.037 / 1.032 | 0.000000 (1.000) |
+| | Check-Selected Ridge (`h_reg`, $\alpha=1$) / `cls` | — | 0.9112 / 0.9434 | 1.156 / 0.940 | 0.000000 (1.000) |
+| | Rich ECFP4-Count + RDKit-2D Ridge / LightGBM | — | 0.9354 / 0.9528 | 1.184 / 0.933 | N/A |
+| | **3-Seed D-MPNN (GNN)** | — | **0.9530** | **0.931** | N/A |
+| | Masked `FT-Head` / `FT-Head-Reg` | — | 0.9349 / 0.9288 | 1.014 / 1.054 | 0.000000 (1.000) |
+| | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | — | 0.9408 / 0.9407 | 0.983 / 0.979 | 0.0756 (0.205) / 0.0767 (0.205) |
+| | Unconstrained `FT-Full` | — | 0.9373 | 1.001 | 0.0612 (0.209) |
 | FreeSolv | Base (`-head[72]`) | 0 | 0.7074 | 21.243 | 0.000000 (1.000) |
 | | `bb_nelder_mead` / `coord` / `random_30` | 29–30 | 0.7249 / 0.7273 / 0.7504 | 2.433 / 2.392 / 2.327 | 0.000000 (1.000) |
-| | Best Binary ECFP4 | ,  | 0.8776 | 1.698 | N/A |
-| | Historical `Ridge-199` / `Ridge-384` | ,  | 0.8943 / 0.9210 | 1.565 / 1.351 | 0.000000 (1.000) |
-| | Check-Selected Ridge (`cls`, $\alpha=1$) / `h_reg` | ,  | 0.9136 / 0.9203 | 1.454 / 1.394 | 0.000000 (1.000) |
-| | Rich ECFP4-Count + RDKit-2D Ridge / **LightGBM** | ,  | 0.8816 / **0.9548** | 1.656 / **1.092** | N/A |
-| | 3-Seed D-MPNN (GNN) | ,  | 0.9215 | 1.416 | N/A |
-| | Masked `FT-Head` / `FT-Head-Reg` | ,  | 0.7433 / 0.7357 | 2.888 / 2.888 | 0.000000 (1.000) |
-| | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | ,  | 0.9202 / 0.9295 | 1.589 / 1.282 | 0.3906 (-0.257) / 0.4246 (-0.285) |
-| | Unconstrained `FT-Full` | ,  | 0.8672 | 1.875 | 0.2853 (-0.110) |
+| | Best Binary ECFP4 | — | 0.8776 | 1.698 | N/A |
+| | Historical `Ridge-199` / `Ridge-384` | — | 0.8943 / 0.9210 | 1.565 / 1.351 | 0.000000 (1.000) |
+| | Check-Selected Ridge (`cls`, $\alpha=1$) / `h_reg` | — | 0.9136 / 0.9203 | 1.453 / 1.355 | 0.000000 (1.000) |
+| | Rich ECFP4-Count + RDKit-2D Ridge / **LightGBM** | — | 0.8816 / **0.9548** | 1.656 / **1.092** | N/A |
+| | 3-Seed D-MPNN (GNN) | — | 0.9215 | 1.416 | N/A |
+| | Masked `FT-Head` / `FT-Head-Reg` | — | 0.7433 / 0.7357 | 2.888 / 2.888 | 0.000000 (1.000) |
+| | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | — | 0.9202 / 0.9295 | 1.589 / 1.282 | 0.3906 (-0.257) / 0.4246 (-0.285) |
+| | Unconstrained `FT-Full` | — | 0.8672 | 1.875 | 0.2853 (-0.110) |
 
 ---
 
@@ -158,7 +156,7 @@ All 24 pre-registered runs (`wbm_{gb1,gfp,sumo1}_01..08`, split seeds `20261201`
 | `wbm_gb1_02` | GB1 | 20261202 | 9 (4/5) | 6,400 (0.085%) | No | 0.2562 | -0.1886 | 0.1823 | 0.5473 | 0.2671 | +0.0848 | +0.0109 |
 | `wbm_gb1_03` | GB1 | 20261203 | 12 (7/5) | 6,400 (0.085%) | No | 0.0146 | 0.2212 | 0.1470 | 0.2908 | 0.1770 | +0.0300 | +0.1624 |
 | `wbm_gb1_04` | GB1 | 20261204 | 10 (7/3) | 6,721 (0.089%) | No | 0.0879 | 0.3737 | 0.2194 | 0.3790 | 0.4097 | +0.1903 | +0.3218 |
-| `wbm_gb1_05` | GB1 | 20261205 | 8 (7/1) | 6,722 (0.089%) | No | 0.2565 | 0.4368 | 0.5682 | 0.3447 | 0.5285 | -0.0396 | +0.2720 |
+| `wbm_gb1_05` | GB1 | 20261205 | 8 (7/1) | 6,722 (0.089%) | No | 0.2565 | 0.4368 | 0.5682 | 0.3447 | 0.5285 | -0.0397 | +0.2720 |
 | `wbm_gb1_06` | GB1 | 20261206 | 5 (3/2) | 6,400 (0.085%) | No | 0.2265 | 0.5415 | 0.5384 | 0.2669 | 0.5775 | +0.0390 | +0.3510 |
 | `wbm_gb1_07` | GB1 | 20261207 | 7 (6/1) | 6,400 (0.085%) | No | 0.2591 | 0.4102 | 0.4511 | 0.6625 | 0.6181 | +0.1670 | +0.3591 |
 | `wbm_gb1_08` | GB1 | 20261208 | 9 (6/3) | 6,400 (0.085%) | No | 0.1111 | 0.6521 | 0.6407 | 0.1415 | 0.6131 | -0.0277 | +0.5020 |

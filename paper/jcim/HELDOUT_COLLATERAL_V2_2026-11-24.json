@@ -1,0 +1,253 @@
+{
+  "protocol": "Held-out complementary positions, outside the 25-position reference diagnostic set",
+  "device": "cpu",
+  "new_proteins": [],
+  "runs": {
+    "gb1_s1": {
+      "work_dir": "D:\\wb_work\\wb_b1_s1",
+      "heldout": {
+        "pin1": {
+          "n_mutations": 240,
+          "base_rho": 0.630651,
+          "edited_rho": 0.636266,
+          "delta_rho": 0.005616,
+          "mlm": {
+            "mean_r": 0.992355,
+            "min_r": 0.978217,
+            "reference_set_collateral": 0.007645,
+            "n_positions": 14
+          }
+        },
+        "calm1": {
+          "n_mutations": 1502,
+          "base_rho": 0.133378,
+          "edited_rho": 0.130293,
+          "delta_rho": -0.003085,
+          "mlm": {
+            "mean_r": 0.993709,
+            "min_r": 0.846995,
+            "reference_set_collateral": 0.006291,
+            "n_positions": 123
+          }
+        },
+        "ubc9": {
+          "n_mutations": 2119,
+          "base_rho": 0.009281,
+          "edited_rho": 0.016362,
+          "delta_rho": 0.007081,
+          "mlm": {
+            "mean_r": 0.994133,
+            "min_r": 0.913486,
+            "reference_set_collateral": 0.005867,
+            "n_positions": 133
+          }
+        }
+      }
+    },
+    "gb1_s2": {
+      "work_dir": "D:\\wb_work\\wb_b1_s2",
+      "heldout": {
+        "pin1": {
+          "n_mutations": 240,
+          "base_rho": 0.630651,
+          "edited_rho": 0.648286,
+          "delta_rho": 0.017636,
+          "mlm": {
+            "mean_r": 0.990374,
+            "min_r": 0.973035,
+            "reference_set_collateral": 0.009626,
+            "n_positions": 14
+          }
+        },
+        "calm1": {
+          "n_mutations": 1502,
+          "base_rho": 0.133378,
+          "edited_rho": 0.141571,
+          "delta_rho": 0.008193,
+          "mlm": {
+            "mean_r": 0.99048,
+            "min_r": 0.831727,
+            "reference_set_collateral": 0.00952,
+            "n_positions": 123
+          }
+        },
+        "ubc9": {
+          "n_mutations": 2119,
+          "base_rho": 0.009281,
+          "edited_rho": 0.010517,
+          "delta_rho": 0.001236,
+          "mlm": {
+            "mean_r": 0.991841,
+            "min_r": 0.873236,
+            "reference_set_collateral": 0.008159,
+            "n_positions": 133
+          }
+        }
+      }
+    },
+    "gfp_s1": {
+      "work_dir": "D:\\wb_work\\wb_b3_s1",
+      "heldout": {
+        "pin1": {
+          "n_mutations": 240,
+          "base_rho": 0.630651,
+          "edited_rho": 0.630693,
+          "delta_rho": 4.3e-05,
+          "mlm": {
+            "mean_r": 0.979633,
+            "min_r": 0.781813,
+            "reference_set_collateral": 0.020367,
+            "n_positions": 14
+          }
+        },
+        "calm1": {
+          "n_mutations": 1502,
+          "base_rho": 0.133378,
+          "edited_rho": 0.137384,
+          "delta_rho": 0.004006,
+          "mlm": {
+            "mean_r": 0.96546,
+            "min_r": 0.670687,
+            "reference_set_collateral": 0.03454,
+            "n_positions": 123
+          }
+        },
+        "ubc9": {
+          "n_mutations": 2119,
+          "base_rho": 0.009281,
+          "edited_rho": 0.032644,
+          "delta_rho": 0.023364,
+          "mlm": {
+            "mean_r": 0.955892,
+            "min_r": 0.25641,
+            "reference_set_collateral": 0.044108,
+            "n_positions": 133
+          }
+        }
+      }
+    },
+    "gfp_s2": {
+      "work_dir": "D:\\wb_work\\wb_b3_s2",
+      "heldout": {
+        "pin1": {
+          "n_mutations": 240,
+          "base_rho": 0.630651,
+          "edited_rho": 0.632833,
+          "delta_rho": 0.002182,
+          "mlm": {
+            "mean_r": 0.991428,
+            "min_r": 0.907712,
+            "reference_set_collateral": 0.008572,
+            "n_positions": 14
+          }
+        },
+        "calm1": {
+          "n_mutations": 1502,
+          "base_rho": 0.133378,
+          "edited_rho": 0.135717,
+          "delta_rho": 0.002339,
+          "mlm": {
+            "mean_r": 0.986191,
+            "min_r": 0.855238,
+            "reference_set_collateral": 0.013809,
+            "n_positions": 123
+          }
+        },
+        "ubc9": {
+          "n_mutations": 2119,
+          "base_rho": 0.009281,
+          "edited_rho": 0.021795,
+          "delta_rho": 0.012514,
+          "mlm": {
+            "mean_r": 0.982978,
+            "min_r": 0.686949,
+            "reference_set_collateral": 0.017022,
+            "n_positions": 133
+          }
+        }
+      }
+    },
+    "sumo1_s1": {
+      "work_dir": "D:\\wb_work\\wb_b2_s1",
+      "heldout": {
+        "pin1": {
+          "n_mutations": 240,
+          "base_rho": 0.630651,
+          "edited_rho": 0.631843,
+          "delta_rho": 0.001192,
+          "mlm": {
+            "mean_r": 0.995584,
+            "min_r": 0.986464,
+            "reference_set_collateral": 0.004416,
+            "n_positions": 14
+          }
+        },
+        "calm1": {
+          "n_mutations": 1502,
+          "base_rho": 0.133378,
+          "edited_rho": 0.135946,
+          "delta_rho": 0.002568,
+          "mlm": {
+            "mean_r": 0.998043,
+            "min_r": 0.968,
+            "reference_set_collateral": 0.001957,
+            "n_positions": 123
+          }
+        },
+        "ubc9": {
+          "n_mutations": 2119,
+          "base_rho": 0.009281,
+          "edited_rho": 0.009525,
+          "delta_rho": 0.000244,
+          "mlm": {
+            "mean_r": 0.997675,
+            "min_r": 0.952218,
+            "reference_set_collateral": 0.002325,
+            "n_positions": 133
+          }
+        }
+      }
+    },
+    "sumo1_s2": {
+      "work_dir": "D:\\wb_work\\wb_b2_s2",
+      "heldout": {
+        "pin1": {
+          "n_mutations": 240,
+          "base_rho": 0.630651,
+          "edited_rho": 0.624013,
+          "delta_rho": -0.006638,
+          "mlm": {
+            "mean_r": 0.996398,
+            "min_r": 0.983549,
+            "reference_set_collateral": 0.003602,
+            "n_positions": 14
+          }
+        },
+        "calm1": {
+          "n_mutations": 1502,
+          "base_rho": 0.133378,
+          "edited_rho": 0.154093,
+          "delta_rho": 0.020715,
+          "mlm": {
+            "mean_r": 0.998439,
+            "min_r": 0.982023,
+            "reference_set_collateral": 0.001561,
+            "n_positions": 123
+          }
+        },
+        "ubc9": {
+          "n_mutations": 2119,
+          "base_rho": 0.009281,
+          "edited_rho": 0.043065,
+          "delta_rho": 0.033784,
+          "mlm": {
+            "mean_r": 0.998031,
+            "min_r": 0.958852,
+            "reference_set_collateral": 0.001969,
+            "n_positions": 133
+          }
+        }
+      }
+    }
+  }
+}

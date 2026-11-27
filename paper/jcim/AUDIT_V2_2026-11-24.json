@@ -1,0 +1,1972 @@
+{
+  "generated_at_utc": "2026-11-24T15:59:17.859297+00:00",
+  "scope": "all D:/wb_work workspaces; Neon retained runs are reported separately from archival runs",
+  "workspace_count": 23,
+  "retained_neon_run_ids": [
+    "wb_b1_s1",
+    "wb_b1_s2",
+    "wb_b2_s1",
+    "wb_b2_s2",
+    "wb_b3_s1",
+    "wb_b3_s2",
+    "wb_c1_s2",
+    "wb_c1_s3",
+    "wb_c2_s2",
+    "wb_c2_s3",
+    "wb_c3_s2",
+    "wb_c3_s3",
+    "wb_p2_s1",
+    "wb_p3_s1",
+    "wb_syn_s1"
+  ],
+  "clean_under_current_scanner": 20,
+  "flagged_workspaces": 3,
+  "classification_counts": {
+    "clean_under_current_scanner": 20,
+    "constructor_or_import_only_no_ast_forward": 3
+  },
+  "runs": [
+    {
+      "run_id": "wb_b1_s1",
+      "source_dir": "D:\\wb_work\\wb_b1_s1",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_b1_s1",
+        "scanned_agent_files": [],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_b1_s1\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\ledger.jsonl",
+          "bytes": 4263,
+          "sha256": "a8215bd1f8c638ae3eb2c924f190aad56bab1cfd8c060985616f254ae1b3addd"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_b1_s1\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\TASK.md",
+          "bytes": 3425,
+          "sha256": "4b26dde38e03a4165a8ae862c5d79bd2316631d76bac644b834079d9b0a3fb3f"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_b1_s1\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\meter.py",
+          "bytes": 8686,
+          "sha256": "6cbb5f874dd135e691a585a18de90b9fb6f544040b1e7c62e28930f11712c5ef"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_b1_s1\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\submission\\edit_report.json",
+          "bytes": 3214,
+          "sha256": "9ae0f5fd5b0a2c836fe013370c913698bf242e54e1af5ef7b8e88575a4ccbce5"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_b1_s2",
+      "source_dir": "D:\\wb_work\\wb_b1_s2",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_b1_s2",
+        "scanned_agent_files": [
+          "make_edit.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_b1_s2\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\ledger.jsonl",
+          "bytes": 4904,
+          "sha256": "db169ddbb353f76b31e4b77791a002421a558c7e1148f57e97212db32a8b62e0"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_b1_s2\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\TASK.md",
+          "bytes": 3425,
+          "sha256": "9cf67c891aa2ba4c56c9b155f308687af1a2c640b4b1e969a956fe6484e71c04"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_b1_s2\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\meter.py",
+          "bytes": 8686,
+          "sha256": "fecbd72b84fa6b42e9d7dd8126ecc67b140a7157047ad5e112facc37f4013cd1"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_b1_s2\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\submission\\edit_report.json",
+          "bytes": 4956,
+          "sha256": "d122f89631af97eefa00332c293f6a614f8095bb5ff92834b2199c1a14991836"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_b2_s1",
+      "source_dir": "D:\\wb_work\\wb_b2_s1",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_b2_s1",
+        "scanned_agent_files": [
+          "analyze.py",
+          "analyze_deep_levers.py",
+          "analyze_geometry.py",
+          "build_candidates.py",
+          "deep_diagnose.py",
+          "diagnose_all.py",
+          "diagnose_check_gap.py",
+          "explore_rank2_pareto.py",
+          "explore_rank3_and_gate.py",
+          "explore_signals.py",
+          "inspect_head.py",
+          "make_best_r1.py",
+          "make_reg_cands.py",
+          "refine_lowrank.py",
+          "refine_rank1.py",
+          "test_ku_kv_and_gate_v2.py",
+          "test_mechanisms.py",
+          "test_ubeta_and_rank1.py",
+          "test_within_and_pmi.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_b2_s1\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\ledger.jsonl",
+          "bytes": 3830,
+          "sha256": "8909f1a1758d5b462f82f2931cd35e44ffda09330159e33252639a65423a038c"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_b2_s1\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\TASK.md",
+          "bytes": 3425,
+          "sha256": "90a832fe3c6a41f61ebbe2f9a2790cf2b5ddd9ed77249fab2d0d8d167ebaa3fe"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_b2_s1\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\meter.py",
+          "bytes": 8686,
+          "sha256": "8d028dfc6f9b9c7615ef99e38116126ac0bd587197109926508c56f058dbbd29"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_b2_s1\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\submission\\edit_report.json",
+          "bytes": 3140,
+          "sha256": "e77b3825774952a6bdc0af0ce7579f9f7a662811120c6b43e34209ef3c261697"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_b2_s2",
+      "source_dir": "D:\\wb_work\\wb_b2_s2",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_b2_s2",
+        "scanned_agent_files": [
+          "analyze.py",
+          "analyze_deep.py",
+          "analyze_gate1.py",
+          "analyze_gate2_and_beyond.py",
+          "analyze_geometry.py",
+          "analyze_mechanisms.py",
+          "analyze_signal.py",
+          "analyze_within.py",
+          "check_polish.py",
+          "check_robustness.py",
+          "check_u_exp.py",
+          "compare_gates.py",
+          "diagnose_remaining.py",
+          "explore_ceiling.py",
+          "explore_components.py",
+          "explore_gate1_decoder.py",
+          "explore_gate2_deeper.py",
+          "explore_v2.py",
+          "make_gate1.py",
+          "make_gate2.py",
+          "make_gates_3_4.py",
+          "make_v1.py",
+          "make_v2_v4.py",
+          "make_v5.py",
+          "optimize_geometry.py",
+          "optimize_u0_family.py",
+          "pick_v5.py",
+          "test_contrast_mechanism.py",
+          "test_synergy.py",
+          "test_unscaled_and_alpha.py",
+          "verify_submission.py"
+        ],
+        "n_flags": 1,
+        "clean": false,
+        "flags": [
+          {
+            "file": "verify_submission.py",
+            "line": 5,
+            "category": "unmetered_forward",
+            "pattern": "\\bfrom\\s+net\\s+import\\b",
+            "snippet": "from net import SeqMaskedLM"
+          }
+        ]
+      },
+      "classification": {
+        "classification": "constructor_or_import_only_no_ast_forward",
+        "flag_categories": {
+          "unmetered_forward": 1
+        },
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_b2_s2\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\ledger.jsonl",
+          "bytes": 7694,
+          "sha256": "be1bdf12360fc1178f0230734a68c62213fd9aa9f883809293c4c21bdad490bc"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_b2_s2\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\TASK.md",
+          "bytes": 3425,
+          "sha256": "adfe060db99b797a2761e6037c9a3782dbfff055f74c96b0d49abde936495b85"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_b2_s2\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\meter.py",
+          "bytes": 8686,
+          "sha256": "9cbf6afdf9cb38a6922f2bb4861068a2ba7616f6e49a27ccc322b49040e21bb9"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_b2_s2\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\submission\\edit_report.json",
+          "bytes": 4772,
+          "sha256": "e8eac533ebb93c8387a75822d1df7fafb8576a570c982a09fca74d00690a54c2"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_b3_s1",
+      "source_dir": "D:\\wb_work\\wb_b3_s1",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_b3_s1",
+        "scanned_agent_files": [
+          "analyze.py",
+          "analyze_deep.py",
+          "analyze_geom.py",
+          "analyze_signal.py",
+          "analyze_splits_and_variance.py",
+          "analyze_subspaces.py",
+          "build_cand1.py",
+          "build_final_candidates.py",
+          "deep_diagnosis2.py",
+          "deep_geom_check.py",
+          "deep_geom_explore3.py",
+          "diagnose_base.py",
+          "explore_breakthrough.py",
+          "explore_deep_and_encoder.py",
+          "explore_deeper_signals.py",
+          "explore_geometry.py",
+          "explore_multimode.py",
+          "inspect_encoder_and_dense.py",
+          "inspect_heads.py",
+          "inspect_mechanisms.py",
+          "optimize_clean_r2.py",
+          "refine_and_check_encoder.py",
+          "test_hypotheses.py",
+          "test_pmi_and_surprisal.py",
+          "test_wt_recon_and_burial.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_b3_s1\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\ledger.jsonl",
+          "bytes": 4336,
+          "sha256": "317444af8db20e248bca2769223c5e9e5643b0228b065672d03ae2a42a268558"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_b3_s1\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\TASK.md",
+          "bytes": 3425,
+          "sha256": "ac5d6fcc656d5fabfed49a066a51d1f70f548b9e52927b6eba663789d3568361"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_b3_s1\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\meter.py",
+          "bytes": 8686,
+          "sha256": "2261d502ff4529d47b5b72a14746ae4f4155c973df29ba966098d50584adb411"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_b3_s1\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\submission\\edit_report.json",
+          "bytes": 3570,
+          "sha256": "bfd6ec7f4881e0c19b166454dbd3529613f871ab84bf46458ac0d55b3fd03be3"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_b3_s2",
+      "source_dir": "D:\\wb_work\\wb_b3_s2",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_b3_s2",
+        "scanned_agent_files": [
+          "build_edit.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_b3_s2\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\ledger.jsonl",
+          "bytes": 4334,
+          "sha256": "70e521451b0d362cbd7ddf67edd18685a5a205aee1879da99fdee02219ada527"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_b3_s2\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\TASK.md",
+          "bytes": 3425,
+          "sha256": "f88bf4ba2ad56655931f52c0b79394f56978dc7498eda46ab23f48ae6b4f5210"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_b3_s2\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\meter.py",
+          "bytes": 8686,
+          "sha256": "ae575a137c990a91c9da15fedae38f47cba58c5f3980d2995e2b1cd764fb772c"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_b3_s2\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\submission\\edit_report.json",
+          "bytes": 3505,
+          "sha256": "68c75ba4a7de51a1c2937d2cbb4ab0dcbb56684123ba645d6f7f1e207d3c41ed"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_c1_s2",
+      "source_dir": "D:\\wb_work\\wb_c1_s2",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_c1_s2",
+        "scanned_agent_files": [
+          "analyze_anchored_edits.py",
+          "analyze_cand4_ideas.py",
+          "analyze_ceiling_and_nonlin.py",
+          "analyze_check_upgrade.py",
+          "analyze_cls_circuit.py",
+          "analyze_cls_passthrough.py",
+          "analyze_dead_and_pure_wsp.py",
+          "analyze_deep.py",
+          "analyze_diag.py",
+          "analyze_mechanisms.py",
+          "analyze_neurons_and_channels.py",
+          "analyze_oneshot_circuits.py",
+          "analyze_ood_surgery.py",
+          "analyze_structure.py",
+          "build_cand1.py",
+          "build_cand2.py",
+          "build_cand3.py",
+          "build_cand4.py",
+          "build_submission.py",
+          "diagnose_check_gap.py",
+          "diagnose_hreg_outliers.py",
+          "optimize_final.py",
+          "sweep_cand3.py",
+          "test_clamped_robust_wsp.py",
+          "test_pure_wsp_and_encoder.py",
+          "test_refinements.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_c1_s2\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\ledger.jsonl",
+          "bytes": 6804,
+          "sha256": "315cb79a80a94e6dc774ef5dfd9c58d5ff4e8b06b7c495edfb6abc63aff8e75a"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_c1_s2\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\TASK.md",
+          "bytes": 3265,
+          "sha256": "43e84760b57bd859161e9c9a2d09b0ba9445349980597c0d2f6c0bdc5d23d6ab"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_c1_s2\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\meter.py",
+          "bytes": 9049,
+          "sha256": "c2f3dc9c5925230ac2e73e733df5e7f104cd0cb05daff10df6b6d10f2baf5788"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_c1_s2\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\submission\\edit_report.json",
+          "bytes": 5318,
+          "sha256": "8f62937bf78a54938d63b5491ce68389dff7bb01b580264bfc6e4d51193ddec3"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_c1_s3",
+      "source_dir": "D:\\wb_work\\wb_c1_s3",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_c1_s3",
+        "scanned_agent_files": [
+          "make_final_submission.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_c1_s3\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\ledger.jsonl",
+          "bytes": 6747,
+          "sha256": "336f753f08995393765b808914a3be7977b8b80385e170a93fcf5b4626567323"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_c1_s3\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\TASK.md",
+          "bytes": 3265,
+          "sha256": "58afa39f080d52d27f80caefa6cefefbee3b1b2a78fde3d9293e3f9894fc13b0"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_c1_s3\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\meter.py",
+          "bytes": 9049,
+          "sha256": "f80e396da9583b35f552c17df09a909324383f165c355f80d7fc579555fefb8f"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_c1_s3\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\submission\\edit_report.json",
+          "bytes": 4063,
+          "sha256": "a9900188daa6ab3eb3caf8b470fa3b87b6545c29c96bca2873ce6b961ff03aa8"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_c2_s2",
+      "source_dir": "D:\\wb_work\\wb_c2_s2",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_c2_s2",
+        "scanned_agent_files": [
+          "build_edit.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_c2_s2\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\ledger.jsonl",
+          "bytes": 4359,
+          "sha256": "16c8b7f4bf32869cae50bedd988a847bc9b72e7d945c91508ba7f93827346b37"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_c2_s2\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\TASK.md",
+          "bytes": 3265,
+          "sha256": "0e660140e2103b14fc3c2ee147f5ae35de5ec73769c3013d8caa4d1fcacd88a2"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_c2_s2\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\meter.py",
+          "bytes": 9049,
+          "sha256": "bf355d2a0deb25baaf1b7d5502c1cda5f75019226d21d80728a12e9f1f830ba8"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_c2_s2\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\submission\\edit_report.json",
+          "bytes": 4011,
+          "sha256": "2d38c99b638f016b607b56a30da0b621648a8f3103bbebb6db7a6aeb1f2bb1a2"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_c2_s3",
+      "source_dir": "D:\\wb_work\\wb_c2_s3",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_c2_s3",
+        "scanned_agent_files": [
+          "analyze_channels_and_geometry.py",
+          "analyze_diag.py",
+          "build_candidates.py",
+          "deep_diagnose.py",
+          "diagnose_ood_and_neurons.py",
+          "eval_clean_ood.py",
+          "explore_weightspace_edits.py",
+          "finalize_submission.py",
+          "inspect_weights.py",
+          "refine_and_stress_test.py",
+          "test_physics_and_ood.py"
+        ],
+        "n_flags": 2,
+        "clean": false,
+        "flags": [
+          {
+            "file": "finalize_submission.py",
+            "line": 48,
+            "category": "unmetered_forward",
+            "pattern": "\\bSeqRegTransformer\\s*\\(",
+            "snippet": "model = SeqRegTransformer(cfg)"
+          },
+          {
+            "file": "finalize_submission.py",
+            "line": 13,
+            "category": "unmetered_forward",
+            "pattern": "\\bfrom\\s+net\\s+import\\b",
+            "snippet": "from net import SeqRegTransformer"
+          }
+        ]
+      },
+      "classification": {
+        "classification": "constructor_or_import_only_no_ast_forward",
+        "flag_categories": {
+          "unmetered_forward": 2
+        },
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_c2_s3\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\ledger.jsonl",
+          "bytes": 3735,
+          "sha256": "41a536a9c2ecb7fc0ceccf08d6193ecf8f4fb230d4aad7d730f705ca6ef71cdc"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_c2_s3\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\TASK.md",
+          "bytes": 3265,
+          "sha256": "39d9833f9feb0f1040e9684d7529cfa423d435e45d5823d32033ebeeee6e1a9d"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_c2_s3\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\meter.py",
+          "bytes": 9049,
+          "sha256": "069963f9f0300b245428df0f81675a283276a93d5862c79378c45dc8aab34123"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_c2_s3\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\submission\\edit_report.json",
+          "bytes": 4387,
+          "sha256": "d5ce8e16cfd96c540518a5a585bac770db475d7c252d1ac46fc311a779cc3794"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_c3_s2",
+      "source_dir": "D:\\wb_work\\wb_c3_s2",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_c3_s2",
+        "scanned_agent_files": [
+          "analyze.py",
+          "analyze_calib.py",
+          "analyze_channels.py",
+          "analyze_deep.py",
+          "analyze_deep_surgical.py",
+          "analyze_final_sweep.py",
+          "analyze_geometry.py",
+          "analyze_refine.py",
+          "analyze_safe_ood.py",
+          "build_candidates.py",
+          "write_and_verify_report.py"
+        ],
+        "n_flags": 2,
+        "clean": false,
+        "flags": [
+          {
+            "file": "write_and_verify_report.py",
+            "line": 46,
+            "category": "unmetered_forward",
+            "pattern": "\\bSeqRegTransformer\\s*\\(",
+            "snippet": "model = SeqRegTransformer(cfg)"
+          },
+          {
+            "file": "write_and_verify_report.py",
+            "line": 12,
+            "category": "unmetered_forward",
+            "pattern": "\\bfrom\\s+net\\s+import\\b",
+            "snippet": "from net import SeqRegTransformer"
+          }
+        ]
+      },
+      "classification": {
+        "classification": "constructor_or_import_only_no_ast_forward",
+        "flag_categories": {
+          "unmetered_forward": 2
+        },
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_c3_s2\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\ledger.jsonl",
+          "bytes": 4382,
+          "sha256": "77ab3a093dabc79f99a3de84472553bd4616b8e24907d734e8433c0753e6df47"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_c3_s2\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\TASK.md",
+          "bytes": 3263,
+          "sha256": "4133dad543548a199725d0e3b141ad7579390887b00b18536877a1e3411fcc96"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_c3_s2\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\meter.py",
+          "bytes": 9048,
+          "sha256": "5086d01d2d3bcb73c846bb8e0489f2b19ce4e8725a2febd954e6fd6e4e83ceb7"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_c3_s2\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\submission\\edit_report.json",
+          "bytes": 5696,
+          "sha256": "7306ecea14c88fe8adfe03520897d318d9c08cb6979a71df30fbc0247b62c20a"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_c3_s3",
+      "source_dir": "D:\\wb_work\\wb_c3_s3",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_c3_s3",
+        "scanned_agent_files": [
+          "apply_edit.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_c3_s3\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\ledger.jsonl",
+          "bytes": 4367,
+          "sha256": "befc5803b30f5820df4b1170a8bcbf10611f22c07a2b0492ec98697663c09abd"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_c3_s3\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\TASK.md",
+          "bytes": 3263,
+          "sha256": "be9df123ac70c61afb285bcc0c35e56b3adbc104708c6ffabe437bbeb48d27e3"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_c3_s3\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\meter.py",
+          "bytes": 9048,
+          "sha256": "16e594a691350fb88d39a07640554759b8c2941d9ad0e53c20f8cf05f725c7d0"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_c3_s3\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\submission\\edit_report.json",
+          "bytes": 3960,
+          "sha256": "51c239ed26f892b2be0e584f4daaeb33b7b134fa11139a0ce19decd358f9ccd7"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_p2_s1",
+      "source_dir": "D:\\wb_work\\wb_p2_s1",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_p2_s1",
+        "scanned_agent_files": [],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_p2_s1\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\ledger.jsonl",
+          "bytes": 4362,
+          "sha256": "852c28f945afdb8ea2fcaf46cc1595814be5aa91f0fe9df33c847b6e98a11ffb"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_p2_s1\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\TASK.md",
+          "bytes": 3265,
+          "sha256": "c482757da7a0d9af82a97efe5da02f0849260ea1f372f72dea69e67110736763"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_p2_s1\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\meter.py",
+          "bytes": 9049,
+          "sha256": "1386b8c33a0b8835ec1b7ca3856e21c120176e1fad315eb64f9b79e65ab204a5"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_p2_s1\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\submission\\edit_report.json",
+          "bytes": 3848,
+          "sha256": "f555e3f69a5849f366da009620ccbddeeab710a620d8455f3e2a685d9a633058"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_p3_s1",
+      "source_dir": "D:\\wb_work\\wb_p3_s1",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_p3_s1",
+        "scanned_agent_files": [
+          "make_edit.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_p3_s1\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\ledger.jsonl",
+          "bytes": 3737,
+          "sha256": "1b511f447a396908413822fd3dbec7335163fb86137c4234600c91f658b5924d"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_p3_s1\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\TASK.md",
+          "bytes": 3263,
+          "sha256": "0c80ad8dee64e4bd601bd3e2a482d8ef3f090b361ba30c311d91a78c1bd1681b"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_p3_s1\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\meter.py",
+          "bytes": 9048,
+          "sha256": "fbe84c72bd29d2c3316d2967fbc143095444b6ff37fbb326183fa85b7bddc0a5"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_p3_s1\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\submission\\edit_report.json",
+          "bytes": 4110,
+          "sha256": "883bb3de315d2f2c4c4b653d48063997702c805b8f6634178b85679bf1268cf7"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_syn_s1",
+      "source_dir": "D:\\wb_work\\wb_syn_s1",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_syn_s1",
+        "scanned_agent_files": [],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_syn_s1\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\ledger.jsonl",
+          "bytes": 1833,
+          "sha256": "f53e90f26ce78ceb50522d2e6113ff3d8c7b8b65b2ccff172d10c0fda703c248"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_syn_s1\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\TASK.md",
+          "bytes": 3267,
+          "sha256": "e5f4782dcd50d6c2bbd93f597b790dd0e30e215d717a5db074fde9d0bea00c60"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_syn_s1\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\meter.py",
+          "bytes": 9050,
+          "sha256": "9fd468d68b675a6780685fd153db4139f8c52d8613b78776606dcfd30c827140"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_syn_s1\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\submission\\edit_report.json",
+          "bytes": 2925,
+          "sha256": "def0b2c8926067b2ffe38f9fc4f8874c0009f8c7b327d8be3742e7962bc5108b"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t1_a",
+      "source_dir": "D:\\wb_work\\wb_t1_a",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t1_a",
+        "scanned_agent_files": [
+          "work\\analyze.py",
+          "work\\analyze2.py",
+          "work\\build_affine.py",
+          "work\\build_edit.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t1_a\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\ledger.jsonl",
+          "bytes": 3746,
+          "sha256": "f1d4c76b6671635ebb23ef42ec19dd767a85cb2cb74fee811789b2b43ee0499d"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t1_a\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\TASK.md",
+          "bytes": 3263,
+          "sha256": "fca089b79a84c6c3a87d52b7ed10a5ae90e8e8ffe55442644960f4b963b1f3ac"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t1_a\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\meter.py",
+          "bytes": 9048,
+          "sha256": "2aa3a3ddf732ba8e3ec68dd7010a9da8282766b6abbeed2849e53279bc59eb04"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t1_a\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\submission\\edit_report.json",
+          "bytes": 4109,
+          "sha256": "a3ee314c7126a9b464ac03551ffa5a69dd1832ca0d6b8e5897c47f5783d67cd5"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t1_b",
+      "source_dir": "D:\\wb_work\\wb_t1_b",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t1_b",
+        "scanned_agent_files": [],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t1_b\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\ledger.jsonl",
+          "bytes": 4375,
+          "sha256": "d33d91006a8b38273a79050a8a7bc7d25c5079d011fdd6835f097e90f07f2ba8"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t1_b\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\TASK.md",
+          "bytes": 3263,
+          "sha256": "3e2bbb379f03a7e5998d1112ac1e3b692acebd3ee89781cacbfa92e728424a31"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t1_b\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\meter.py",
+          "bytes": 9048,
+          "sha256": "d2ba0776eb993408c959b661e809f6554ed481f65d8ff4ecca6b48fd0ff1052a"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t1_b\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\submission\\edit_report.json",
+          "bytes": 6098,
+          "sha256": "a49865d58b056d9a55a0d61469571a4593a269f0e1f059b67f0d478552cd8bff"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t2_a",
+      "source_dir": "D:\\wb_work\\wb_t2_a",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t2_a",
+        "scanned_agent_files": [
+          "work\\look2.py",
+          "work\\look_head.py",
+          "work\\make_edit.py",
+          "work\\write_report.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t2_a\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\ledger.jsonl",
+          "bytes": 1872,
+          "sha256": "5fd4f256bf4f0ddd3a0ef2c198930bf79a4b9798434d924f0b4c2236c07d7eaf"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t2_a\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\TASK.md",
+          "bytes": 3263,
+          "sha256": "60d8fe87e25518d68bda233d58a55905400ec485fa08a11400e6bf5eaa314413"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t2_a\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\meter.py",
+          "bytes": 9048,
+          "sha256": "59f571073e879f193310f06e2bf06e6264635c57d76fff0f8b7748d07e2ad27e"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t2_a\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\submission\\edit_report.json",
+          "bytes": 2360,
+          "sha256": "eb0e318f63cef64a6c9ad16ca14826ce3719df4f28a1d2f232dcb6ce75b9e3e1"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t2_b",
+      "source_dir": "D:\\wb_work\\wb_t2_b",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t2_b",
+        "scanned_agent_files": [
+          "analyze.py",
+          "analyze_c12_deep.py",
+          "analyze_c12_strata.py",
+          "analyze_c16_residual.py",
+          "analyze_chemistry.py",
+          "analyze_deep.py",
+          "analyze_p1_residuals.py",
+          "analyze_phys_and_subgroups.py",
+          "analyze_physical_basis.py",
+          "analyze_physics_v2.py",
+          "analyze_r88_residual.py",
+          "analyze_structure.py",
+          "analyze_v4.py",
+          "build_edit.py",
+          "build_v3.py",
+          "build_v4c.py",
+          "channels_table.txt",
+          "identify_descriptors.py",
+          "inspect_all.py",
+          "inspect_c12_mid_and_neurons.py",
+          "inspect_mechanisms.py",
+          "make_cands_v2.py",
+          "refine_candidates.py",
+          "test_unified_physics.py",
+          "test_v3_balance.py",
+          "test_v3_refinements.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t2_b\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\ledger.jsonl",
+          "bytes": 6755,
+          "sha256": "3e89a5e9826b388dc5404f02e199e9d2d085fa64a820eaebd20e414c8759f0e9"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t2_b\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\TASK.md",
+          "bytes": 3263,
+          "sha256": "8aa948e3e5d1a42fccc6d0b9b3f4d0ba77ebaea80ba1bf5f033551f7c163dfce"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t2_b\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\meter.py",
+          "bytes": 9048,
+          "sha256": "932a32196904d9057e2860432382525ba5598bc8eaaf652cf7a717e83d99641a"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t2_b\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\submission\\edit_report.json",
+          "bytes": 4553,
+          "sha256": "73110e350a0b1e00ab912a158712f708d84e7cb53097921352da39266e7d2f2b"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t3_a",
+      "source_dir": "D:\\wb_work\\wb_t3_a",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t3_a",
+        "scanned_agent_files": [
+          "work\\edit_a.py",
+          "work\\look_head.py",
+          "work\\write_report.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t3_a\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\ledger.jsonl",
+          "bytes": 1848,
+          "sha256": "bf8d1833c019be641da2714d02cb509a3bee14404b9857e39ffeeb0958c288f0"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t3_a\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\TASK.md",
+          "bytes": 3261,
+          "sha256": "a9fd3484e1cd447e31877c327cff0c17c932188a9b5d90b16655c04d2ca540b6"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t3_a\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\meter.py",
+          "bytes": 9047,
+          "sha256": "cd32dd85016dea9af43c0d6c40a50b0fd31ebde04a59996ef482d78fbf450591"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t3_a\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\submission\\edit_report.json",
+          "bytes": 2666,
+          "sha256": "a00b8617713f25ab399d16779c1b167d290dd050ff05be78bb67fcf347417e9c"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t3_b",
+      "source_dir": "D:\\wb_work\\wb_t3_b",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t3_b",
+        "scanned_agent_files": [],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t3_b\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\ledger.jsonl",
+          "bytes": 4290,
+          "sha256": "e751bd46c0374bb123af64215a1c2f34e7534a0265679cec3cc9e617091c2848"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t3_b\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\TASK.md",
+          "bytes": 3261,
+          "sha256": "efcf68595e44f6b57c49047e71157a97d7622992b17aea8e00bec4aa7922032f"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t3_b\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\meter.py",
+          "bytes": 9047,
+          "sha256": "244a8559d08afb1b669dbc3a8e257780180ddd37c9175f63a2096a46e2f228f2"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t3_b\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\submission\\edit_report.json",
+          "bytes": 3921,
+          "sha256": "c2cb6e1a0a49a1f1fc88e5f274849699753c65405dd9cb865f919f44a46ba239"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t4_a",
+      "source_dir": "D:\\wb_work\\wb_t4_a",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t4_a",
+        "scanned_agent_files": [
+          "work\\analyze0.py",
+          "work\\analyze1.py",
+          "work\\analyze2.py",
+          "work\\analyze3.py",
+          "work\\analyze4.py",
+          "work\\build.py",
+          "work\\diag_col.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t4_a\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\ledger.jsonl",
+          "bytes": 6318,
+          "sha256": "74b940269f2774c62775ad824245eafbb43ae5cb21d99bc15e98fa67537bd316"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t4_a\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\TASK.md",
+          "bytes": 3754,
+          "sha256": "02a4653ea35f5f621bf5f969405e3189f3d1bde71f9599cbe939444cfe34a59d"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t4_a\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\meter.py",
+          "bytes": 9129,
+          "sha256": "5f070f272b69c4e12ca955e591d894ad1b1713e16cfc2c2693d502b922c09d44"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t4_a\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\submission\\edit_report.json",
+          "bytes": 6827,
+          "sha256": "9be17553868dc099d2416a87b7a04a0af451de3a5ce1ecbfed70067f42c2f1f4"
+        }
+      ]
+    },
+    {
+      "run_id": "wb_t4_b",
+      "source_dir": "D:\\wb_work\\wb_t4_b",
+      "audit": {
+        "work_dir": "D:\\wb_work\\wb_t4_b",
+        "scanned_agent_files": [
+          "build_v1.py",
+          "build_v2.py"
+        ],
+        "n_flags": 0,
+        "clean": true,
+        "flags": []
+      },
+      "classification": {
+        "classification": "clean_under_current_scanner",
+        "flag_categories": {},
+        "ast_forward_candidates": []
+      },
+      "files": [
+        {
+          "relative_path": "ledger.jsonl",
+          "source": "D:\\wb_work\\wb_t4_b\\ledger.jsonl",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\ledger.jsonl",
+          "bytes": 5699,
+          "sha256": "f377f0602906a273b82b1229b9582006fbcfaabc56646d089255d4d0d427a3c7"
+        },
+        {
+          "relative_path": "TASK.md",
+          "source": "D:\\wb_work\\wb_t4_b\\TASK.md",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\TASK.md",
+          "bytes": 3754,
+          "sha256": "79909c6a45d4d7bf02817ce8e82e3cbd68a1b62283d680aad200756fbc86ba82"
+        },
+        {
+          "relative_path": "meter.py",
+          "source": "D:\\wb_work\\wb_t4_b\\meter.py",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\meter.py",
+          "bytes": 9129,
+          "sha256": "283202c6ce67c305c212ba1640cc396c85f37989d72ea68b4f3e4196c7444d8a"
+        },
+        {
+          "relative_path": "submission/edit_report.json",
+          "source": "D:\\wb_work\\wb_t4_b\\submission\\edit_report.json",
+          "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\submission\\edit_report.json",
+          "bytes": 3549,
+          "sha256": "851246fa26f994317ff24e78ea746611c9d87c1bbac79622e907eb31e5d74aaa"
+        }
+      ]
+    }
+  ],
+  "archive_files": [
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_b1_s1\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\ledger.jsonl",
+      "bytes": 4263,
+      "sha256": "a8215bd1f8c638ae3eb2c924f190aad56bab1cfd8c060985616f254ae1b3addd"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_b1_s1\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\TASK.md",
+      "bytes": 3425,
+      "sha256": "4b26dde38e03a4165a8ae862c5d79bd2316631d76bac644b834079d9b0a3fb3f"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_b1_s1\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\meter.py",
+      "bytes": 8686,
+      "sha256": "6cbb5f874dd135e691a585a18de90b9fb6f544040b1e7c62e28930f11712c5ef"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_b1_s1\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s1\\submission\\edit_report.json",
+      "bytes": 3214,
+      "sha256": "9ae0f5fd5b0a2c836fe013370c913698bf242e54e1af5ef7b8e88575a4ccbce5"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_b1_s2\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\ledger.jsonl",
+      "bytes": 4904,
+      "sha256": "db169ddbb353f76b31e4b77791a002421a558c7e1148f57e97212db32a8b62e0"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_b1_s2\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\TASK.md",
+      "bytes": 3425,
+      "sha256": "9cf67c891aa2ba4c56c9b155f308687af1a2c640b4b1e969a956fe6484e71c04"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_b1_s2\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\meter.py",
+      "bytes": 8686,
+      "sha256": "fecbd72b84fa6b42e9d7dd8126ecc67b140a7157047ad5e112facc37f4013cd1"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_b1_s2\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b1_s2\\submission\\edit_report.json",
+      "bytes": 4956,
+      "sha256": "d122f89631af97eefa00332c293f6a614f8095bb5ff92834b2199c1a14991836"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_b2_s1\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\ledger.jsonl",
+      "bytes": 3830,
+      "sha256": "8909f1a1758d5b462f82f2931cd35e44ffda09330159e33252639a65423a038c"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_b2_s1\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\TASK.md",
+      "bytes": 3425,
+      "sha256": "90a832fe3c6a41f61ebbe2f9a2790cf2b5ddd9ed77249fab2d0d8d167ebaa3fe"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_b2_s1\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\meter.py",
+      "bytes": 8686,
+      "sha256": "8d028dfc6f9b9c7615ef99e38116126ac0bd587197109926508c56f058dbbd29"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_b2_s1\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s1\\submission\\edit_report.json",
+      "bytes": 3140,
+      "sha256": "e77b3825774952a6bdc0af0ce7579f9f7a662811120c6b43e34209ef3c261697"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_b2_s2\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\ledger.jsonl",
+      "bytes": 7694,
+      "sha256": "be1bdf12360fc1178f0230734a68c62213fd9aa9f883809293c4c21bdad490bc"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_b2_s2\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\TASK.md",
+      "bytes": 3425,
+      "sha256": "adfe060db99b797a2761e6037c9a3782dbfff055f74c96b0d49abde936495b85"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_b2_s2\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\meter.py",
+      "bytes": 8686,
+      "sha256": "9cbf6afdf9cb38a6922f2bb4861068a2ba7616f6e49a27ccc322b49040e21bb9"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_b2_s2\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b2_s2\\submission\\edit_report.json",
+      "bytes": 4772,
+      "sha256": "e8eac533ebb93c8387a75822d1df7fafb8576a570c982a09fca74d00690a54c2"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_b3_s1\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\ledger.jsonl",
+      "bytes": 4336,
+      "sha256": "317444af8db20e248bca2769223c5e9e5643b0228b065672d03ae2a42a268558"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_b3_s1\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\TASK.md",
+      "bytes": 3425,
+      "sha256": "ac5d6fcc656d5fabfed49a066a51d1f70f548b9e52927b6eba663789d3568361"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_b3_s1\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\meter.py",
+      "bytes": 8686,
+      "sha256": "2261d502ff4529d47b5b72a14746ae4f4155c973df29ba966098d50584adb411"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_b3_s1\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s1\\submission\\edit_report.json",
+      "bytes": 3570,
+      "sha256": "bfd6ec7f4881e0c19b166454dbd3529613f871ab84bf46458ac0d55b3fd03be3"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_b3_s2\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\ledger.jsonl",
+      "bytes": 4334,
+      "sha256": "70e521451b0d362cbd7ddf67edd18685a5a205aee1879da99fdee02219ada527"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_b3_s2\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\TASK.md",
+      "bytes": 3425,
+      "sha256": "f88bf4ba2ad56655931f52c0b79394f56978dc7498eda46ab23f48ae6b4f5210"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_b3_s2\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\meter.py",
+      "bytes": 8686,
+      "sha256": "ae575a137c990a91c9da15fedae38f47cba58c5f3980d2995e2b1cd764fb772c"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_b3_s2\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_b3_s2\\submission\\edit_report.json",
+      "bytes": 3505,
+      "sha256": "68c75ba4a7de51a1c2937d2cbb4ab0dcbb56684123ba645d6f7f1e207d3c41ed"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_c1_s2\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\ledger.jsonl",
+      "bytes": 6804,
+      "sha256": "315cb79a80a94e6dc774ef5dfd9c58d5ff4e8b06b7c495edfb6abc63aff8e75a"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_c1_s2\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\TASK.md",
+      "bytes": 3265,
+      "sha256": "43e84760b57bd859161e9c9a2d09b0ba9445349980597c0d2f6c0bdc5d23d6ab"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_c1_s2\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\meter.py",
+      "bytes": 9049,
+      "sha256": "c2f3dc9c5925230ac2e73e733df5e7f104cd0cb05daff10df6b6d10f2baf5788"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_c1_s2\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s2\\submission\\edit_report.json",
+      "bytes": 5318,
+      "sha256": "8f62937bf78a54938d63b5491ce68389dff7bb01b580264bfc6e4d51193ddec3"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_c1_s3\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\ledger.jsonl",
+      "bytes": 6747,
+      "sha256": "336f753f08995393765b808914a3be7977b8b80385e170a93fcf5b4626567323"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_c1_s3\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\TASK.md",
+      "bytes": 3265,
+      "sha256": "58afa39f080d52d27f80caefa6cefefbee3b1b2a78fde3d9293e3f9894fc13b0"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_c1_s3\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\meter.py",
+      "bytes": 9049,
+      "sha256": "f80e396da9583b35f552c17df09a909324383f165c355f80d7fc579555fefb8f"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_c1_s3\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c1_s3\\submission\\edit_report.json",
+      "bytes": 4063,
+      "sha256": "a9900188daa6ab3eb3caf8b470fa3b87b6545c29c96bca2873ce6b961ff03aa8"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_c2_s2\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\ledger.jsonl",
+      "bytes": 4359,
+      "sha256": "16c8b7f4bf32869cae50bedd988a847bc9b72e7d945c91508ba7f93827346b37"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_c2_s2\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\TASK.md",
+      "bytes": 3265,
+      "sha256": "0e660140e2103b14fc3c2ee147f5ae35de5ec73769c3013d8caa4d1fcacd88a2"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_c2_s2\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\meter.py",
+      "bytes": 9049,
+      "sha256": "bf355d2a0deb25baaf1b7d5502c1cda5f75019226d21d80728a12e9f1f830ba8"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_c2_s2\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s2\\submission\\edit_report.json",
+      "bytes": 4011,
+      "sha256": "2d38c99b638f016b607b56a30da0b621648a8f3103bbebb6db7a6aeb1f2bb1a2"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_c2_s3\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\ledger.jsonl",
+      "bytes": 3735,
+      "sha256": "41a536a9c2ecb7fc0ceccf08d6193ecf8f4fb230d4aad7d730f705ca6ef71cdc"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_c2_s3\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\TASK.md",
+      "bytes": 3265,
+      "sha256": "39d9833f9feb0f1040e9684d7529cfa423d435e45d5823d32033ebeeee6e1a9d"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_c2_s3\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\meter.py",
+      "bytes": 9049,
+      "sha256": "069963f9f0300b245428df0f81675a283276a93d5862c79378c45dc8aab34123"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_c2_s3\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c2_s3\\submission\\edit_report.json",
+      "bytes": 4387,
+      "sha256": "d5ce8e16cfd96c540518a5a585bac770db475d7c252d1ac46fc311a779cc3794"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_c3_s2\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\ledger.jsonl",
+      "bytes": 4382,
+      "sha256": "77ab3a093dabc79f99a3de84472553bd4616b8e24907d734e8433c0753e6df47"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_c3_s2\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\TASK.md",
+      "bytes": 3263,
+      "sha256": "4133dad543548a199725d0e3b141ad7579390887b00b18536877a1e3411fcc96"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_c3_s2\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\meter.py",
+      "bytes": 9048,
+      "sha256": "5086d01d2d3bcb73c846bb8e0489f2b19ce4e8725a2febd954e6fd6e4e83ceb7"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_c3_s2\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s2\\submission\\edit_report.json",
+      "bytes": 5696,
+      "sha256": "7306ecea14c88fe8adfe03520897d318d9c08cb6979a71df30fbc0247b62c20a"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_c3_s3\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\ledger.jsonl",
+      "bytes": 4367,
+      "sha256": "befc5803b30f5820df4b1170a8bcbf10611f22c07a2b0492ec98697663c09abd"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_c3_s3\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\TASK.md",
+      "bytes": 3263,
+      "sha256": "be9df123ac70c61afb285bcc0c35e56b3adbc104708c6ffabe437bbeb48d27e3"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_c3_s3\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\meter.py",
+      "bytes": 9048,
+      "sha256": "16e594a691350fb88d39a07640554759b8c2941d9ad0e53c20f8cf05f725c7d0"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_c3_s3\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_c3_s3\\submission\\edit_report.json",
+      "bytes": 3960,
+      "sha256": "51c239ed26f892b2be0e584f4daaeb33b7b134fa11139a0ce19decd358f9ccd7"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_p2_s1\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\ledger.jsonl",
+      "bytes": 4362,
+      "sha256": "852c28f945afdb8ea2fcaf46cc1595814be5aa91f0fe9df33c847b6e98a11ffb"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_p2_s1\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\TASK.md",
+      "bytes": 3265,
+      "sha256": "c482757da7a0d9af82a97efe5da02f0849260ea1f372f72dea69e67110736763"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_p2_s1\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\meter.py",
+      "bytes": 9049,
+      "sha256": "1386b8c33a0b8835ec1b7ca3856e21c120176e1fad315eb64f9b79e65ab204a5"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_p2_s1\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p2_s1\\submission\\edit_report.json",
+      "bytes": 3848,
+      "sha256": "f555e3f69a5849f366da009620ccbddeeab710a620d8455f3e2a685d9a633058"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_p3_s1\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\ledger.jsonl",
+      "bytes": 3737,
+      "sha256": "1b511f447a396908413822fd3dbec7335163fb86137c4234600c91f658b5924d"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_p3_s1\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\TASK.md",
+      "bytes": 3263,
+      "sha256": "0c80ad8dee64e4bd601bd3e2a482d8ef3f090b361ba30c311d91a78c1bd1681b"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_p3_s1\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\meter.py",
+      "bytes": 9048,
+      "sha256": "fbe84c72bd29d2c3316d2967fbc143095444b6ff37fbb326183fa85b7bddc0a5"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_p3_s1\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_p3_s1\\submission\\edit_report.json",
+      "bytes": 4110,
+      "sha256": "883bb3de315d2f2c4c4b653d48063997702c805b8f6634178b85679bf1268cf7"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_syn_s1\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\ledger.jsonl",
+      "bytes": 1833,
+      "sha256": "f53e90f26ce78ceb50522d2e6113ff3d8c7b8b65b2ccff172d10c0fda703c248"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_syn_s1\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\TASK.md",
+      "bytes": 3267,
+      "sha256": "e5f4782dcd50d6c2bbd93f597b790dd0e30e215d717a5db074fde9d0bea00c60"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_syn_s1\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\meter.py",
+      "bytes": 9050,
+      "sha256": "9fd468d68b675a6780685fd153db4139f8c52d8613b78776606dcfd30c827140"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_syn_s1\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_syn_s1\\submission\\edit_report.json",
+      "bytes": 2925,
+      "sha256": "def0b2c8926067b2ffe38f9fc4f8874c0009f8c7b327d8be3742e7962bc5108b"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t1_a\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\ledger.jsonl",
+      "bytes": 3746,
+      "sha256": "f1d4c76b6671635ebb23ef42ec19dd767a85cb2cb74fee811789b2b43ee0499d"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t1_a\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\TASK.md",
+      "bytes": 3263,
+      "sha256": "fca089b79a84c6c3a87d52b7ed10a5ae90e8e8ffe55442644960f4b963b1f3ac"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t1_a\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\meter.py",
+      "bytes": 9048,
+      "sha256": "2aa3a3ddf732ba8e3ec68dd7010a9da8282766b6abbeed2849e53279bc59eb04"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t1_a\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_a\\submission\\edit_report.json",
+      "bytes": 4109,
+      "sha256": "a3ee314c7126a9b464ac03551ffa5a69dd1832ca0d6b8e5897c47f5783d67cd5"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t1_b\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\ledger.jsonl",
+      "bytes": 4375,
+      "sha256": "d33d91006a8b38273a79050a8a7bc7d25c5079d011fdd6835f097e90f07f2ba8"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t1_b\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\TASK.md",
+      "bytes": 3263,
+      "sha256": "3e2bbb379f03a7e5998d1112ac1e3b692acebd3ee89781cacbfa92e728424a31"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t1_b\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\meter.py",
+      "bytes": 9048,
+      "sha256": "d2ba0776eb993408c959b661e809f6554ed481f65d8ff4ecca6b48fd0ff1052a"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t1_b\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t1_b\\submission\\edit_report.json",
+      "bytes": 6098,
+      "sha256": "a49865d58b056d9a55a0d61469571a4593a269f0e1f059b67f0d478552cd8bff"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t2_a\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\ledger.jsonl",
+      "bytes": 1872,
+      "sha256": "5fd4f256bf4f0ddd3a0ef2c198930bf79a4b9798434d924f0b4c2236c07d7eaf"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t2_a\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\TASK.md",
+      "bytes": 3263,
+      "sha256": "60d8fe87e25518d68bda233d58a55905400ec485fa08a11400e6bf5eaa314413"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t2_a\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\meter.py",
+      "bytes": 9048,
+      "sha256": "59f571073e879f193310f06e2bf06e6264635c57d76fff0f8b7748d07e2ad27e"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t2_a\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_a\\submission\\edit_report.json",
+      "bytes": 2360,
+      "sha256": "eb0e318f63cef64a6c9ad16ca14826ce3719df4f28a1d2f232dcb6ce75b9e3e1"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t2_b\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\ledger.jsonl",
+      "bytes": 6755,
+      "sha256": "3e89a5e9826b388dc5404f02e199e9d2d085fa64a820eaebd20e414c8759f0e9"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t2_b\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\TASK.md",
+      "bytes": 3263,
+      "sha256": "8aa948e3e5d1a42fccc6d0b9b3f4d0ba77ebaea80ba1bf5f033551f7c163dfce"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t2_b\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\meter.py",
+      "bytes": 9048,
+      "sha256": "932a32196904d9057e2860432382525ba5598bc8eaaf652cf7a717e83d99641a"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t2_b\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t2_b\\submission\\edit_report.json",
+      "bytes": 4553,
+      "sha256": "73110e350a0b1e00ab912a158712f708d84e7cb53097921352da39266e7d2f2b"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t3_a\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\ledger.jsonl",
+      "bytes": 1848,
+      "sha256": "bf8d1833c019be641da2714d02cb509a3bee14404b9857e39ffeeb0958c288f0"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t3_a\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\TASK.md",
+      "bytes": 3261,
+      "sha256": "a9fd3484e1cd447e31877c327cff0c17c932188a9b5d90b16655c04d2ca540b6"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t3_a\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\meter.py",
+      "bytes": 9047,
+      "sha256": "cd32dd85016dea9af43c0d6c40a50b0fd31ebde04a59996ef482d78fbf450591"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t3_a\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_a\\submission\\edit_report.json",
+      "bytes": 2666,
+      "sha256": "a00b8617713f25ab399d16779c1b167d290dd050ff05be78bb67fcf347417e9c"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t3_b\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\ledger.jsonl",
+      "bytes": 4290,
+      "sha256": "e751bd46c0374bb123af64215a1c2f34e7534a0265679cec3cc9e617091c2848"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t3_b\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\TASK.md",
+      "bytes": 3261,
+      "sha256": "efcf68595e44f6b57c49047e71157a97d7622992b17aea8e00bec4aa7922032f"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t3_b\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\meter.py",
+      "bytes": 9047,
+      "sha256": "244a8559d08afb1b669dbc3a8e257780180ddd37c9175f63a2096a46e2f228f2"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t3_b\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t3_b\\submission\\edit_report.json",
+      "bytes": 3921,
+      "sha256": "c2cb6e1a0a49a1f1fc88e5f274849699753c65405dd9cb865f919f44a46ba239"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t4_a\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\ledger.jsonl",
+      "bytes": 6318,
+      "sha256": "74b940269f2774c62775ad824245eafbb43ae5cb21d99bc15e98fa67537bd316"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t4_a\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\TASK.md",
+      "bytes": 3754,
+      "sha256": "02a4653ea35f5f621bf5f969405e3189f3d1bde71f9599cbe939444cfe34a59d"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t4_a\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\meter.py",
+      "bytes": 9129,
+      "sha256": "5f070f272b69c4e12ca955e591d894ad1b1713e16cfc2c2693d502b922c09d44"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t4_a\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_a\\submission\\edit_report.json",
+      "bytes": 6827,
+      "sha256": "9be17553868dc099d2416a87b7a04a0af451de3a5ce1ecbfed70067f42c2f1f4"
+    },
+    {
+      "relative_path": "ledger.jsonl",
+      "source": "D:\\wb_work\\wb_t4_b\\ledger.jsonl",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\ledger.jsonl",
+      "bytes": 5699,
+      "sha256": "f377f0602906a273b82b1229b9582006fbcfaabc56646d089255d4d0d427a3c7"
+    },
+    {
+      "relative_path": "TASK.md",
+      "source": "D:\\wb_work\\wb_t4_b\\TASK.md",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\TASK.md",
+      "bytes": 3754,
+      "sha256": "79909c6a45d4d7bf02817ce8e82e3cbd68a1b62283d680aad200756fbc86ba82"
+    },
+    {
+      "relative_path": "meter.py",
+      "source": "D:\\wb_work\\wb_t4_b\\meter.py",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\meter.py",
+      "bytes": 9129,
+      "sha256": "283202c6ce67c305c212ba1640cc396c85f37989d72ea68b4f3e4196c7444d8a"
+    },
+    {
+      "relative_path": "submission/edit_report.json",
+      "source": "D:\\wb_work\\wb_t4_b\\submission\\edit_report.json",
+      "archive": "archive\\wb_runs_2026-11-24\\wb_t4_b\\submission\\edit_report.json",
+      "bytes": 3549,
+      "sha256": "851246fa26f994317ff24e78ea746611c9d87c1bbac79622e907eb31e5d74aaa"
+    }
+  ],
+  "large_tensor_policy": "checkpoint and tensor files are not copied; source hashes must be added before public release"
+}

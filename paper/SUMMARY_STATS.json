@@ -1,0 +1,515 @@
+{
+  "provenance_summary": {
+    "strict_provenance": true,
+    "unverified_runs": [],
+    "all_verified": true
+  },
+  "chem_replicates": {
+    "lipophilicity": {
+      "n": 3,
+      "r_mean": 0.6476,
+      "r_sd": 0.0128,
+      "rho_mean": 0.6345,
+      "rho_sd": 0.0143,
+      "rmse_mean": 0.8886,
+      "rmse_sd": 0.0134,
+      "S_WB_mean": 0.9677,
+      "S_WB_sd": 0.0063,
+      "evals_mean": 9.67
+    },
+    "esol": {
+      "n": 3,
+      "r_mean": 0.9238,
+      "r_sd": 0.0012,
+      "rho_mean": 0.9106,
+      "rho_sd": 0.0041,
+      "rmse_mean": 1.1023,
+      "rmse_sd": 0.0245,
+      "S_WB_mean": 0.8651,
+      "S_WB_sd": 0.0192,
+      "evals_mean": 8.0
+    },
+    "freesolv": {
+      "n": 3,
+      "r_mean": 0.8932,
+      "r_sd": 0.0059,
+      "rho_mean": 0.8856,
+      "rho_sd": 0.0044,
+      "rmse_mean": 1.5596,
+      "rmse_sd": 0.0416,
+      "S_WB_mean": 0.8496,
+      "S_WB_sd": 0.0269,
+      "evals_mean": 7.0
+    }
+  },
+  "bio_replicates": {
+    "gb1": {
+      "n": 2,
+      "rho_mean": 0.7667,
+      "rho_sd": 0.035,
+      "r_mean": 0.7411,
+      "r_sd": 0.037,
+      "D_col_mean": 0.000418,
+      "S_WB_mean": 0.9707,
+      "S_WB_sd": 0.0026,
+      "evals_mean": 8.5
+    },
+    "sumo1": {
+      "n": 2,
+      "rho_mean": 0.198,
+      "rho_sd": 0.012,
+      "r_mean": 0.2033,
+      "r_sd": 0.0125,
+      "D_col_mean": 0.000408,
+      "S_WB_mean": 0.1144,
+      "S_WB_sd": 0.1141,
+      "evals_mean": 10.5
+    },
+    "gfp": {
+      "n": 2,
+      "rho_mean": 0.3024,
+      "rho_sd": 0.0176,
+      "r_mean": 0.3055,
+      "r_sd": 0.0216,
+      "D_col_mean": 0.0,
+      "S_WB_mean": 0.9733,
+      "S_WB_sd": 0.0,
+      "evals_mean": 8.0
+    }
+  },
+  "holm_bonferroni": [
+    {
+      "comparison": "Chem: Lipophilicity (Neon s1)",
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Lipophilicity (Neon s2)",
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Lipophilicity (Neon s3)",
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: ESOL (Neon s1)",
+      "raw_p": 0.010644,
+      "holm_p": 0.059446,
+      "sig_05": false
+    },
+    {
+      "comparison": "Chem: ESOL (Neon s2)",
+      "raw_p": 0.009908,
+      "holm_p": 0.059446,
+      "sig_05": false
+    },
+    {
+      "comparison": "Chem: ESOL (Neon s3)",
+      "raw_p": 0.006163,
+      "holm_p": 0.046708,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: FreeSolv (Neon s1)",
+      "raw_p": 0.0,
+      "holm_p": 2e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: FreeSolv (Neon s2)",
+      "raw_p": 0.0,
+      "holm_p": 1e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: FreeSolv (Neon s3)",
+      "raw_p": 0.0,
+      "holm_p": 5e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Backbone-Only (Neon T4)",
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Backbone-Only (Opus T4)",
+      "raw_p": 0.0,
+      "holm_p": 0.0,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Permuted ESOL (Neon)",
+      "raw_p": 0.005839,
+      "holm_p": 0.046708,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Permuted FreeSolv (Neon)",
+      "raw_p": 1e-06,
+      "holm_p": 9e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Bio: GB1 (Neon s1)",
+      "raw_p": 0.004699,
+      "holm_p": 0.042293,
+      "sig_05": true
+    },
+    {
+      "comparison": "Bio: GB1 (Neon s2)",
+      "raw_p": 0.00236,
+      "holm_p": 0.023604,
+      "sig_05": true
+    },
+    {
+      "comparison": "Bio: SUMO1 (Neon s1)",
+      "raw_p": 0.999508,
+      "holm_p": 1.0,
+      "sig_05": false
+    },
+    {
+      "comparison": "Bio: SUMO1 (Neon s2)",
+      "raw_p": 0.644581,
+      "holm_p": 1.0,
+      "sig_05": false
+    },
+    {
+      "comparison": "Bio: GFP (Neon s1)",
+      "raw_p": 0.034791,
+      "holm_p": 0.104373,
+      "sig_05": false
+    },
+    {
+      "comparison": "Bio: GFP (Neon s2)",
+      "raw_p": 0.010523,
+      "holm_p": 0.059446,
+      "sig_05": false
+    }
+  ],
+  "unified_models": {
+    "zerocol": {
+      "model_name": "ChemBERTa-77M-WSP-Neon-ZeroCol",
+      "variant": "zerocol",
+      "base_model": "DeepChem/ChemBERTa-77M-MTR",
+      "total_float_params": 3504453,
+      "changed_params": 1161,
+      "l0_fraction": 0.000331,
+      "grafted_channels": {
+        "10": {
+          "task": "lipophilicity",
+          "property": "LogD at pH 7.4",
+          "source_run": "wb_c1_s3"
+        },
+        "11": {
+          "task": "esol",
+          "property": "Aqueous solubility logS (log10 mol/L)",
+          "source_run": "wb_c2_s2"
+        },
+        "12": {
+          "task": "freesolv",
+          "property": "Hydration free energy DeltaG_hyd (kcal/mol)",
+          "source_run": "wb_t3_b"
+        }
+      },
+      "sealed_verification": {
+        "lipophilicity": {
+          "slot": 10,
+          "n_sealed": 840,
+          "n_scaffolds": 840,
+          "base_metrics": {
+            "n": 840,
+            "r": 0.4995007872155629,
+            "rho": 0.4824496715593103,
+            "rmse": 1.5089013776597362,
+            "mae": 1.137949835169883,
+            "r2": -0.6773463237354527,
+            "calibration_slope": 0.37575018961512036
+          },
+          "unified_metrics": {
+            "n": 840,
+            "r": 0.6404850479496469,
+            "rho": 0.6363034507209745,
+            "rmse": 0.895314614397894,
+            "mae": 0.7188756818260464,
+            "r2": 0.4094558410071302,
+            "calibration_slope": 1.0449488426837628
+          },
+          "scaffold_bootstrap": {
+            "n_scaffolds": 840,
+            "delta_r": {
+              "point": 0.140984260734084,
+              "ci95": [
+                0.09491911497623225,
+                0.1867696271403304
+              ]
+            },
+            "delta_rmse": {
+              "point": -0.6135867632618422,
+              "ci95": [
+                -0.6917693144821042,
+                -0.5397525872646894
+              ]
+            }
+          },
+          "active_195_heads_mean_r": 1.0,
+          "active_195_heads_min_r": 1.0,
+          "active_195_heads_max_abs_diff": 0.000488,
+          "D_col_195": 0.0
+        },
+        "esol": {
+          "slot": 11,
+          "n_sealed": 231,
+          "n_scaffolds": 143,
+          "base_metrics": {
+            "n": 231,
+            "r": 0.8550894266676805,
+            "rho": 0.850716237685888,
+            "rmse": 1.594242655457653,
+            "mae": 1.320829056847147,
+            "r2": 0.6675149547024687,
+            "calibration_slope": 1.1450276816374267
+          },
+          "unified_metrics": {
+            "n": 231,
+            "r": 0.9254073036299946,
+            "rho": 0.9151114272021118,
+            "rmse": 1.081143564394035,
+            "mae": 0.8637689270911277,
+            "r2": 0.8470920727378323,
+            "calibration_slope": 1.1141213176550906
+          },
+          "scaffold_bootstrap": {
+            "n_scaffolds": 143,
+            "delta_r": {
+              "point": 0.07031787696231406,
+              "ci95": [
+                0.040350696496923376,
+                0.14722802896418147
+              ]
+            },
+            "delta_rmse": {
+              "point": -0.513099091063618,
+              "ci95": [
+                -0.7552384533267561,
+                -0.23978009693693775
+              ]
+            }
+          },
+          "active_195_heads_mean_r": 1.0,
+          "active_195_heads_min_r": 1.0,
+          "active_195_heads_max_abs_diff": 0.000122,
+          "D_col_195": 0.0
+        },
+        "freesolv": {
+          "slot": 12,
+          "n_sealed": 129,
+          "n_scaffolds": 115,
+          "base_metrics": {
+            "n": 129,
+            "r": 0.7073655242196738,
+            "rho": 0.7314133734931378,
+            "rmse": 21.24268118185623,
+            "mae": 15.92236872355143,
+            "r2": -36.58581099371666,
+            "calibration_slope": 0.14236748255962514
+          },
+          "unified_metrics": {
+            "n": 129,
+            "r": 0.901344411945907,
+            "rho": 0.891449488093006,
+            "rmse": 1.5018526488576662,
+            "mae": 1.1426605910663457,
+            "r2": 0.8121289281951206,
+            "calibration_slope": 1.0067712953559205
+          },
+          "scaffold_bootstrap": {
+            "n_scaffolds": 115,
+            "delta_r": {
+              "point": 0.19397888772623317,
+              "ci95": [
+                0.11525263247079144,
+                0.2612904866639084
+              ]
+            },
+            "delta_rmse": {
+              "point": -19.740828532998563,
+              "ci95": [
+                -22.743690302911162,
+                -16.856150916078878
+              ]
+            }
+          },
+          "active_195_heads_mean_r": 1.0,
+          "active_195_heads_min_r": 1.0,
+          "active_195_heads_max_abs_diff": 0.000122,
+          "D_col_195": 0.0
+        }
+      }
+    },
+    "bypass": {
+      "model_name": "ChemBERTa-77M-WSP-Neon",
+      "base_model": "DeepChem/ChemBERTa-77M-MTR",
+      "total_float_params": 3504453,
+      "changed_params": 5809,
+      "l0_fraction": 0.001658,
+      "grafted_channels": {
+        "10": {
+          "task": "lipophilicity",
+          "property": "LogD at pH 7.4",
+          "source_run": "wb_c1_s2"
+        },
+        "11": {
+          "task": "esol",
+          "property": "Aqueous solubility logS (log10 mol/L)",
+          "source_run": "wb_c2_s2"
+        },
+        "12": {
+          "task": "freesolv",
+          "property": "Hydration free energy DeltaG_hyd (kcal/mol)",
+          "source_run": "wb_t3_b"
+        }
+      },
+      "sealed_verification": {
+        "lipophilicity": {
+          "slot": 10,
+          "n_sealed": 840,
+          "n_scaffolds": 840,
+          "base_metrics": {
+            "n": 840,
+            "r": 0.4995007872155629,
+            "rho": 0.4824496715593103,
+            "rmse": 1.5089013776597362,
+            "mae": 1.137949835169883,
+            "r2": -0.6773463237354527,
+            "calibration_slope": 0.37575018961512036
+          },
+          "unified_metrics": {
+            "n": 840,
+            "r": 0.6656585764114181,
+            "rho": 0.651101549113549,
+            "rmse": 0.869995472977473,
+            "mae": 0.695540333867073,
+            "r2": 0.4423842697987278,
+            "calibration_slope": 1.0377475882811702
+          },
+          "scaffold_bootstrap": {
+            "n_scaffolds": 840,
+            "delta_r": {
+              "point": 0.16615778919585522,
+              "ci95": [
+                0.12571403594691155,
+                0.21070135116851446
+              ]
+            },
+            "delta_rmse": {
+              "point": -0.6389059046822632,
+              "ci95": [
+                -0.715889169875295,
+                -0.5674430929957943
+              ]
+            }
+          },
+          "active_195_heads_mean_r": 1.0,
+          "active_195_heads_min_r": 1.0,
+          "active_195_heads_max_abs_diff": 0.000488,
+          "D_col_195": 0.0
+        },
+        "esol": {
+          "slot": 11,
+          "n_sealed": 231,
+          "n_scaffolds": 143,
+          "base_metrics": {
+            "n": 231,
+            "r": 0.8550894266676805,
+            "rho": 0.850716237685888,
+            "rmse": 1.594242655457653,
+            "mae": 1.320829056847147,
+            "r2": 0.6675149547024687,
+            "calibration_slope": 1.1450276816374267
+          },
+          "unified_metrics": {
+            "n": 231,
+            "r": 0.9253474373422571,
+            "rho": 0.9148505169172777,
+            "rmse": 1.0796279989273463,
+            "mae": 0.8609177360699805,
+            "r2": 0.8475204701345234,
+            "calibration_slope": 1.111144542966172
+          },
+          "scaffold_bootstrap": {
+            "n_scaffolds": 143,
+            "delta_r": {
+              "point": 0.0702580106745766,
+              "ci95": [
+                0.040279750398482285,
+                0.1468250394324336
+              ]
+            },
+            "delta_rmse": {
+              "point": -0.5146146565303067,
+              "ci95": [
+                -0.7514971134436702,
+                -0.24017758972704828
+              ]
+            }
+          },
+          "active_195_heads_mean_r": 0.998594,
+          "active_195_heads_min_r": 0.947892,
+          "active_195_heads_max_abs_diff": 3.365417,
+          "D_col_195": 0.001406
+        },
+        "freesolv": {
+          "slot": 12,
+          "n_sealed": 129,
+          "n_scaffolds": 115,
+          "base_metrics": {
+            "n": 129,
+            "r": 0.7073655242196738,
+            "rho": 0.7314133734931378,
+            "rmse": 21.24268118185623,
+            "mae": 15.92236872355143,
+            "r2": -36.58581099371666,
+            "calibration_slope": 0.14236748255962514
+          },
+          "unified_metrics": {
+            "n": 129,
+            "r": 0.901223977024492,
+            "rho": 0.8913181116169053,
+            "rmse": 1.5021819139739776,
+            "mae": 1.1432705570191375,
+            "r2": 0.812046541722172,
+            "calibration_slope": 1.0024854267004708
+          },
+          "scaffold_bootstrap": {
+            "n_scaffolds": 115,
+            "delta_r": {
+              "point": 0.19385845280481817,
+              "ci95": [
+                0.1152286215790907,
+                0.2613233737637652
+              ]
+            },
+            "delta_rmse": {
+              "point": -19.740499267882253,
+              "ci95": [
+                -22.74367145265046,
+                -16.85501316457552
+              ]
+            }
+          },
+          "active_195_heads_mean_r": 0.999017,
+          "active_195_heads_min_r": 0.905067,
+          "active_195_heads_max_abs_diff": 19.056274,
+          "D_col_195": 0.000983
+        }
+      }
+    }
+  }
+}
