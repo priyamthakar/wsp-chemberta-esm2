@@ -44,22 +44,22 @@ All 19 retained archived Phase-1 Neon runs were executed with SHA-256 hash-chain
 
 ## Table S2. Archived Phase-1 Step-Down Holm–Bonferroni Family-Wise Correction
 
-Two-sided $p$-values were derived conservatively by normal-approximation inversion of paired cluster-bootstrap 95% CI widths (1,000 Bemis–Murcko scaffold draws in chemistry; 1,000 residue-position draws in biology) and adjusted via exact step-down Holm–Bonferroni across the 18 retained Phase-1 Neon comparisons (`paper/SUMMARY_STATS.json`). Primary ESM-2 hypothesis testing in the main manuscript uses the pre-registered 24-split exact paired $t$-tests in Table 6 and Table S6.
+Two-sided $p$-values were derived conservatively by normal-approximation inversion of paired cluster-bootstrap 95% CI widths (1,000 Bemis–Murcko scaffold draws in chemistry; 1,000 residue-position draws in biology) and adjusted via exact step-down Holm–Bonferroni across the 18 retained Phase-1 Neon comparisons (`holm_bonferroni_neon_18` in `paper/SUMMARY_STATS.json`, where full machine-precision inputs are archived). Note that the historical `holm_bonferroni` array in `paper/SUMMARY_STATS.json` includes a 19th non-Neon row (`Chem: Backbone-Only (Opus T4)`, raw $p = 7.23 \times 10^{-10}$); because that row ranks below every finite six-decimal $p$-value, restricting step-down Holm–Bonferroni to the 18 retained Neon comparisons produces identical six-decimal adjusted $p$-values for all 18 rows. Multi-split ESM-2 sensitivity summaries in the main manuscript use the pre-specified 24-split repeated-split paired $t$-tests in Table 6 and Table S6 (`paper/jcim/v3/audit/NEON_MULTISPLIT_PLAN_2026-11-25.md`).
 
 | # | Comparison | Raw Two-Sided $p$ | Holm-Adjusted $p$ | Significant ($\alpha = 0.05$) |
 |---:|---|---:|---:|:---:|
-| 1 | Chem: Lipophilicity (Neon `s1`) | $<10^{-6}$ | $<10^{-6}$ | Yes |
-| 2 | Chem: Lipophilicity (Neon `s2`) | $<10^{-6}$ | $<10^{-6}$ | Yes |
-| 3 | Chem: Lipophilicity (Neon `s3`) | $<10^{-6}$ | $<10^{-6}$ | Yes |
+| 1 | Chem: Lipophilicity (Neon `s1`) | $1.50 \times 10^{-11}$ | $2.40 \times 10^{-10}$ | Yes |
+| 2 | Chem: Lipophilicity (Neon `s2`) | $1.81 \times 10^{-14}$ | $3.25 \times 10^{-13}$ | Yes |
+| 3 | Chem: Lipophilicity (Neon `s3`) | $1.78 \times 10^{-9}$ | $2.67 \times 10^{-8}$ | Yes |
 | 4 | Chem: ESOL (Neon `s1`) | 0.010644 | 0.059446 | No |
 | 5 | Chem: ESOL (Neon `s2`) | 0.009908 | 0.059446 | No |
 | 6 | Chem: ESOL (Neon `s3`) | 0.006163 | 0.046708 | Yes |
-| 7 | Chem: FreeSolv (Neon `s1`) | $<10^{-6}$ | 0.000002 | Yes |
-| 8 | Chem: FreeSolv (Neon `s2`) | $<10^{-6}$ | 0.000001 | Yes |
-| 9 | Chem: FreeSolv (Neon `s3`) | $<10^{-6}$ | 0.000005 | Yes |
-| 10 | Chem: Backbone-Only (Neon T4) | $<10^{-6}$ | $<10^{-6}$ | Yes |
+| 7 | Chem: FreeSolv (Neon `s1`) | $1.92 \times 10^{-7}$ | 0.000002 ($2.50 \times 10^{-6}$) | Yes |
+| 8 | Chem: FreeSolv (Neon `s2`) | $8.03 \times 10^{-8}$ | 0.000001 ($1.12 \times 10^{-6}$) | Yes |
+| 9 | Chem: FreeSolv (Neon `s3`) | $3.89 \times 10^{-7}$ | 0.000005 ($4.67 \times 10^{-6}$) | Yes |
+| 10 | Chem: Backbone-Only (Neon T4) | $7.08 \times 10^{-12}$ | $1.20 \times 10^{-10}$ | Yes |
 | 11 | Chem: Permuted ESOL (Neon) | 0.005839 | 0.046708 | Yes |
-| 12 | Chem: Permuted FreeSolv (Neon) | 0.000001 | 0.000009 | Yes |
+| 12 | Chem: Permuted FreeSolv (Neon) | $8.58 \times 10^{-7}$ | 0.000009 ($9.44 \times 10^{-6}$) | Yes |
 | 13 | Bio: GB1 (Neon `s1`) | 0.004699 | 0.042293 | Yes |
 | 14 | Bio: GB1 (Neon `s2`) | 0.002360 | 0.023604 | Yes |
 | 15 | Bio: SUMO1 (Neon `s1`) | 0.999508 | 1.000000 | No |
@@ -81,7 +81,7 @@ Complete comparison on the original MoleculeNet scaffold splits (`20261122`), co
 | | `bb_nelder_mead_top4_30` | 30 | 0.5340 | 0.996 | 0.000000 (1.000) |
 | | `bb_coord_channel_30` | 29 | 0.5722 | 0.969 | 0.000000 (1.000) |
 | | `bb_backbone_random_30` | 30 | 0.5130 | 1.514 | 0.001600 (—) |
-| | Best Binary ECFP4 (RF / XGB / Ridge) | — | 0.5968 | 0.963 | N/A |
+| | Retro. Best Binary ECFP4 (RF / XGB / Ridge)^a | — | 0.5968 | 0.963 | N/A |
 | | Historical `Ridge-199` / `Ridge-384` | — | 0.6060 / 0.6189 | 0.927 / 0.916 | 0.000000 (1.000) |
 | | Check-Selected Ridge (`cls`, $\alpha=1$) | — | 0.6901 | 0.864 | 0.000000 (1.000) |
 | | Rich ECFP4-Count + RDKit-2D Ridge | — | 0.6703 | 0.868 | N/A |
@@ -92,7 +92,7 @@ Complete comparison on the original MoleculeNet scaffold splits (`20261122`), co
 | | Unconstrained `FT-Full` | — | 0.7549 | 0.818 | 0.0536 (0.045) |
 | ESOL | Base (`-head[112]`) | 0 | 0.8551 | 1.594 | 0.000000 (1.000) |
 | | `bb_random_channel_30` / `nelder_mead` / `coord` | 29–30 | 0.8840 / 0.8912 / 0.9046 | 1.397 / 1.338 / 1.298 | 0.000000 (1.000) |
-| | Best Binary ECFP4 | — | 0.8481 | 1.788 | N/A |
+| | Retro. Best Binary ECFP4^a | — | 0.8481 | 1.788 | N/A |
 | | Historical `Ridge-199` / `Ridge-384` | — | 0.9304 / 0.9324 | 1.037 / 1.032 | 0.000000 (1.000) |
 | | Check-Selected Ridge (`h_reg`, $\alpha=1$) / `cls` | — | 0.9112 / 0.9434 | 1.156 / 0.940 | 0.000000 (1.000) |
 | | Rich ECFP4-Count + RDKit-2D Ridge / LightGBM | — | 0.9354 / 0.9528 | 1.184 / 0.933 | N/A |
@@ -102,7 +102,7 @@ Complete comparison on the original MoleculeNet scaffold splits (`20261122`), co
 | | Unconstrained `FT-Full` | — | 0.9373 | 1.001 | 0.0612 (0.209) |
 | FreeSolv | Base (`-head[72]`) | 0 | 0.7074 | 21.243 | 0.000000 (1.000) |
 | | `bb_nelder_mead` / `coord` / `random_30` | 29–30 | 0.7249 / 0.7273 / 0.7504 | 2.433 / 2.392 / 2.327 | 0.000000 (1.000) |
-| | Best Binary ECFP4 | — | 0.8776 | 1.698 | N/A |
+| | Retro. Best Binary ECFP4^a | — | 0.8776 | 1.698 | N/A |
 | | Historical `Ridge-199` / `Ridge-384` | — | 0.8943 / 0.9210 | 1.565 / 1.351 | 0.000000 (1.000) |
 | | Check-Selected Ridge (`cls`, $\alpha=1$) / `h_reg` | — | 0.9136 / 0.9203 | 1.453 / 1.355 | 0.000000 (1.000) |
 | | Rich ECFP4-Count + RDKit-2D Ridge / **LightGBM** | — | 0.8816 / **0.9548** | 1.656 / **1.092** | N/A |
@@ -111,11 +111,13 @@ Complete comparison on the original MoleculeNet scaffold splits (`20261122`), co
 | | `FT-L2SP` ($\lambda=0.1$ / $\lambda=1.0$) | — | 0.9202 / 0.9295 | 1.589 / 1.282 | 0.3906 (-0.257) / 0.4246 (-0.285) |
 | | Unconstrained `FT-Full` | — | 0.8672 | 1.875 | 0.2853 (-0.110) |
 
+*^a Each binary ECFP4 model family (Ridge, Random Forest, XGBoost) was hyperparameter-tuned on the check split; the "Retro. Best Binary ECFP4" rows report the retrospective best-of-family sealed $r$ across the three tuned families (Ridge 0.5968 on Lipophilicity, Ridge 0.8481 on ESOL, XGBoost 0.8776 on FreeSolv). Selecting the binary ECFP4 model family strictly on the check split yields equal or lower sealed $r$: 0.5968 (Ridge) on Lipophilicity, 0.8081 (XGBoost) on ESOL, and 0.8614 (Ridge) on FreeSolv (`standard_baselines_and_ft.json`).*
+
 ---
 
 ## Table S4. Unified Multi-Endpoint Model Verification and Cross-Benchmark Dead-Neuron OOD Audit
 
-Both unified checkpoints graft experimental endpoints into the dormant constant output slots of `ChemBERTa-77M-MTR` (`ch 10` = $\log D_{7.4}$, `ch 11` = $\log S$, `ch 12` = $\Delta G_{\mathrm{hyd}}$) and reload through the Hugging Face encoder plus the documented regression wrapper (`1.67e-6` and `2.38e-6` max abs diff). Donor replicates (`s3` Lipo, `s2` ESOL, `s1` FreeSolv for `ZeroCol`; `s2` Lipo for `Bypass`) were selected post hoc from sealed replicate scores and are reported as deployment demonstrations rather than prospective holdout estimates.
+Both unified checkpoints graft experimental endpoints into the dormant constant output slots of `ChemBERTa-77M-MTR` (`ch 10` = $\log D_{7.4}$, `ch 11` = $\log S$, `ch 12` = $\Delta G_{\mathrm{hyd}}$) and reload through the Hugging Face encoder plus the documented regression wrapper (`1.67e-6` and `2.38e-6` max abs diff). Donor replicates (`s3` Lipo, `s2` ESOL, `s1` FreeSolv for `ZeroCol`; `s2` Lipo for `Bypass`) were selected post hoc from sealed replicate scores and are reported as deployment demonstrations rather than prospective holdout estimates. For `ZeroCol`, $D_{\mathrm{col,195}} = 0.000000$ (`mean_r = min_r = 1.000000`) holds to reported six-decimal precision on the correlation metric, while maximum absolute raw-unit prediction differences up to `0.000488` reflect float32 rounding across large-magnitude RDKit descriptors.
 
 | Model Variant (Changed Params / $\ell_0$) | Sealed Benchmark | Slot | Sealed $r$ | Sealed RMSE | 195 Active Heads `mean_r` | 195 Active Heads `min_r` | Max Abs Diff (195 Heads) | $D_{\mathrm{col,195}}$ |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -146,9 +148,9 @@ Direct tensor-level ablation on the 840 original sealed Lipophilicity scaffolds 
 
 ---
 
-## Table S6. Pre-Registered 24-Split ESM-2-8M Replication Ledger and Sensitivity Checks
+## Table S6. Pre-Specified 24-Split ESM-2-8M Replication Ledger and Sensitivity Checks
 
-All 24 pre-registered runs (`wbm_{gb1,gfp,sumo1}_01..08`, split seeds `20261201`–`20261208`, Gemini 4 Neon at high reasoning effort) completed with valid submissions and intact hash-chained evaluation ledgers (`neon_multisplit_results.json`, `upgraded_comparators.json`). `GroupCV Sub61` and `GroupCV 320` use 5-fold position-grouped CV over $\alpha \in 10^{-5}\text{–}10^7$ (25 log points; `GroupCV 320` hit the lower edge $\alpha = 10^{-5}$ on 2/8 GB1 splits).
+All 24 runs pre-specified in the dated local analysis plan (`paper/jcim/v3/audit/NEON_MULTISPLIT_PLAN_2026-11-25.md`; not an external trial registry) (`wbm_{gb1,gfp,sumo1}_01..08`, split seeds `20261201`–`20261208`, Gemini 4 Neon at high reasoning effort) completed with valid submissions and verified evaluation ledgers (`neon_multisplit_results.json`, `upgraded_comparators.json`). Because the eight 20% splits per assay reuse residue positions (especially on 55-position GB1 and 96-position SUMO1), ordinary paired $t$-intervals (df = 7) and Holm adjustments reported in Table 6 do not adjust for cross-split correlation and serve as repeated-split sensitivity summaries. `GroupCV Sub61` and `GroupCV 320` use 5-fold position-grouped CV over $\alpha \in 10^{-5}\text{–}10^7$ (25 log points; `GroupCV 320` hit the lower edge $\alpha = 10^{-5}$ on 2/8 GB1 splits).
 
 | Run ID | Assay | Split Seed | Evals (`t`/`c`) | Changed Params ($\ell_0$) | Enc? | Unedited $\rho$ | Orig Sub61 | GroupCV Sub61 | GroupCV 320 | Neon $\rho$ | $\Delta$ vs CV-Sub61 | $\Delta$ vs Unedited |
 |---|---|---:|---:|---:|:---:|---:|---:|---:|---:|---:|---:|---:|
@@ -188,7 +190,7 @@ All 24 pre-registered runs (`wbm_{gb1,gfp,sumo1}_01..08`, split seeds `20261201`
 
 All 12 process-isolated Neon runs (ESM-2-35M scale check, six fresh chemistry scaffold splits, three new ProteinGym families, and two exact scrambling controls) executed under localhost HTTP process isolation (`meter_daemon.py` on `127.0.0.1:28741`, zero sealed filesystem paths in workspace) with Gemini 4 Neon at high reasoning effort (`phase2_results.json`, `phase3_results.json`, `upgraded_comparators.json`).
 
-| Run ID | Domain / Model / Task (Seed) | Scrambled? | Evals (`t`/`c`) | $\ell_0$ (%) | Unedited | Best ECFP4 / Mean-Sub | Check-Sel / GroupCV Ridge | Edited Metric ($\Delta$ [95% CI]) | Collateral ($D_{\mathrm{col}}$) |
+| Run ID | Domain / Model / Task (Seed) | Scrambled? | Evals (`t`/`c`) | $\ell_0$ (%) | Unedited | Retro. Best ECFP4 / Mean-Sub^b | Check-Sel / GroupCV Ridge | Edited Metric ($\Delta$ [95% CI]) | Collateral ($D_{\mathrm{col}}$) |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
 | `wbm35m_neon_gb1_s1` | Bio / ESM-2-35M / GB1 (`20261122`) | No | 17 (12/5) | 0.030% | 0.5175 | 0.6199 (mean-sub) | 0.7644 (`Sub61`) / 0.3236 (`480`) | **0.7678** (+0.2503 [+0.107, +0.397]) | **0.0007 ref / 0.0110 comp** |
 | `wbc_lipo_s201` | Chem / 77M-MTR / Lipo (`20261301`) | No | 11 (6/5) | 0.044% | 0.4193 | 0.6961 (ECFP4) | 0.7203 (`cls`) | 0.6216 (+0.2023 [+0.1085, +0.2945]) | 0.000000 (`min_r=1.000`) |
@@ -204,5 +206,7 @@ All 12 process-isolated Neon runs (ESM-2-35M scale check, six fresh chemistry sc
 | `wbm_shuf_gb1` | Bio / ESM-2-8M / GB1 (`20261122`) | **Vocab (20 AAs)** | 22 (17/5) | 0.089% | 0.5700 | 0.6988 (mean-sub) | 0.7502 (`Sub61`) / 0.3595 (`320`) | **0.8074** (+0.2374 [+0.1233, +0.3857]) | 0.0002 ref / 0.0114 comp |
 
 *^a `wbc_shuf_lipo` recorded one benign literal rule-5 breach (five `Read` calls on that agent's own harness stdout logs; zero external or sealed data). Because `TASK.md` named target channel 95, this control tests memorized channel-index shortcuts rather than pure blind weight reading.*
+
+*^b Chemistry ECFP4 entries report the retrospective best-of-family sealed $r$ across check-tuned Ridge and XGBoost (`score_phase3.py`). Strict check-set ECFP4 family selection yields 0.6598 (`wbc_lipo_s201`, Ridge), 0.6482 (`wbc_lipo_s202`, Ridge), 0.7341 (`wbc_esol_s201`, XGB), 0.7711 (`wbc_esol_s202`, XGB), 0.7834 (`wbc_free_s201`, XGB), 0.8049 (`wbc_free_s202`, XGB), and 0.5968 (`wbc_shuf_lipo`, Ridge), leaving all Neon-vs-ECFP4 win/loss outcomes unchanged (5/6 fresh splits; 8/9 across all seeds).*
 
 ---

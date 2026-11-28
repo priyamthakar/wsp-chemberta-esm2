@@ -82,115 +82,134 @@
       "comparison": "Chem: Lipophilicity (Neon s1)",
       "raw_p": 0.0,
       "holm_p": 0.0,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 1.4973664739080523e-11
     },
     {
       "comparison": "Chem: Lipophilicity (Neon s2)",
       "raw_p": 0.0,
       "holm_p": 0.0,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 1.8051994444230507e-14
     },
     {
       "comparison": "Chem: Lipophilicity (Neon s3)",
       "raw_p": 0.0,
       "holm_p": 0.0,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 1.7788834393715574e-09
     },
     {
       "comparison": "Chem: ESOL (Neon s1)",
       "raw_p": 0.010644,
       "holm_p": 0.059446,
-      "sig_05": false
+      "sig_05": false,
+      "raw_p_exact": 0.010644144780973891
     },
     {
       "comparison": "Chem: ESOL (Neon s2)",
       "raw_p": 0.009908,
       "holm_p": 0.059446,
-      "sig_05": false
+      "sig_05": false,
+      "raw_p_exact": 0.009907655682692324
     },
     {
       "comparison": "Chem: ESOL (Neon s3)",
       "raw_p": 0.006163,
       "holm_p": 0.046708,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 0.006162936288989734
     },
     {
       "comparison": "Chem: FreeSolv (Neon s1)",
       "raw_p": 0.0,
       "holm_p": 2e-06,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 1.9218293322823807e-07
     },
     {
       "comparison": "Chem: FreeSolv (Neon s2)",
       "raw_p": 0.0,
       "holm_p": 1e-06,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 8.026636427915727e-08
     },
     {
       "comparison": "Chem: FreeSolv (Neon s3)",
       "raw_p": 0.0,
       "holm_p": 5e-06,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 3.893309443865147e-07
     },
     {
       "comparison": "Chem: Backbone-Only (Neon T4)",
       "raw_p": 0.0,
       "holm_p": 0.0,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 7.079895902616271e-12
     },
     {
       "comparison": "Chem: Backbone-Only (Opus T4)",
       "raw_p": 0.0,
       "holm_p": 0.0,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 7.22807778737866e-10
     },
     {
       "comparison": "Chem: Permuted ESOL (Neon)",
       "raw_p": 0.005839,
       "holm_p": 0.046708,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 0.005838540019014715
     },
     {
       "comparison": "Chem: Permuted FreeSolv (Neon)",
       "raw_p": 1e-06,
       "holm_p": 9e-06,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 8.579162799449113e-07
     },
     {
       "comparison": "Bio: GB1 (Neon s1)",
       "raw_p": 0.004699,
       "holm_p": 0.042293,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 0.004699276577021972
     },
     {
       "comparison": "Bio: GB1 (Neon s2)",
       "raw_p": 0.00236,
       "holm_p": 0.023604,
-      "sig_05": true
+      "sig_05": true,
+      "raw_p_exact": 0.0023603631203358514
     },
     {
       "comparison": "Bio: SUMO1 (Neon s1)",
       "raw_p": 0.999508,
       "holm_p": 1.0,
-      "sig_05": false
+      "sig_05": false,
+      "raw_p_exact": 0.9995078646081165
     },
     {
       "comparison": "Bio: SUMO1 (Neon s2)",
       "raw_p": 0.644581,
       "holm_p": 1.0,
-      "sig_05": false
+      "sig_05": false,
+      "raw_p_exact": 0.6445814222107664
     },
     {
       "comparison": "Bio: GFP (Neon s1)",
       "raw_p": 0.034791,
       "holm_p": 0.104373,
-      "sig_05": false
+      "sig_05": false,
+      "raw_p_exact": 0.03479098967972967
     },
     {
       "comparison": "Bio: GFP (Neon s2)",
       "raw_p": 0.010523,
       "holm_p": 0.059446,
-      "sig_05": false
+      "sig_05": false,
+      "raw_p_exact": 0.010522802942236904
     }
   ],
   "unified_models": {
@@ -511,5 +530,152 @@
         }
       }
     }
-  }
+  },
+  "holm_bonferroni_note": "holm_bonferroni archives the original 19-comparison Phase-1 family (18 retained Neon comparisons plus 1 archived non-Neon Opus T4 locked-head comparison). holm_bonferroni_neon_18 reports exact step-down Holm-Bonferroni restricted to the 18 retained Neon comparisons shown in SI Table S2 with unrounded normal-approximation raw p-values derived from the archived bootstrap 95% CIs; both families yield identical 6-decimal Holm-adjusted p-values across all 18 Neon rows.",
+  "holm_bonferroni_neon_18": [
+    {
+      "comparison": "Chem: Lipophilicity (Neon s1)",
+      "raw_p": 0.0,
+      "raw_p_exact": 1.4973664739080523e-11,
+      "holm_p": 0.0,
+      "holm_p_exact": 2.3957863582528837e-10,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Lipophilicity (Neon s2)",
+      "raw_p": 0.0,
+      "raw_p_exact": 1.8051994444230507e-14,
+      "holm_p": 0.0,
+      "holm_p_exact": 3.2493589999614913e-13,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Lipophilicity (Neon s3)",
+      "raw_p": 0.0,
+      "raw_p_exact": 1.7788834393715574e-09,
+      "holm_p": 0.0,
+      "holm_p_exact": 2.668325159057336e-08,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: ESOL (Neon s1)",
+      "raw_p": 0.010644,
+      "raw_p_exact": 0.010644144780973891,
+      "holm_p": 0.059446,
+      "holm_p_exact": 0.059445934096153945,
+      "sig_05": false
+    },
+    {
+      "comparison": "Chem: ESOL (Neon s2)",
+      "raw_p": 0.009908,
+      "raw_p_exact": 0.009907655682692324,
+      "holm_p": 0.059446,
+      "holm_p_exact": 0.059445934096153945,
+      "sig_05": false
+    },
+    {
+      "comparison": "Chem: ESOL (Neon s3)",
+      "raw_p": 0.006163,
+      "raw_p_exact": 0.006162936288989734,
+      "holm_p": 0.046708,
+      "holm_p_exact": 0.04670832015211772,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: FreeSolv (Neon s1)",
+      "raw_p": 0.0,
+      "raw_p_exact": 1.9218293322823807e-07,
+      "holm_p": 2e-06,
+      "holm_p_exact": 2.498378131967095e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: FreeSolv (Neon s2)",
+      "raw_p": 0.0,
+      "raw_p_exact": 8.026636427915727e-08,
+      "holm_p": 1e-06,
+      "holm_p_exact": 1.1237290999082018e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: FreeSolv (Neon s3)",
+      "raw_p": 0.0,
+      "raw_p_exact": 3.893309443865147e-07,
+      "holm_p": 5e-06,
+      "holm_p_exact": 4.671971332638176e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Backbone-Only (Neon T4)",
+      "raw_p": 0.0,
+      "raw_p_exact": 7.079895902616271e-12,
+      "holm_p": 0.0,
+      "holm_p_exact": 1.203582303444766e-10,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Permuted ESOL (Neon)",
+      "raw_p": 0.005839,
+      "raw_p_exact": 0.005838540019014715,
+      "holm_p": 0.046708,
+      "holm_p_exact": 0.04670832015211772,
+      "sig_05": true
+    },
+    {
+      "comparison": "Chem: Permuted FreeSolv (Neon)",
+      "raw_p": 1e-06,
+      "raw_p_exact": 8.579162799449113e-07,
+      "holm_p": 9e-06,
+      "holm_p_exact": 9.437079079394023e-06,
+      "sig_05": true
+    },
+    {
+      "comparison": "Bio: GB1 (Neon s1)",
+      "raw_p": 0.004699,
+      "raw_p_exact": 0.004699276577021972,
+      "holm_p": 0.042293,
+      "holm_p_exact": 0.04229348919319775,
+      "sig_05": true
+    },
+    {
+      "comparison": "Bio: GB1 (Neon s2)",
+      "raw_p": 0.00236,
+      "raw_p_exact": 0.0023603631203358514,
+      "holm_p": 0.023604,
+      "holm_p_exact": 0.023603631203358514,
+      "sig_05": true
+    },
+    {
+      "comparison": "Bio: SUMO1 (Neon s1)",
+      "raw_p": 0.999508,
+      "raw_p_exact": 0.9995078646081165,
+      "holm_p": 1.0,
+      "holm_p_exact": 1.0,
+      "sig_05": false
+    },
+    {
+      "comparison": "Bio: SUMO1 (Neon s2)",
+      "raw_p": 0.644581,
+      "raw_p_exact": 0.6445814222107664,
+      "holm_p": 1.0,
+      "holm_p_exact": 1.0,
+      "sig_05": false
+    },
+    {
+      "comparison": "Bio: GFP (Neon s1)",
+      "raw_p": 0.034791,
+      "raw_p_exact": 0.03479098967972967,
+      "holm_p": 0.104373,
+      "holm_p_exact": 0.10437296903918901,
+      "sig_05": false
+    },
+    {
+      "comparison": "Bio: GFP (Neon s2)",
+      "raw_p": 0.010523,
+      "raw_p_exact": 0.010522802942236904,
+      "holm_p": 0.059446,
+      "holm_p_exact": 0.059445934096153945,
+      "sig_05": false
+    }
+  ]
 }

@@ -63,8 +63,8 @@ tasks = [
 ]
 rows = [
     "Unedited base",
-    "Best 30-eval search",
-    "Best binary ECFP4",
+    "Retro. best 30-eval search",
+    "Retro. best binary ECFP4",
     "FT-L2SP (λ=1.0)",
     "Ridge (check-selected)",
     "D-MPNN (3-seed)",
@@ -243,7 +243,7 @@ c_map = {r["run_id"]: r for r in p3["chem"]}
 for i, (rid, lbl) in enumerate(chem_order):
     r = c_map[rid]
     ax1.plot(r["r_unedited"], i, "o", ms=5.5, color=GRAY, mec="white", mew=0.8, zorder=2, label="Unedited" if i == 0 else None)
-    ax1.plot(r["r_ecfp4_best"], i - 0.14, "s", ms=5.2, color=SLATE, mec="white", mew=0.8, zorder=3, label="Best ECFP4" if i == 0 else None)
+    ax1.plot(r["r_ecfp4_best"], i - 0.14, "s", ms=5.2, color=SLATE, mec="white", mew=0.8, zorder=3, label="Retro. best ECFP4" if i == 0 else None)
     ax1.plot(r["r_ridge_checksel"], i, "D", ms=5.5, color=GREEN, mec="white", mew=0.8, zorder=3, label="Check-sel Ridge" if i == 0 else None)
     ax1.plot(r["r_edited"], i + 0.08, "o", ms=6.0, color=BLUE, mec="white", mew=0.9, zorder=4, label="Neon WSP" if i == 0 else None)
 ax1.set_yticks(range(len(chem_order))); ax1.set_yticklabels([x[1] for x in chem_order]); ax1.invert_yaxis()
