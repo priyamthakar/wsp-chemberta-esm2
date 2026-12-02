@@ -42,7 +42,7 @@
   },
   "runs": {
     "wb_c1_s3": {
-      "weights_path": "chem_wsp/results/wb_v2_neon_c1_s3/checkpoint/pytorch_model.bin",
+      "weights_path": "D:\\Python Projects\\LNPDB-WSP\\chem_wsp\\results\\wb_v2_neon_c1_s3\\checkpoint\\pytorch_model.bin",
       "geometry": {
         "anchor_scale_a0": 0.42888,
         "delta_w_l2": 0.48252,
@@ -50,6 +50,8 @@
         "acid_subspace_energy_fraction": 0.13236,
         "cos_delta_w_with_acid_mean_row": -0.32823,
         "acid_subspace_dim": 3,
+        "effective_residual_dim": 383,
+        "bypass_max_abs_shift": 0.0,
         "random_3d_expected_fraction": 0.00783,
         "enrichment_over_random_3d": 16.9
       },
@@ -235,16 +237,18 @@
       }
     },
     "wb_c1_s2": {
-      "weights_path": "chem_wsp/results/wb_v2_neon_c1_s2/checkpoint/pytorch_model.bin",
+      "weights_path": "D:\\Python Projects\\LNPDB-WSP\\chem_wsp\\results\\wb_v2_neon_c1_s2\\checkpoint\\pytorch_model.bin",
       "geometry": {
         "anchor_scale_a0": 0.39916,
         "delta_w_l2": 0.32811,
-        "delta_acid_orth_l2": 0.14986,
-        "acid_subspace_energy_fraction": 0.20861,
-        "cos_delta_w_with_acid_mean_row": -0.44492,
+        "delta_acid_orth_l2": 0.14987,
+        "acid_subspace_energy_fraction": 0.20864,
+        "cos_delta_w_with_acid_mean_row": -0.44495,
         "acid_subspace_dim": 3,
-        "random_3d_expected_fraction": 0.00783,
-        "enrichment_over_random_3d": 26.63
+        "effective_residual_dim": 375,
+        "bypass_max_abs_shift": 0.0,
+        "random_3d_expected_fraction": 0.008,
+        "enrichment_over_random_3d": 26.08
       },
       "variants": {
         "full_edited": {
@@ -274,24 +278,24 @@
         },
         "minus_acid_subspace": {
           "overall_r": 0.6439,
-          "overall_rmse": 0.893,
-          "overall_mae": 0.708,
+          "overall_rmse": 0.8931,
+          "overall_mae": 0.7081,
           "classes": {
             "acids": {
               "n": 63,
-              "mean_signed_error": 0.8774,
-              "mae": 1.0463,
-              "r": 0.7229
+              "mean_signed_error": 0.8777,
+              "mae": 1.0465,
+              "r": 0.723
             },
             "bases": {
               "n": 505,
-              "mean_signed_error": -0.0354,
+              "mean_signed_error": -0.0353,
               "mae": 0.6838,
               "r": 0.6262
             },
             "neutrals": {
               "n": 272,
-              "mean_signed_error": 0.012,
+              "mean_signed_error": 0.0122,
               "mae": 0.6747,
               "r": 0.673
             }
@@ -304,7 +308,7 @@
           "classes": {
             "acids": {
               "n": 63,
-              "mean_signed_error": 0.0624,
+              "mean_signed_error": 0.0623,
               "mae": 0.8982,
               "r": 0.5717
             },
@@ -391,7 +395,7 @@
               0.0018
             ]
           },
-          "delta_mean_signed_err": -0.0351
+          "delta_mean_signed_err": -0.0352
         },
         "full_vs_minus_acid_on_acids": {
           "n": 63,
@@ -399,18 +403,18 @@
           "delta_r": {
             "point": -0.0867,
             "ci95": [
-              -0.207,
+              -0.2071,
               0.0297
             ]
           },
           "delta_mae": {
-            "point": -0.203,
+            "point": -0.2032,
             "ci95": [
-              -0.3825,
-              -0.029
+              -0.3827,
+              -0.0292
             ]
           },
-          "delta_mean_signed_err": -0.8176
+          "delta_mean_signed_err": -0.8179
         },
         "acid_only_vs_anchor_only_overall": {
           "n": 840,
@@ -445,10 +449,10 @@
             "point": -0.1337,
             "ci95": [
               -0.3275,
-              0.0701
+              0.0702
             ]
           },
-          "delta_mean_signed_err": -0.8178
+          "delta_mean_signed_err": -0.8179
         },
         "full_vs_minus_bypass_overall": {
           "n": 840,

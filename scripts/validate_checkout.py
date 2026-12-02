@@ -77,12 +77,14 @@ def main() -> int:
 
     print("[3/4] Checking published SUMO1 provenance reconciliation...")
     sumo_scored = REPO_ROOT / "bio_wsp" / "results" / "bio_v2_neon_sumo1_s2" / "scored.json"
-    if sumo_scored.exists():
-        import json
-        led = json.loads(sumo_scored.read_text(encoding="utf-8")).get("ledger", {})
-        if not (led.get("valid") and led.get("submission_in_ledger") and led.get("provenance_verified")):
-            print(f"FAIL: Unreconciled ledger in {sumo_scored}: {led}")
-            return 1
+    if not sumo_scored.is_file():
+        print(f"FAIL: Missing required SUMO1 provenance record: {sumo_scored}")
+        return 1
+    import json
+    led = json.loads(sumo_scored.read_text(encoding="utf-8")).get("ledger", {})
+    if not (led.get("valid") and led.get("submission_in_ledger") and led.get("provenance_verified")):
+        print(f"FAIL: Unreconciled ledger in {sumo_scored}: {led}")
+        return 1
 
     print("[4/4] Running pytest...")
     proc = subprocess.run([sys.executable, "-m", "pytest"], cwd=str(REPO_ROOT))

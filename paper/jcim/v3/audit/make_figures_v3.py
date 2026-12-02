@@ -218,7 +218,7 @@ for i, (run, label, task_key) in enumerate(order):
     ax.plot(h["max"], i, "D", ms=5.8, color=VIOLET, mec="white", mew=0.9, zorder=3, label="Neon complementary positions (worst protein)" if i == 0 else None)
     ax.plot(ns_ft, i, "^", ms=6.2, color=CHARCOAL, mec="white", mew=0.9, zorder=3, label="Null-Space FT-Head complementary (3-protein mean)" if i == 0 else None)
 ax.set_yticks(range(len(order))); ax.set_yticklabels([x[1] for x in order]); ax.invert_yaxis()
-ax.set_xlim(-0.002, 0.060)
+ax.set_xlim(-0.002, 0.062)
 ax.set_xlabel("Masked-prediction collateral (1 minus mean Pearson r)")
 ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.tick_params(length=2)
 ax.legend(frameon=False, fontsize=6.6, loc="upper center", bbox_to_anchor=(0.45, -0.21))
@@ -262,11 +262,11 @@ bio_order = [
 b_map = {r["run_id"]: r for r in p3["bio"]}
 for i, (rid, lbl) in enumerate(bio_order):
     r = b_map[rid]
-    ax2.plot(r["rho_unedited"], i, "o", ms=5.5, color=GRAY, mec="white", mew=0.8, zorder=2, label="Unedited" if i == 0 else None)
-    ax2.plot(r["rho_mean_sub_ctrl"], i, "s", ms=5.2, color=SLATE, mec="white", mew=0.8, zorder=2, label="Mean-sub ctrl" if i == 0 else None)
-    ax2.plot(r["rho_cv_sub61"], i, "D", ms=5.5, color=GREEN, mec="white", mew=0.8, zorder=3, label="GroupCV Sub61" if i == 0 else None)
-    ax2.plot(r["rho_cv_320"], i, "^", ms=5.5, color=VIOLET, mec="white", mew=0.8, zorder=3, label="GroupCV 320" if i == 0 else None)
-    ax2.plot(r["rho_edited"], i, "o", ms=6.2, color=BLUE, mec="white", mew=0.9, zorder=4, label="Neon WSP" if i == 0 else None)
+    ax2.plot(r["rho_unedited"], i - 0.18, "o", ms=5.4, color=GRAY, mec="white", mew=0.8, zorder=2, label="Unedited" if i == 0 else None)
+    ax2.plot(r["rho_mean_sub_ctrl"], i - 0.09, "s", ms=5.0, color=SLATE, mec="white", mew=0.8, zorder=2, label="Mean-sub ctrl" if i == 0 else None)
+    ax2.plot(r["rho_cv_sub61"], i, "D", ms=5.3, color=GREEN, mec="white", mew=0.8, zorder=3, label="GroupCV Sub61" if i == 0 else None)
+    ax2.plot(r["rho_cv_320"], i + 0.09, "^", ms=5.4, color=VIOLET, mec="white", mew=0.8, zorder=3, label="GroupCV 320" if i == 0 else None)
+    ax2.plot(r["rho_edited"], i + 0.18, "o", ms=6.0, color=BLUE, mec="white", mew=0.9, zorder=4, label="Neon WSP" if i == 0 else None)
 ax2.axvline(0, color=MUTED, lw=0.8, ls="--")
 ax2.set_yticks(range(len(bio_order))); ax2.set_yticklabels([x[1] for x in bio_order]); ax2.invert_yaxis()
 ax2.set_xlabel(r"Sealed Spearman $\rho$")

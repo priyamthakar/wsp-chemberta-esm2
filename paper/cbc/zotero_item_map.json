@@ -1566,6 +1566,104 @@
         "container-title": "International Conference on Learning Representations",
         "URL": "https://arxiv.org/abs/1711.05101"
       }
+    },
+    "Adkar2012": {
+      "zotero_key": "H2PMVKB5",
+      "uri": "http://zotero.org/users/19110806/items/H2PMVKB5",
+      "itemData": {
+        "id": "Adkar2012",
+        "type": "article-journal",
+        "title": "Protein Model Discrimination Using Mutational Sensitivity Derived from Deep Sequencing",
+        "author": [
+          {"family": "Adkar", "given": "Bharat V."},
+          {"family": "Tripathi", "given": "Arti"},
+          {"family": "Sahoo", "given": "Anusmita"},
+          {"family": "Bajaj", "given": "Kanika"},
+          {"family": "Goswami", "given": "Devrishi"},
+          {"family": "Chakrabarti", "given": "Purbani"},
+          {"family": "Swarnkar", "given": "Mohit K."},
+          {"family": "Gokhale", "given": "Rajesh S."},
+          {"family": "Varadarajan", "given": "Raghavan"}
+        ],
+        "issued": {"date-parts": [[2012]]},
+        "container-title": "Structure",
+        "volume": "20",
+        "issue": "2",
+        "page": "371–381",
+        "DOI": "10.1016/j.str.2011.11.021"
+      }
+    },
+    "Suiter2020": {
+      "zotero_key": "H4KA5VJG",
+      "uri": "http://zotero.org/users/19110806/items/H4KA5VJG",
+      "itemData": {
+        "id": "Suiter2020",
+        "type": "article-journal",
+        "title": "Massively parallel variant characterization identifies NUDT15 alleles associated with thiopurine toxicity",
+        "author": [
+          {"family": "Suiter", "given": "Chase C."},
+          {"family": "Moriyama", "given": "Takaya"},
+          {"family": "Matreyek", "given": "Kenneth A."},
+          {"family": "Yang", "given": "Wentao"},
+          {"family": "Scaletti", "given": "Emma Rose"},
+          {"family": "Nishii", "given": "Rina"},
+          {"family": "Yang", "given": "Wenjian"},
+          {"family": "Hoshitsuki", "given": "Keito"},
+          {"family": "Singh", "given": "Minu"},
+          {"family": "Trehan", "given": "Amita"},
+          {"family": "Parish", "given": "Chris"},
+          {"family": "Smith", "given": "Colton"},
+          {"family": "Li", "given": "Lie"},
+          {"family": "Bhojwani", "given": "Deepa"},
+          {"family": "Yuen", "given": "Liz Y. P."},
+          {"family": "Li", "given": "Chi-kong"},
+          {"family": "Li", "given": "Chak-ho"},
+          {"family": "Yang", "given": "Yung-li"},
+          {"family": "Walker", "given": "Gareth J."},
+          {"family": "Goodhand", "given": "James R."},
+          {"family": "Kennedy", "given": "Nicholas A."},
+          {"family": "Klussmann", "given": "Federico Antillon"},
+          {"family": "Bhatia", "given": "Smita"},
+          {"family": "Relling", "given": "Mary V."},
+          {"family": "Kato", "given": "Motohiro"},
+          {"family": "Hori", "given": "Hiroki"},
+          {"family": "Bhatia", "given": "Prateek"},
+          {"family": "Ahmad", "given": "Tariq"},
+          {"family": "Yeoh", "given": "Allen E. J."},
+          {"family": "Stenmark", "given": "Pål"},
+          {"family": "Fowler", "given": "Douglas M."},
+          {"family": "Yang", "given": "Jun J."}
+        ],
+        "issued": {"date-parts": [[2020]]},
+        "container-title": "Proc. Natl. Acad. Sci. U.S.A.",
+        "volume": "117",
+        "issue": "10",
+        "page": "5394–5401",
+        "DOI": "10.1073/pnas.1915680117"
+      }
+    },
+    "Nutschel2020": {
+      "zotero_key": "CVZ3B6X6",
+      "uri": "http://zotero.org/users/19110806/items/CVZ3B6X6",
+      "itemData": {
+        "id": "Nutschel2020",
+        "type": "article-journal",
+        "title": "Systematically Scrutinizing the Impact of Substitution Sites on Thermostability and Detergent Tolerance for Bacillus subtilis Lipase A",
+        "author": [
+          {"family": "Nutschel", "given": "Christina"},
+          {"family": "Fulton", "given": "Alexander"},
+          {"family": "Zimmermann", "given": "Olav"},
+          {"family": "Schwaneberg", "given": "Ulrich"},
+          {"family": "Jaeger", "given": "Karl-Erich"},
+          {"family": "Gohlke", "given": "Holger"}
+        ],
+        "issued": {"date-parts": [[2020]]},
+        "container-title": "J. Chem. Inf. Model.",
+        "volume": "60",
+        "issue": "3",
+        "page": "1568–1584",
+        "DOI": "10.1021/acs.jcim.9b00954"
+      }
     }
   }
 }

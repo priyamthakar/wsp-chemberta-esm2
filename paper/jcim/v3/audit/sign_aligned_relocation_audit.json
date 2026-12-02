@@ -1,0 +1,65 @@
+{
+  "protocol": "50-draw relocation null relative to sign-aligned baseline row (base_sign * w_base, seed=20261122)",
+  "runs": {
+    "wb_v2_neon_t2": {
+      "task": "esol",
+      "base_sign": -1.0,
+      "edited_r": 0.9226,
+      "n_draws": 50,
+      "sign_aligned_reloc_r_mean": 0.8545,
+      "sign_aligned_reloc_r_std": 0.02385,
+      "sign_aligned_reloc_r_p95": 0.88733,
+      "beats_sign_aligned_p95": true
+    },
+    "wb_v2_neon_c2_s2": {
+      "task": "esol",
+      "base_sign": -1.0,
+      "edited_r": 0.9254,
+      "n_draws": 50,
+      "sign_aligned_reloc_r_mean": 0.84661,
+      "sign_aligned_reloc_r_std": 0.02695,
+      "sign_aligned_reloc_r_p95": 0.87801,
+      "beats_sign_aligned_p95": true
+    },
+    "wb_v2_neon_c2_s3": {
+      "task": "esol",
+      "base_sign": -1.0,
+      "edited_r": 0.9235,
+      "n_draws": 50,
+      "sign_aligned_reloc_r_mean": 0.86022,
+      "sign_aligned_reloc_r_std": 0.01492,
+      "sign_aligned_reloc_r_p95": 0.87944,
+      "beats_sign_aligned_p95": true
+    },
+    "wb_v2_neon_t3": {
+      "task": "freesolv",
+      "base_sign": -1.0,
+      "edited_r": 0.9013,
+      "n_draws": 50,
+      "sign_aligned_reloc_r_mean": 0.614,
+      "sign_aligned_reloc_r_std": 0.06555,
+      "sign_aligned_reloc_r_p95": 0.71201,
+      "beats_sign_aligned_p95": true
+    },
+    "wb_v2_neon_c3_s2": {
+      "task": "freesolv",
+      "base_sign": -1.0,
+      "edited_r": 0.8905,
+      "n_draws": 50,
+      "sign_aligned_reloc_r_mean": 0.61338,
+      "sign_aligned_reloc_r_std": 0.06525,
+      "sign_aligned_reloc_r_p95": 0.71223,
+      "beats_sign_aligned_p95": true
+    },
+    "wb_v2_neon_c3_s3": {
+      "task": "freesolv",
+      "base_sign": -1.0,
+      "edited_r": 0.8877,
+      "n_draws": 50,
+      "sign_aligned_reloc_r_mean": 0.61316,
+      "sign_aligned_reloc_r_std": 0.06552,
+      "sign_aligned_reloc_r_p95": 0.70693,
+      "beats_sign_aligned_p95": true
+    }
+  }
+}

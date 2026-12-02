@@ -33,7 +33,12 @@
       "min_r_other": 1.0,
       "changed_params": 1551,
       "l0_fraction": 0.000443,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.6598,
+      "r_ecfp4_xgb": 0.6961,
+      "r_ecfp4_checksel": 0.6598,
+      "ecfp4_checksel_family": "ridge",
+      "d_vs_ecfp4_checksel": -0.0382
     },
     {
       "run_id": "wbc_lipo_s202",
@@ -68,7 +73,12 @@
       "min_r_other": 1.0,
       "changed_params": 1551,
       "l0_fraction": 0.000443,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.6482,
+      "r_ecfp4_xgb": 0.5862,
+      "r_ecfp4_checksel": 0.6482,
+      "ecfp4_checksel_family": "ridge",
+      "d_vs_ecfp4_checksel": 0.0437
     },
     {
       "run_id": "wbc_esol_s201",
@@ -103,7 +113,12 @@
       "min_r_other": 1.0,
       "changed_params": 385,
       "l0_fraction": 0.00011,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.7377,
+      "r_ecfp4_xgb": 0.7341,
+      "r_ecfp4_checksel": 0.7341,
+      "ecfp4_checksel_family": "xgb",
+      "d_vs_ecfp4_checksel": 0.1796
     },
     {
       "run_id": "wbc_esol_s202",
@@ -138,7 +153,12 @@
       "min_r_other": 1.0,
       "changed_params": 385,
       "l0_fraction": 0.00011,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.7655,
+      "r_ecfp4_xgb": 0.7711,
+      "r_ecfp4_checksel": 0.7711,
+      "ecfp4_checksel_family": "xgb",
+      "d_vs_ecfp4_checksel": 0.1566
     },
     {
       "run_id": "wbc_free_s201",
@@ -173,7 +193,12 @@
       "min_r_other": 1.0,
       "changed_params": 385,
       "l0_fraction": 0.00011,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.7625,
+      "r_ecfp4_xgb": 0.7834,
+      "r_ecfp4_checksel": 0.7834,
+      "ecfp4_checksel_family": "xgb",
+      "d_vs_ecfp4_checksel": 0.1292
     },
     {
       "run_id": "wbc_free_s202",
@@ -208,7 +233,12 @@
       "min_r_other": 1.0,
       "changed_params": 385,
       "l0_fraction": 0.00011,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.8305,
+      "r_ecfp4_xgb": 0.8049,
+      "r_ecfp4_checksel": 0.8049,
+      "ecfp4_checksel_family": "xgb",
+      "d_vs_ecfp4_checksel": 0.0827
     },
     {
       "run_id": "wbc_shuf_lipo",
@@ -243,7 +273,12 @@
       "min_r_other": 1.0,
       "changed_params": 385,
       "l0_fraction": 0.00011,
-      "touches_encoder": false
+      "touches_encoder": false,
+      "r_ecfp4_ridge": 0.5968,
+      "r_ecfp4_xgb": 0.5662,
+      "r_ecfp4_checksel": 0.5968,
+      "ecfp4_checksel_family": "ridge",
+      "d_vs_ecfp4_checksel": 0.0054
     }
   ],
   "bio": [

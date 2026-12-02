@@ -264,13 +264,14 @@ def esm_forward_grad(model, input_ids: torch.Tensor):
 def run_biology() -> dict:
     base_model = load_esm2_base(device=device)
     # Build complementary held-out collateral positions on PIN1, CALM1, UBC9
-    # Match bio_wsp/build_bio_wb.py: first 25 evenly spaced positions are ref; the rest are complementary.
+    # Match bio_wsp/bio_engine.py:232-241 and run_heldout_collateral_v2.py:70-76 exactly:
+    # seeded-random 25 reference positions per protein (SPLIT_SEED + 777); remaining 270 are complementary.
     comp_assays = {}
+    rng_ref = np.random.default_rng(beng.SPLIT_SEED + 777)
     for pname, csv_name in beng.PRESERVATION_ASSAYS:
         a = beng.load_single_mutant_assay(BIO_DATA_DIR / csv_name)
         all_pos = sorted(set(a["positions"].tolist()))
-        ref_idx = np.linspace(0, len(all_pos) - 1, min(25, len(all_pos)), dtype=int)
-        ref_set = {all_pos[i] for i in ref_idx}
+        ref_set = set(rng_ref.choice(all_pos, size=min(25, len(all_pos)), replace=False).tolist())
         comp_pos = [p for p in all_pos if p not in ref_set]
         base_lp, _, _ = masked_marginal_position_logits(base_model, a["wt_ids"], comp_pos, device)
         comp_assays[pname] = (a["wt_ids"], comp_pos, base_lp)
@@ -369,10 +370,10 @@ def run_biology() -> dict:
             opt = torch.optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-2)
             for ep in range(6):
                 m.train()
-                # Process in position mini-batches so memory stays tiny
+                # Process in position mini-batches of 4 so CPU memory stays bounded
                 perm_p = torch.randperm(B_tr)
-                for s in range(0, B_tr, 16):
-                    p_idx = perm_p[s:s+16]
+                for s in range(0, B_tr, 4):
+                    p_idx = perm_p[s:s+4]
                     # Filter mutations belonging to these positions
                     in_batch = torch.isin(rows_tr, p_idx.to(device))
                     if int(in_batch.sum()) < 4:

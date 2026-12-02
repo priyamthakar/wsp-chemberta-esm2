@@ -12,5 +12,4 @@ keywords:
   - scaffold split
   - ProteinGym
 authors:
-  - family-names: "[Author Surname]"
-    given-names: "[Author Given Name]"
+  - name: "LNPDB-WSP Authors"

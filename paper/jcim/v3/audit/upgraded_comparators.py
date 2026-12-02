@@ -549,12 +549,14 @@ def run_esm_nullspace_ft() -> dict:
     print("[3/4] ESM-2-8M Null-Space-Projected Gradient FT-Head on GB1, avGFP, SUMO1...", flush=True)
     base = load_esm2_base(device=DEVICE)
     ref_hlms, ref_probes, comp_probes = [], [], []
+    # Match bio_wsp/bio_engine.py:232-241 and run_heldout_collateral_v2.py:70-76 exactly:
+    rng_ref = np.random.default_rng(beng.SPLIT_SEED + 777)
     for pname, csv_name in beng.PRESERVATION_ASSAYS:
         a = beng.load_single_mutant_assay(BIO_DATA_DIR / csv_name)
         all_pos = sorted(set(a["positions"].tolist()))
-        ref_idx = set(np.linspace(0, len(all_pos) - 1, min(25, len(all_pos)), dtype=int).tolist())
-        r_pos = [all_pos[i] for i in sorted(ref_idx)]
-        c_pos = [all_pos[i] for i in range(len(all_pos)) if i not in ref_idx]
+        r_pos = sorted(rng_ref.choice(all_pos, size=min(25, len(all_pos)), replace=False).tolist())
+        r_set = set(r_pos)
+        c_pos = [p for p in all_pos if p not in r_set]
         rlp, rhlm, _ = masked_marginal_position_logits(base, a["wt_ids"], r_pos, DEVICE, bs=32)
         clp, _, _ = masked_marginal_position_logits(base, a["wt_ids"], c_pos, DEVICE, bs=32)
         ref_hlms.append(rhlm)
@@ -566,12 +568,20 @@ def run_esm_nullspace_ft() -> dict:
     P_null = torch.tensor(np.eye(R.shape[1]) - Vt.T @ Vt, dtype=torch.float32, device=DEVICE)
 
     def eval_col(model, probes):
-        per = {}
+        per, all_rs, max_abs = {}, [], 0.0
         for pname, wt_ids, pos_list, base_lp in probes:
             lp, _, _ = masked_marginal_position_logits(model, wt_ids, pos_list, DEVICE, bs=32)
             rs = [float(pearsonr(base_lp[i, AA20_IDS], lp[i, AA20_IDS])[0]) for i in range(len(pos_list))]
-            per[pname] = round(float(1.0 - np.mean(rs)), 6)
-        return {"mean_D_col": round(float(np.mean(list(per.values()))), 6), "max_D_col": round(float(max(per.values())), 6), "per_protein": per}
+            per[pname] = round(max(0.0, float(1.0 - np.mean(rs))), 6)
+            all_rs.extend(rs)
+            max_abs = max(max_abs, float(np.max(np.abs(lp[:, AA20_IDS] - base_lp[:, AA20_IDS]))))
+        return {
+            "mean_D_col": round(float(np.mean(list(per.values()))), 6),
+            "pos_weighted_D_col": round(max(0.0, float(1.0 - np.mean(all_rs))), 6),
+            "max_D_col": round(float(max(per.values())), 6),
+            "max_abs_lp_diff": round(max_abs, 6),
+            "per_protein": per,
+        }
 
     out = {}
     for task in ("gb1", "gfp", "sumo1"):

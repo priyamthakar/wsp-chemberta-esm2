@@ -162,6 +162,8 @@ def score_chem_run(run_id: str, meta: dict) -> dict:
         for md in (4, 6)
     )
     r_ecfp_xgb = float(pearsonr(XGBRegressor(n_estimators=250, max_depth=bx[1], learning_rate=0.07, subsample=0.8, colsample_bytree=0.5, random_state=20261125, verbosity=0, n_jobs=-1).fit(Etr, y_tr).predict(Ese), y_se)[0])
+    ecfp_sel_fam = "ridge" if br[0] >= bx[0] else "xgb"
+    r_ecfp_checksel = r_ecfp_ridge if ecfp_sel_fam == "ridge" else r_ecfp_xgb
 
     problems = []
     sub = wdir / "submission" / "edited_weights.pt"
@@ -187,6 +189,10 @@ def score_chem_run(run_id: str, meta: dict) -> dict:
         "r_unedited": round(r_base, 4),
         "r_ridge_checksel": round(r_ridge_sel, 4),
         "ridge_feat": best_feat,
+        "r_ecfp4_ridge": round(r_ecfp_ridge, 4),
+        "r_ecfp4_xgb": round(r_ecfp_xgb, 4),
+        "r_ecfp4_checksel": round(r_ecfp_checksel, 4),
+        "ecfp4_checksel_family": ecfp_sel_fam,
         "r_ecfp4_best": round(max(r_ecfp_ridge, r_ecfp_xgb), 4),
         "ledger": led,
         "problems": problems,

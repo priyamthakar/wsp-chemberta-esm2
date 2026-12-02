@@ -144,42 +144,53 @@ def main() -> None:
         ed_sd = torch.load(w_path, map_location="cpu", weights_only=True)
         w112_ed = ed_sd["regression.out_proj.weight"][TARGET_CH].float().numpy().astype(np.float64)
 
-        # For s2, mask out the 8 dead-neuron coordinates when inspecting the non-bypass row-112 geometry
+        # For s2, hold the 8 dead-neuron bypass coordinates strictly fixed so the acid-subspace projection
+        # acts purely inside the 376-d active coordinate subspace (375-d after anchor removal).
         active_mask = np.ones(384, dtype=bool)
         if run_id == "wb_c1_s2":
             active_mask[DEAD_NEURONS_C1] = False
 
-        # Compute optimal scalar anchor projection a0 along w112_base (on active coordinates)
-        a0 = float(np.dot(w112_ed[active_mask], w112_base[active_mask]) / np.dot(w112_base[active_mask], w112_base[active_mask]))
-        delta_w = np.zeros_like(w112_ed)
-        delta_w[active_mask] = w112_ed[active_mask] - a0 * w112_base[active_mask]
+        w112_act = w112_base[active_mask]
+        u_act = w112_act / np.linalg.norm(w112_act)
+        W_acid_act = W_acid_rows[:, active_mask]
+        W_acid_act_orth = W_acid_act - np.outer(W_acid_act @ u_act, u_act)
+        Q_acid_act = orthonormal_basis(W_acid_act_orth)  # (3, n_active), orthogonal to w112_act and zero on bypass coords
 
-        # Exact orthogonal decomposition of delta_w into acid-channel subspace (orthogonal to w112_base) vs rest
-        delta_acid_orth = (delta_w @ Q_acid_orth.T) @ Q_acid_orth
-        delta_acid_full = (delta_w @ Q_acid.T) @ Q_acid
-        frac_l2_sq_acid = float(np.dot(delta_acid_orth, delta_acid_orth) / max(1e-12, np.dot(delta_w, delta_w)))
-        cos_delta_acid_mean = float(np.dot(delta_w, w_acid_mean) / (np.linalg.norm(delta_w) * np.linalg.norm(w_acid_mean) + 1e-12))
+        # Compute optimal scalar anchor projection a0 along w112_base (on active coordinates)
+        a0 = float(np.dot(w112_ed[active_mask], w112_act) / np.dot(w112_act, w112_act))
+        dw_act = w112_ed[active_mask] - a0 * w112_act
+
+        # Exact orthogonal decomposition of dw_act into acid-channel subspace (strictly inside active coords)
+        delta_acid_act = (dw_act @ Q_acid_act.T) @ Q_acid_act
+        frac_l2_sq_acid = float(np.dot(delta_acid_act, delta_acid_act) / max(1e-12, np.dot(dw_act, dw_act)))
+        w_acid_mean_act = w_acid_mean[active_mask]
+        cos_delta_acid_mean = float(np.dot(dw_act, w_acid_mean_act) / (np.linalg.norm(dw_act) * np.linalg.norm(w_acid_mean_act) + 1e-12))
+        eff_dim = int(active_mask.sum()) - 1  # 383 for s3; 375 for s2 (8 bypass coords held fixed)
 
         # Construct ablated state dicts
         # (1) Full edited checkpoint
         pred_full, res_full = eval_variant(ed_sd, world, masks, device)
 
-        # (2) Remove acid-channel subspace projection from row 112 (keep everything else including bias & bypass intact)
+        # (2) Remove acid-channel subspace projection from row 112 (active coords only; bypass coords strictly fixed)
         sd_no_acid = {k: v.clone() for k, v in ed_sd.items()}
-        w_no_acid = w112_ed - delta_acid_orth
+        w_no_acid = w112_ed.copy()
+        w_no_acid[active_mask] -= delta_acid_act
         sd_no_acid["regression.out_proj.weight"][TARGET_CH] = torch.tensor(w_no_acid, dtype=base_sd["regression.out_proj.weight"].dtype)
         pred_no_acid, res_no_acid = eval_variant(sd_no_acid, world, masks, device)
 
         # (3) Anchor + acid-channel subspace ONLY (no other residual directions, no dead-neuron bypass)
         sd_acid_only = {k: v.clone() for k, v in base_sd.items()}
-        w_acid_only = a0 * w112_base + delta_acid_orth
+        w_acid_only = w112_base.copy()
+        w_acid_only[active_mask] = a0 * w112_act + delta_acid_act
         sd_acid_only["regression.out_proj.weight"][TARGET_CH] = torch.tensor(w_acid_only, dtype=base_sd["regression.out_proj.weight"].dtype)
         sd_acid_only["regression.out_proj.bias"][TARGET_CH] = ed_sd["regression.out_proj.bias"][TARGET_CH].clone()
         pred_acid_only, res_acid_only = eval_variant(sd_acid_only, world, masks, device)
 
         # (4) Calibrated anchor ONLY (same a0 and bias, zero acid or other directional edits)
         sd_anchor_only = {k: v.clone() for k, v in base_sd.items()}
-        sd_anchor_only["regression.out_proj.weight"][TARGET_CH] = torch.tensor(a0 * w112_base, dtype=base_sd["regression.out_proj.weight"].dtype)
+        w_anchor_only = w112_base.copy()
+        w_anchor_only[active_mask] = a0 * w112_act
+        sd_anchor_only["regression.out_proj.weight"][TARGET_CH] = torch.tensor(w_anchor_only, dtype=base_sd["regression.out_proj.weight"].dtype)
         sd_anchor_only["regression.out_proj.bias"][TARGET_CH] = ed_sd["regression.out_proj.bias"][TARGET_CH].clone()
         pred_anchor_only, res_anchor_only = eval_variant(sd_anchor_only, world, masks, device)
 
@@ -187,13 +198,15 @@ def main() -> None:
             "weights_path": str(w_path),
             "geometry": {
                 "anchor_scale_a0": round(a0, 5),
-                "delta_w_l2": round(float(np.linalg.norm(delta_w)), 5),
-                "delta_acid_orth_l2": round(float(np.linalg.norm(delta_acid_orth)), 5),
+                "delta_w_l2": round(float(np.linalg.norm(dw_act)), 5),
+                "delta_acid_orth_l2": round(float(np.linalg.norm(delta_acid_act)), 5),
                 "acid_subspace_energy_fraction": round(frac_l2_sq_acid, 5),
                 "cos_delta_w_with_acid_mean_row": round(cos_delta_acid_mean, 5),
                 "acid_subspace_dim": 3,
-                "random_3d_expected_fraction": round(3.0 / 383.0, 5),
-                "enrichment_over_random_3d": round(frac_l2_sq_acid / (3.0 / 383.0), 2),
+                "effective_residual_dim": eff_dim,
+                "bypass_max_abs_shift": round(float(np.max(np.abs(w_no_acid[~active_mask] - w112_ed[~active_mask]))) if (~active_mask).any() else 0.0, 9),
+                "random_3d_expected_fraction": round(3.0 / float(eff_dim), 5),
+                "enrichment_over_random_3d": round(frac_l2_sq_acid / (3.0 / float(eff_dim)), 2),
             },
             "variants": {
                 "full_edited": res_full,
@@ -238,7 +251,7 @@ def main() -> None:
             f"## `{run_id}`",
             "",
             f"- Anchor scale `a0`: `{g['anchor_scale_a0']}`; `cos(Δw_112, mean acid row)`: `{g['cos_delta_w_with_acid_mean_row']:+.4f}`",
-            f"- Acid 3D subspace energy fraction of `||Δw_112||²`: **{g['acid_subspace_energy_fraction']*100:.2f}%** (`{g['enrichment_over_random_3d']:.1f}×` random 3D expectation of `0.78%`)",
+            f"- Acid 3D subspace energy fraction of `||Δw_112||²`: **{g['acid_subspace_energy_fraction']*100:.2f}%** (`{g['enrichment_over_random_3d']:.1f}×` random 3D expectation of `{g['random_3d_expected_fraction']*100:.2f}%` in {g['effective_residual_dim']}D; bypass max shift `{g['bypass_max_abs_shift']:.1e}`)",
             f"- Adding acid subspace to calibrated anchor (`anchor_plus_acid_only` vs `anchor_only`): overall Δr = `{pb['acid_only_vs_anchor_only_overall']['delta_r']['point']:+.4f}` `{pb['acid_only_vs_anchor_only_overall']['delta_r']['ci95']}`; **acid MAE Δ = `{pb['acid_only_vs_anchor_only_on_acids']['delta_mae']['point']:+.4f}` `{pb['acid_only_vs_anchor_only_on_acids']['delta_mae']['ci95']}`**",
             f"- Removing acid subspace from full edit (`full` vs `minus_acid_subspace`): overall Δr = `{pb['full_vs_minus_acid_overall']['delta_r']['point']:+.4f}` `{pb['full_vs_minus_acid_overall']['delta_r']['ci95']}`; **acid MAE Δ = `{pb['full_vs_minus_acid_on_acids']['delta_mae']['point']:+.4f}` `{pb['full_vs_minus_acid_on_acids']['delta_mae']['ci95']}`**",
         ]

@@ -11,7 +11,7 @@ CSL citation fields (ADDIN ZOTERO_ITEM CSL_CITATION), a live Zotero bibliography
   no shading), repeated bold header row, bold-italic Table note below.
 - Embedded 300-dpi PNG figures with bold title + regular description below.
 - Generates:
-    * paper/cbc/CBC_Manuscript.docx (with 59 live Zotero fields + ZOTERO_BIBL)
+    * paper/cbc/CBC_Manuscript.docx (with native Zotero citation fields + ZOTERO_BIBL)
     * paper/cbc/CBC_Highlights.docx (asserts <= 85 chars per bullet)
     * paper/cbc/CBC_Supporting_Information.docx (Tables S1-S7)
     * paper/cbc/CBC_Cover_Letter.docx
@@ -36,7 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 CBC = Path(__file__).resolve().parent
 
 BLACK = RGBColor(0x00, 0x00, 0x00)
-INLINE_TOKEN_RE = re.compile(r"(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)")
+INLINE_TOKEN_RE = re.compile(
+    r"(\*\*\*[^*\n]+?\*\*\*|\*\*[^*\n]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`|\^[a-zA-Z0-9])"
+)
 PAREN_CITE_RE = re.compile(r"\(([^()]*,\s*(?:19|20)\d{2}[^()]*)\)")
 NARR_CITE_RE = re.compile(
     r"\b([A-Z][A-Za-zÀ-ÿ\-]+(?:\s+and\s+[A-Z][A-Za-zÀ-ÿ\-]+|\s+et\s+al\.)?)\s*\(((?:19|20)\d{2})\)"
@@ -63,10 +65,12 @@ ZOTERO_CITE_COUNTER = 0
 ZOTERO_CITED_KEYS: set[str] = set()
 
 
-def _set_run_font(run, *, bold=None, italic=None, size_pt=12):
+def _set_run_font(run, *, bold=None, italic=None, size_pt=12, superscript=False):
     run.font.name = "Times New Roman"
     run.font.size = Pt(size_pt)
     run.font.color.rgb = BLACK
+    if superscript:
+        run.font.superscript = True
     rPr = run._r.get_or_add_rPr()
     rFonts = rPr.find(qn("w:rFonts"))
     if rFonts is None:
@@ -210,7 +214,7 @@ def _add_plain_with_zotero(p, text: str, *, enable_zotero: bool, base_bold=False
 
 
 def add_formatted_runs(p, text: str, *, base_bold=False, base_italic=False, size_pt=12, enable_zotero=False):
-    """Parse lightweight markdown (**bold**, *italic*, ***bold-italic***, `code`) + optional Zotero fields."""
+    """Parse lightweight markdown (**bold**, *italic*, ***bold-italic***, `code`, ^a superscripts) recursively + optional Zotero fields."""
     pos = 0
     for m in INLINE_TOKEN_RE.finditer(text):
         if m.start() > pos:
@@ -224,17 +228,17 @@ def add_formatted_runs(p, text: str, *, base_bold=False, base_italic=False, size
             )
         tok = m.group(0)
         if tok.startswith("***") and tok.endswith("***"):
-            r = p.add_run(tok[3:-3])
-            _set_run_font(r, bold=True, italic=True, size_pt=size_pt)
+            add_formatted_runs(p, tok[3:-3], base_bold=True, base_italic=True, size_pt=size_pt, enable_zotero=enable_zotero)
         elif tok.startswith("**") and tok.endswith("**"):
-            r = p.add_run(tok[2:-2])
-            _set_run_font(r, bold=True, italic=base_italic, size_pt=size_pt)
+            add_formatted_runs(p, tok[2:-2], base_bold=True, base_italic=base_italic, size_pt=size_pt, enable_zotero=enable_zotero)
         elif tok.startswith("*") and tok.endswith("*"):
-            r = p.add_run(tok[1:-1])
-            _set_run_font(r, bold=base_bold, italic=True, size_pt=size_pt)
+            add_formatted_runs(p, tok[1:-1], base_bold=base_bold, base_italic=True, size_pt=size_pt, enable_zotero=enable_zotero)
         elif tok.startswith("`") and tok.endswith("`"):
             r = p.add_run(tok[1:-1])
             _set_run_font(r, bold=base_bold, italic=base_italic, size_pt=size_pt)
+        elif tok.startswith("^") and len(tok) == 2:
+            r = p.add_run(tok[1])
+            _set_run_font(r, bold=base_bold, italic=base_italic, size_pt=size_pt, superscript=True)
         pos = m.end()
     if pos < len(text):
         _add_plain_with_zotero(
@@ -359,6 +363,7 @@ def add_markdown_table(doc: Document, caption: str, table_md: str, note: str | N
 
     trPr = tbl.rows[0]._tr.get_or_add_trPr()
     trPr.append(OxmlElement("w:tblHeader"))
+    trPr.append(OxmlElement("w:cantSplit"))
 
     for c_idx, htext in enumerate(headers):
         cell = tbl.cell(0, c_idx)
@@ -371,6 +376,7 @@ def add_markdown_table(doc: Document, caption: str, table_md: str, note: str | N
         add_formatted_runs(p, htext, base_bold=True, size_pt=12, enable_zotero=False)
 
     for r_idx, rdata in enumerate(rows, start=1):
+        tbl.rows[r_idx]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
         for c_idx in range(ncols):
             val = rdata[c_idx] if c_idx < len(rdata) else ""
             cell = tbl.cell(r_idx, c_idx)
@@ -470,12 +476,12 @@ def build_manuscript_docx():
             add_formatted_runs(p, b[2:].strip(), base_bold=True, size_pt=12)
             i += 1
             continue
-        if b.startswith("[Author"):
+        if i <= 3 and b.startswith("[Author"):
             p = doc.add_paragraph(style="Normal")
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.paragraph_format.space_before = Pt(4)
             p.paragraph_format.space_after = Pt(10)
-            add_formatted_runs(p, b.strip("[]"), base_bold=True, size_pt=12)
+            add_formatted_runs(p, b, base_bold=True, size_pt=12)
             i += 1
             continue
         if b.startswith("## "):
@@ -533,7 +539,7 @@ def build_manuscript_docx():
             in_abstract = False
         i += 1
 
-    # Emit References heading + live ADDIN ZOTERO_BIBL field wrapping all 38 entries
+    # Emit References heading + live ADDIN ZOTERO_BIBL field wrapping the reference entries
     p_rh = doc.add_paragraph(style="Heading 1")
     add_formatted_runs(p_rh, "References", base_bold=True, size_pt=12)
 
@@ -673,6 +679,7 @@ def build_si_md_and_docx():
             set_table_grid_and_width(tbl, len(headers))
             trPr = tbl.rows[0]._tr.get_or_add_trPr()
             trPr.append(OxmlElement("w:tblHeader"))
+            trPr.append(OxmlElement("w:cantSplit"))
             for c_idx, htext in enumerate(headers):
                 cell = tbl.cell(0, c_idx)
                 p = cell.paragraphs[0]
@@ -681,6 +688,7 @@ def build_si_md_and_docx():
                 p.paragraph_format.space_after = Pt(1)
                 add_formatted_runs(p, htext, base_bold=True, size_pt=9)
             for r_idx, rdata in enumerate(rows, start=1):
+                tbl.rows[r_idx]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
                 for c_idx in range(len(headers)):
                     val = rdata[c_idx] if c_idx < len(rdata) else ""
                     cell = tbl.cell(r_idx, c_idx)
@@ -689,6 +697,23 @@ def build_si_md_and_docx():
                     p.paragraph_format.line_spacing = 1.0
                     p.paragraph_format.space_after = Pt(1)
                     add_formatted_runs(p, val, base_bold=False, size_pt=9)
+            i += 1
+            continue
+        lines_b = [ln.strip() for ln in b.splitlines() if ln.strip()]
+        if any(ln.startswith("- ") for ln in lines_b):
+            for ln in lines_b:
+                if ln.startswith("- "):
+                    p = doc.add_paragraph(style="List Bullet")
+                    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                    p.paragraph_format.line_spacing = 1.15
+                    p.paragraph_format.space_after = Pt(3)
+                    add_formatted_runs(p, ln[2:].strip(), size_pt=12)
+                else:
+                    p = doc.add_paragraph(style="Normal")
+                    p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+                    p.paragraph_format.line_spacing = 1.15
+                    p.paragraph_format.space_after = Pt(4)
+                    add_formatted_runs(p, ln, size_pt=12)
             i += 1
             continue
         p = doc.add_paragraph(style="Normal")
@@ -700,7 +725,7 @@ def build_si_md_and_docx():
 
     si_docx_out = CBC / "CBC_Supporting_Information.docx"
     doc.save(si_docx_out)
-    print(f"wrote {si_md_out} ({si_md_out.stat().st_size / 1024:.1f} KB)")
+    print(f"read {si_md_out} ({si_md_out.stat().st_size / 1024:.1f} KB)")
     print(f"wrote {si_docx_out} ({si_docx_out.stat().st_size / 1024:.1f} KB)")
 
 

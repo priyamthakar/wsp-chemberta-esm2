@@ -18,16 +18,16 @@ Direct tensor-level verification of the carboxylic-acid ionization subspace (`ch
 
 ## `wb_c1_s2`
 
-- Anchor scale `a0`: `0.39916`; `cos(Δw_112, mean acid row)`: `-0.4449`
-- Acid 3D subspace energy fraction of `||Δw_112||²`: **20.86%** (`26.6×` random 3D expectation of `0.78%`)
-- Adding acid subspace to calibrated anchor (`anchor_plus_acid_only` vs `anchor_only`): overall Δr = `+0.0378` `[0.0135, 0.0664]`; **acid MAE Δ = `-0.1337` `[-0.3275, 0.0701]`**
-- Removing acid subspace from full edit (`full` vs `minus_acid_subspace`): overall Δr = `+0.0217` `[0.0017, 0.0447]`; **acid MAE Δ = `-0.2030` `[-0.3825, -0.029]`**
+- Anchor scale `a0`: `0.39916`; `cos(Δw_112, mean acid row)`: `-0.4450`
+- Acid 3D subspace energy fraction of `||Δw_112||²`: **20.86%** (`26.1×` random 3D expectation of `0.80%` in 375D; bypass max shift `0.0e+00`)
+- Adding acid subspace to calibrated anchor (`anchor_plus_acid_only` vs `anchor_only`): overall Δr = `+0.0378` `[0.0135, 0.0664]`; **acid MAE Δ = `-0.1337` `[-0.3275, 0.0702]`**
+- Removing acid subspace from full edit (`full` vs `minus_acid_subspace`): overall Δr = `+0.0217` `[0.0017, 0.0447]`; **acid MAE Δ = `-0.2032` `[-0.3827, -0.0292]`**
 - Dead-neuron 8-unit clamping bypass (`full` vs `row112_only_minus_bypass`): overall Δr = `+0.0377` `[0.0171, 0.0592]`; acid MAE Δ = `-0.0849` `[-0.1607, -0.0117]`
 
 | Variant | Overall r (RMSE) | Acids (n=63) MSErr / MAE | Bases (n=505) MSErr / MAE | Neutrals (n=272) MSErr / MAE |
 |---|---|---|---|---|
 | `full_edited` | 0.6657 (0.870) | +0.060 / 0.843 | +0.004 / 0.684 | +0.019 / 0.682 |
-| `minus_acid_subspace` | 0.6439 (0.893) | +0.877 / 1.046 | -0.035 / 0.684 | +0.012 / 0.675 |
+| `minus_acid_subspace` | 0.6439 (0.893) | +0.878 / 1.046 | -0.035 / 0.684 | +0.012 / 0.675 |
 | `anchor_plus_acid_only` | 0.5373 (1.003) | +0.062 / 0.898 | -0.278 / 0.839 | -0.123 / 0.781 |
 | `anchor_only` | 0.4995 (1.024) | +0.880 / 1.032 | -0.318 / 0.850 | -0.131 / 0.772 |
 | `row112_only_minus_bypass` | 0.6279 (0.910) | +0.234 / 0.928 | -0.015 / 0.710 | -0.047 / 0.729 |

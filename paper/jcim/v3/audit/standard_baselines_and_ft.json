@@ -225,33 +225,69 @@
         "check_rho": 0.1801,
         "sealed_rho": 0.6866,
         "heldout_collateral": {
+          "mean_D_col": 0.623842,
+          "pos_weighted_D_col": 0.71021,
+          "max_D_col": 1.006632,
+          "max_abs_lp_diff": 6.647226,
           "per_protein": {
-            "pin1": 0.532473,
-            "calm1": 0.434805,
-            "ubc9": 1.008028
-          },
-          "mean_D_col": 0.658435,
-          "max_D_col": 1.008028
+            "pin1": 0.445021,
+            "calm1": 0.419873,
+            "ubc9": 1.006632
+          }
         },
-        "wall_s": 8.7
+        "ref_collateral": {
+          "mean_D_col": 0.666794,
+          "pos_weighted_D_col": 0.666794,
+          "max_D_col": 0.920427,
+          "max_abs_lp_diff": 6.321584,
+          "per_protein": {
+            "pin1": 0.575097,
+            "calm1": 0.504858,
+            "ubc9": 0.920427
+          }
+        },
+        "tensor_stats": {
+          "decoder_frob": 6.92315,
+          "total_frob": 6.96643,
+          "decoder_rank_1e5": 33,
+          "decoder_eff_rank": 11.05
+        }
       },
       "esm2_ft_full": {
         "cfg": {
-          "lr": 0.0002,
+          "lr": 5e-05,
           "epoch": 4
         },
-        "check_rho": 0.4736,
-        "sealed_rho": 0.7166,
+        "check_rho": 0.4076,
+        "sealed_rho": 0.7393,
         "heldout_collateral": {
+          "mean_D_col": 0.149672,
+          "pos_weighted_D_col": 0.204081,
+          "max_D_col": 0.340483,
+          "max_abs_lp_diff": 3.861322,
           "per_protein": {
-            "pin1": 0.22262,
-            "calm1": 0.251788,
-            "ubc9": 0.625773
-          },
-          "mean_D_col": 0.366727,
-          "max_D_col": 0.625773
+            "pin1": 0.032402,
+            "calm1": 0.07613,
+            "ubc9": 0.340483
+          }
         },
-        "wall_s": 136.3
+        "ref_collateral": {
+          "mean_D_col": 0.153914,
+          "pos_weighted_D_col": 0.153914,
+          "max_D_col": 0.324557,
+          "max_abs_lp_diff": 2.789844,
+          "per_protein": {
+            "pin1": 0.054763,
+            "calm1": 0.082423,
+            "ubc9": 0.324557
+          }
+        },
+        "tensor_stats": {
+          "decoder_frob": 0.04127,
+          "total_frob": 1.05842,
+          "decoder_rank_1e5": 33,
+          "decoder_eff_rank": 3.98
+        }
       }
     },
     "gfp": {
@@ -264,33 +300,69 @@
         "check_rho": 0.1562,
         "sealed_rho": 0.3078,
         "heldout_collateral": {
+          "mean_D_col": 0.575921,
+          "pos_weighted_D_col": 0.673522,
+          "max_D_col": 1.163898,
+          "max_abs_lp_diff": 5.142356,
           "per_protein": {
-            "pin1": 0.490052,
-            "calm1": 0.179874,
-            "ubc9": 1.154252
-          },
-          "mean_D_col": 0.608059,
-          "max_D_col": 1.154252
+            "pin1": 0.388099,
+            "calm1": 0.175765,
+            "ubc9": 1.163898
+          }
         },
-        "wall_s": 6.6
+        "ref_collateral": {
+          "mean_D_col": 0.567623,
+          "pos_weighted_D_col": 0.567623,
+          "max_D_col": 1.012051,
+          "max_abs_lp_diff": 4.111163,
+          "per_protein": {
+            "pin1": 0.497168,
+            "calm1": 0.19365,
+            "ubc9": 1.012051
+          }
+        },
+        "tensor_stats": {
+          "decoder_frob": 3.93448,
+          "total_frob": 5.1089,
+          "decoder_rank_1e5": 33,
+          "decoder_eff_rank": 14.68
+        }
       },
       "esm2_ft_full": {
         "cfg": {
           "lr": 5e-05,
-          "epoch": 6
+          "epoch": 5
         },
-        "check_rho": 0.2157,
-        "sealed_rho": 0.2668,
+        "check_rho": 0.2886,
+        "sealed_rho": 0.1327,
         "heldout_collateral": {
+          "mean_D_col": 0.165986,
+          "pos_weighted_D_col": 0.205327,
+          "max_D_col": 0.369709,
+          "max_abs_lp_diff": 3.171999,
           "per_protein": {
-            "pin1": 0.052688,
-            "calm1": 0.029068,
-            "ubc9": 0.294077
-          },
-          "mean_D_col": 0.125278,
-          "max_D_col": 0.294077
+            "pin1": 0.087228,
+            "calm1": 0.041022,
+            "ubc9": 0.369709
+          }
         },
-        "wall_s": 197.5
+        "ref_collateral": {
+          "mean_D_col": 0.158655,
+          "pos_weighted_D_col": 0.158655,
+          "max_D_col": 0.344747,
+          "max_abs_lp_diff": 2.787918,
+          "per_protein": {
+            "pin1": 0.0828,
+            "calm1": 0.048419,
+            "ubc9": 0.344747
+          }
+        },
+        "tensor_stats": {
+          "decoder_frob": 0.0719,
+          "total_frob": 1.94994,
+          "decoder_rank_1e5": 33,
+          "decoder_eff_rank": 6.77
+        }
       }
     },
     "sumo1": {
@@ -303,34 +375,71 @@
         "check_rho": 0.2578,
         "sealed_rho": 0.1447,
         "heldout_collateral": {
+          "mean_D_col": 0.226792,
+          "pos_weighted_D_col": 0.274705,
+          "max_D_col": 0.484651,
+          "max_abs_lp_diff": 2.48862,
           "per_protein": {
-            "pin1": 0.173718,
-            "calm1": 0.065961,
-            "ubc9": 0.479474
-          },
-          "mean_D_col": 0.239718,
-          "max_D_col": 0.479474
+            "pin1": 0.131763,
+            "calm1": 0.063961,
+            "ubc9": 0.484651
+          }
         },
-        "wall_s": 9.3
+        "ref_collateral": {
+          "mean_D_col": 0.232832,
+          "pos_weighted_D_col": 0.232831,
+          "max_D_col": 0.437418,
+          "max_abs_lp_diff": 2.011644,
+          "per_protein": {
+            "pin1": 0.186781,
+            "calm1": 0.074296,
+            "ubc9": 0.437418
+          }
+        },
+        "tensor_stats": {
+          "decoder_frob": 1.95009,
+          "total_frob": 1.95576,
+          "decoder_rank_1e5": 33,
+          "decoder_eff_rank": 12.67
+        }
       },
       "esm2_ft_full": {
         "cfg": {
-          "lr": 0.0002,
-          "epoch": 2
+          "lr": 5e-05,
+          "epoch": 6
         },
-        "check_rho": 0.3704,
-        "sealed_rho": 0.1242,
+        "check_rho": 0.3854,
+        "sealed_rho": 0.1598,
         "heldout_collateral": {
+          "mean_D_col": 0.087994,
+          "pos_weighted_D_col": 0.113137,
+          "max_D_col": 0.20703,
+          "max_abs_lp_diff": 2.383125,
           "per_protein": {
-            "pin1": 0.156013,
-            "calm1": 0.041774,
-            "ubc9": 0.262734
-          },
-          "mean_D_col": 0.153507,
-          "max_D_col": 0.262734
+            "pin1": 0.036636,
+            "calm1": 0.020317,
+            "ubc9": 0.20703
+          }
         },
-        "wall_s": 30.9
+        "ref_collateral": {
+          "mean_D_col": 0.076038,
+          "pos_weighted_D_col": 0.076038,
+          "max_D_col": 0.149194,
+          "max_abs_lp_diff": 2.903918,
+          "per_protein": {
+            "pin1": 0.057577,
+            "calm1": 0.021342,
+            "ubc9": 0.149194
+          }
+        },
+        "tensor_stats": {
+          "decoder_frob": 0.0595,
+          "total_frob": 1.50962,
+          "decoder_rank_1e5": 33,
+          "decoder_eff_rank": 12.4
+        }
       }
     }
-  }
+  },
+  "biology_probe_protocol": "Matched seeded-random 75 reference + 270 held-out complementary positions (bio_engine.SPLIT_SEED + 777)"
 }
